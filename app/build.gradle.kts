@@ -5,12 +5,12 @@ plugins {
 
 android {
     namespace = "com.barcelonafc.v2"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.barcelonafc.v2"
         minSdk = 24
-        targetSdk = 34
+        targetSdk = 36
         versionCode = 3
         versionName = "2.2.0"
 
@@ -19,9 +19,26 @@ android {
         }
     }
 
+    val keystorePath = System.getenv("PLAY_KEYSTORE_PATH")
+    val hasPlaySigning = !keystorePath.isNullOrBlank() && file(keystorePath).exists()
+
+    signingConfigs {
+        if (hasPlaySigning) {
+            create("release") {
+                storeFile = file(keystorePath!!)
+                storePassword = System.getenv("PLAY_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("PLAY_KEY_ALIAS")
+                keyPassword = System.getenv("PLAY_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (hasPlaySigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
