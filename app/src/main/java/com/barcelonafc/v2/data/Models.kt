@@ -11,6 +11,13 @@ data class BarcelonaFeed(
     val laLigaForm: List<String>,
     val uclPos: Int,
     val uclPts: Int,
+    val uclPhase: String = "LEAGUE", // LEAGUE, PLAYOFF, R16, QF, SF, FINAL, CHAMPIONS, OUT
+    val uclStatusText: String = "",
+    val copaStatus: String = "Round of 16",
+    val copaNote: String = "Beat Zaragoza 3–0 (R32)",
+    val supercopaStatus: String = "SF1 vs ATM",
+    val supercopaNote: String = "03 Feb IST · Istanbul",
+    val newsTicker: List<NewsTickerItem> = emptyList(),
     val broadcastIndia: Map<String, String>,
     val availability: List<AvailabilityNote>,
     val matches: Map<String, MatchDetail>,
@@ -20,6 +27,24 @@ data class BarcelonaFeed(
     val squad: List<SquadPlayer>,
     val leaders: List<LeaderItem>,
     val yearStats: List<YearStat>
+) {
+    /**
+     * Automatically displays league-table position during LEAGUE phase,
+     * and switches cleanly to the knockout round label once the table phase ends.
+     */
+    val uclWidgetText: String
+        get() = if (uclPhase.equals("LEAGUE", ignoreCase = true)) {
+            "#$uclPos · ${uclPts} pts"
+        } else {
+            uclStatusText.ifBlank { uclPhase.uppercase() }
+        }
+}
+
+data class NewsTickerItem(
+    val tag: String,      // NEWS, TRANSFER, CLUB, UCL, CUP
+    val headline: String,
+    val source: String,
+    val url: String
 )
 
 data class AvailabilityNote(
@@ -179,6 +204,8 @@ data class WidgetSettings(
     val showVenue: Boolean = true,
     val showScorers: Boolean = true,
     val compactCountdown: Boolean = false,
+    val showStadiumBg: Boolean = true,
+    val showNewsTicker: Boolean = true,
     val demoPhase: DemoPhase = DemoPhase.REAL
 )
 

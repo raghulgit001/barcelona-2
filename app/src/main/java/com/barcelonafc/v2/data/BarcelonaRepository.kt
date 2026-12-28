@@ -190,8 +190,17 @@ object BarcelonaRepository {
             YearStat(o.optString("label"), o.optString("value"))
         }
 
+        val newsTicker = root.optJSONArray("newsTicker").toList { o ->
+            NewsTickerItem(
+                tag = o.optString("tag", "NEWS"),
+                headline = o.optString("headline"),
+                source = o.optString("source", "Barcelona"),
+                url = o.optString("url", "https://www.fcbarcelona.com/en/football/first-team/news")
+            )
+        }.filter { it.headline.isNotBlank() && it.url.startsWith("http") }
+
         return BarcelonaFeed(
-            version = root.optString("version", "2026-12-27"),
+            version = root.optString("version", "2026-12-28"),
             season = root.optString("season", "2026–27"),
             coach = root.optString("coach", "Hansi Flick"),
             streakText = root.optString("streakText", "12 Wins"),
@@ -201,6 +210,13 @@ object BarcelonaRepository {
             laLigaForm = root.optJSONArray("laLigaForm").toStringList(),
             uclPos = root.optInt("uclPos", 2),
             uclPts = root.optInt("uclPts", 15),
+            uclPhase = root.optString("uclPhase", "LEAGUE"),
+            uclStatusText = root.optString("uclStatusText", ""),
+            copaStatus = root.optString("copaStatus", "Round of 16"),
+            copaNote = root.optString("copaNote", "Beat Zaragoza 3–0 (R32)"),
+            supercopaStatus = root.optString("supercopaStatus", "SF1 vs ATM"),
+            supercopaNote = root.optString("supercopaNote", "03 Feb IST · Istanbul"),
+            newsTicker = newsTicker,
             broadcastIndia = broadcast,
             availability = availability,
             matches = matches,

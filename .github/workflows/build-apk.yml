@@ -50,20 +50,18 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Barcelona 2 v2.0.0 (Latest Build)
+          name: Barcelona 2 v2.1.0 (Latest Build)
           make_latest: "true"
           body: |
-            ## Barcelona 2 — Native Jetpack Compose Edition
+            ## Barcelona 2 v2.1.0 — Stadium Glass & Live Ticker Edition
             Installs **side-by-side** with the original `Barcelona FC` app (`com.barcelonafc.v2` vs `com.barcelonafc.tracker`).
 
             ### Download & Install
-            Tap **`barcelona-2.apk`** below on your Android phone to install.
+            Tap **`barcelona-2.apk`** below on your Android phone to update/install.
 
-            ### Highlights
-            - **Native Jetpack Compose UI** (no WebView / CDN dependency, fully offline-first)
-            - **3 Customizable 3D Frosted-Glass Home-Screen Widgets**: `4×2` Match Card, `4×1` Compact Bar, and `2×2` Form & Rank
-            - **In-App Widget Lab**: live glass opacity slider (`20%–85%`), 4 tints, lifecycle phase tester (`PRE`/`LIVE`/`24h Hold`/`After 24h`), spoiler blur, 1-tap widget pinning, live feed sync, and GitHub update checker
-            - **SofaScore-depth Match Center (IST)**: countdown, lineups on tactical pitch with player modal sheet, filtered commentary, stats + momentum + xG shot map, H2H, fixtures with Add to Calendar, La Liga/UCL tables, squad, India broadcast info, and fan poll
-            - **29 real transparent PNG club crests** bundled offline
-            - **Pure Kotlin unit tests** verifying match lifecycle, extra-time 24h holds, postponed skipping, and IST formatting
+            ### What's New in v2.1.0
+            - **Camp Nou Night Stadium Backgrounds** composited inside the frosted-glass widget frames (`4×2`, `4×1`, `2×2`), controlled by your **Glass Opacity slider** + a new toggle in **Widgets Lab**
+            - **Redesigned `2×2` Season Hub Widget**: smaller FC Barcelona crest tucked cleanly in the **top-right corner**, La Liga rank/pts, winning streak, plus **dynamic UCL status** (shows `#2 · 15 pts` during league phase, auto-switches to knockout stage once done), **Copa del Rey**, and **Supercopa**
+            - **Clickable Left→Right Scrolling News & Transfer Ticker**: runs automatically at the bottom of both `2×2` and `4×2` widgets (`ViewFlipper` slide left-to-right); tapping any headline or transfer update opens the **exact source page** in your browser
+            - **Live Feed & Widget Lab**: preview both `4×2` and `2×2` widgets live with stadium art + animated ticker inside the app
           files: barcelona-2.apk

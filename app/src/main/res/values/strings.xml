@@ -4,7 +4,7 @@
     <string name="widget_label_card">Barcelona 2 · Match Card (4×2)</string>
     <string name="widget_label_compact">Barcelona 2 · Compact Bar (4×1)</string>
     <string name="widget_label_mini">Barcelona 2 · Rank &amp; Form (2×2)</string>
-    <string name="widget_desc_card">Customizable 3D glass card · Dual crests, IST kickoff, live bar, 24h result hold.</string>
-    <string name="widget_desc_compact">Slim translucent glass bar · Overlapping crests, IST kickoff, countdown or score.</string>
-    <string name="widget_desc_mini">2×2 mini tile · La Liga rank, points gap, 5-game form &amp; next kickoff.</string>
+    <string name="widget_desc_card">Camp Nou glass card · Dual crests, IST countdown, cup status, clickable news &amp; transfer ticker.</string>
+    <string name="widget_desc_compact">Slim Camp Nou glass bar · Overlapping crests, IST kickoff, countdown or score.</string>
+    <string name="widget_desc_mini">Season Hub tile · Top-right crest, La Liga, dynamic UCL, Copa, Supercopa &amp; clickable news ticker.</string>
 </resources>

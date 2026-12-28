@@ -3,10 +3,17 @@ package com.barcelonafc.v2.ui
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,13 +44,16 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -55,11 +65,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.barcelonafc.v2.R
 import com.barcelonafc.v2.data.BarcelonaFeed
 import com.barcelonafc.v2.data.BarcelonaRepository
 import com.barcelonafc.v2.data.CrestResolver
 import com.barcelonafc.v2.data.DemoPhase
 import com.barcelonafc.v2.data.MatchStateMachine
+import com.barcelonafc.v2.data.NewsTickerItem
 import com.barcelonafc.v2.data.WidgetMode
 import com.barcelonafc.v2.data.WidgetPrefs
 import com.barcelonafc.v2.data.WidgetSettings
@@ -68,6 +80,7 @@ import com.barcelonafc.v2.widget.BarcelonaWidgetUpdater
 import com.barcelonafc.v2.widget.CompactBarWidgetProvider
 import com.barcelonafc.v2.widget.FormRankWidgetProvider
 import com.barcelonafc.v2.widget.MatchCardWidgetProvider
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @Composable
@@ -79,11 +92,21 @@ fun WidgetLabScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var settings by remember { mutableStateOf(WidgetPrefs.loadWidgetSettings(context)) }
+    var previewMode by remember { mutableIntStateOf(0) } // 0 = 2x2 Season Hub, 1 = 4x2 Match Card
+    var tickerIdx by remember { mutableIntStateOf(0) }
     var syncLabel by remember { mutableStateOf(WidgetPrefs.getLastSyncLabel(context)) }
     var isSyncing by remember { mutableStateOf(false) }
     var isCheckingUpdate by remember { mutableStateOf(false) }
     var updateResult by remember { mutableStateOf<BarcelonaRepository.ReleaseInfo?>(null) }
     var updateMsg by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(feed.newsTicker.size) {
+        if (feed.newsTicker.isEmpty()) return@LaunchedEffect
+        while (true) {
+            delay(4200L)
+            tickerIdx = (tickerIdx + 1) % feed.newsTicker.size
+        }
+    }
 
     fun updateSettings(next: WidgetSettings) {
         settings = next
@@ -102,16 +125,46 @@ fun WidgetLabScreen(
     ) {
         item { Spacer(Modifier.height(6.dp)) }
 
-        // Live In-App Frosted Glass Preview over simulated wallpaper backdrop
+        // Live In-App Stadium Frosted-Glass Preview (2x2 Season Hub or 4x2 Match Card)
         item {
-            Text(
-                text = "LIVE WIDGET PREVIEW (4×2)",
-                color = BarcaColors.TextMuted,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 1.sp
-            )
-            Spacer(Modifier.height(8.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "LIVE WIDGET PREVIEW",
+                    color = BarcaColors.TextMuted,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 1.sp
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    FilterChip(
+                        selected = previewMode == 0,
+                        onClick = { previewMode = 0 },
+                        label = { Text("2×2 Hub", fontSize = 10.sp, fontWeight = FontWeight.Bold) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = BarcaColors.Blue,
+                            selectedLabelColor = Color.White,
+                            containerColor = BarcaColors.CardElevated,
+                            labelColor = BarcaColors.TextMuted
+                        )
+                    )
+                    FilterChip(
+                        selected = previewMode == 1,
+                        onClick = { previewMode = 1 },
+                        label = { Text("4×2 Card", fontSize = 10.sp, fontWeight = FontWeight.Bold) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = BarcaColors.Blue,
+                            selectedLabelColor = Color.White,
+                            containerColor = BarcaColors.CardElevated,
+                            labelColor = BarcaColors.TextMuted
+                        )
+                    )
+                }
+            }
+            Spacer(Modifier.height(6.dp))
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -121,21 +174,43 @@ fun WidgetLabScreen(
                             listOf(Color(0xFF1D4ED8), Color(0xFF6D28D9), Color(0xFFBE123C), Color(0xFF0F172A))
                         )
                     )
-                    .padding(16.dp)
+                    .padding(16.dp),
+                contentAlignment = Alignment.Center
             ) {
-                LiveGlassWidgetPreview(
-                    stateMode = state?.mode ?: WidgetMode.COUNTDOWN,
-                    statusText = state?.statusText ?: "NEXT",
-                    fixture = state?.fixture,
-                    nextTransitionMillis = state?.nextTransitionMillis ?: nowMillis,
-                    liveMinute = state?.liveMinute,
-                    nowMillis = nowMillis,
-                    settings = settings
-                )
+                val activeNews = if (feed.newsTicker.isNotEmpty()) feed.newsTicker[tickerIdx % feed.newsTicker.size] else null
+                if (previewMode == 0) {
+                    LiveSeasonHubPreview(
+                        feed = feed,
+                        stateMode = state?.mode ?: WidgetMode.COUNTDOWN,
+                        statusText = state?.statusText ?: "NEXT",
+                        fixture = state?.fixture,
+                        nowMillis = nowMillis,
+                        settings = settings,
+                        activeNews = activeNews,
+                        onNewsClick = { url ->
+                            runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+                        }
+                    )
+                } else {
+                    LiveGlassWidgetPreview(
+                        feed = feed,
+                        stateMode = state?.mode ?: WidgetMode.COUNTDOWN,
+                        statusText = state?.statusText ?: "NEXT",
+                        fixture = state?.fixture,
+                        nextTransitionMillis = state?.nextTransitionMillis ?: nowMillis,
+                        liveMinute = state?.liveMinute,
+                        nowMillis = nowMillis,
+                        settings = settings,
+                        activeNews = activeNews,
+                        onNewsClick = { url ->
+                            runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+                        }
+                    )
+                }
             }
             Spacer(Modifier.height(6.dp))
             Text(
-                text = "Every control below saves instantly and pushes live to your home-screen widgets.",
+                text = "Every control below saves instantly and pushes live to your home-screen widgets. Tap the ticker above to test opening its news source.",
                 color = BarcaColors.TextMuted,
                 fontSize = 11.sp
             )
@@ -223,6 +298,16 @@ fun WidgetLabScreen(
                 Text("Display Options", color = BarcaColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                 Spacer(Modifier.height(6.dp))
                 SettingToggleRow(
+                    title = "Camp Nou Stadium Backdrop",
+                    subtitle = "Blend night stadium artwork behind the glass",
+                    checked = settings.showStadiumBg
+                ) { updateSettings(settings.copy(showStadiumBg = it)) }
+                SettingToggleRow(
+                    title = "News & Transfer Ticker",
+                    subtitle = "Left-to-right clickable news & signings scroll",
+                    checked = settings.showNewsTicker
+                ) { updateSettings(settings.copy(showNewsTicker = it)) }
+                SettingToggleRow(
                     title = "Morning Spoiler Blur",
                     subtitle = "Hide FT/LIVE scores as '? – ?' until opened",
                     checked = settings.spoilerBlur
@@ -255,18 +340,18 @@ fun WidgetLabScreen(
                     fontSize = 11.sp
                 )
                 Spacer(Modifier.height(10.dp))
-                PinButton("Pin 4×2 Match Card", "Full crests, IST kickoff, live bar & scorers") {
+                PinButton("Pin 2×2 Season Hub", "Top-right crest, UCL/Copa/Supercopa, news & transfer scroll") {
+                    val ok = BarcelonaWidgetUpdater.requestPin(context, FormRankWidgetProvider::class.java)
+                    if (!ok) Toast.makeText(context, "Long-press home screen → Widgets → Barcelona 2", Toast.LENGTH_LONG).show()
+                }
+                Spacer(Modifier.height(8.dp))
+                PinButton("Pin 4×2 Match Card", "Dual crests, Camp Nou glass, cup strip & clickable ticker") {
                     val ok = BarcelonaWidgetUpdater.requestPin(context, MatchCardWidgetProvider::class.java)
                     if (!ok) Toast.makeText(context, "Long-press home screen → Widgets → Barcelona 2", Toast.LENGTH_LONG).show()
                 }
                 Spacer(Modifier.height(8.dp))
-                PinButton("Pin 4×1 Compact Bar", "Sleek single-row ticker with countdown/score") {
+                PinButton("Pin 4×1 Compact Bar", "Sleek single-row ticker with Camp Nou backdrop") {
                     val ok = BarcelonaWidgetUpdater.requestPin(context, CompactBarWidgetProvider::class.java)
-                    if (!ok) Toast.makeText(context, "Long-press home screen → Widgets → Barcelona 2", Toast.LENGTH_LONG).show()
-                }
-                Spacer(Modifier.height(8.dp))
-                PinButton("Pin 2×2 Form & Rank", "La Liga rank, points gap, streak & next match") {
-                    val ok = BarcelonaWidgetUpdater.requestPin(context, FormRankWidgetProvider::class.java)
                     if (!ok) Toast.makeText(context, "Long-press home screen → Widgets → Barcelona 2", Toast.LENGTH_LONG).show()
                 }
                 Spacer(Modifier.height(10.dp))
@@ -370,33 +455,177 @@ fun WidgetLabScreen(
 }
 
 @Composable
+private fun glassOverlayBrush(settings: WidgetSettings): Brush {
+    val alpha = (settings.opacityPercent.coerceIn(20, 85) / 100f)
+    val a = if (settings.showStadiumBg) (alpha * 0.85f).coerceIn(0.22f, 0.86f) else alpha
+    return when (settings.tint) {
+        WidgetTint.MINIMAL -> Brush.linearGradient(
+            listOf(Color(0xFF0E1626).copy(alpha = a), Color(0xFF1A1022).copy(alpha = a))
+        )
+        WidgetTint.BLAUGRANA -> Brush.linearGradient(
+            listOf(Color(0xFF00387A).copy(alpha = a), Color(0xFF880A3A).copy(alpha = a))
+        )
+        WidgetTint.MIDNIGHT -> Brush.linearGradient(
+            listOf(Color(0xFF070B16).copy(alpha = (a + 0.08f).coerceAtMost(0.90f)), Color(0xFF0E1220).copy(alpha = (a + 0.08f).coerceAtMost(0.90f)))
+        )
+        WidgetTint.LIGHT_FROST -> Brush.linearGradient(
+            listOf(Color(0xFFF8FAFC).copy(alpha = (a + 0.08f).coerceAtMost(0.90f)), Color(0xFFE8F0F8).copy(alpha = a))
+        )
+    }
+}
+
+@Composable
+private fun AnimatedNewsTickerBar(
+    item: NewsTickerItem?,
+    light: Boolean,
+    onNewsClick: (String) -> Unit
+) {
+    if (item == null) return
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onNewsClick(item.url) },
+        shape = RoundedCornerShape(9.dp),
+        color = Color(0x66060B16),
+        border = BorderStroke(0.8.dp, BarcaColors.Gold.copy(alpha = 0.35f))
+    ) {
+        AnimatedContent(
+            targetState = item,
+            transitionSpec = {
+                (slideInHorizontally { -it } + fadeIn()) togetherWith (slideOutHorizontally { it } + fadeOut())
+            },
+            label = "news_ticker"
+        ) { current ->
+            val isTransfer = current.tag.equals("TRANSFER", ignoreCase = true)
+            val txtColor = when {
+                isTransfer && light -> Color(0xFF92400E)
+                isTransfer -> BarcaColors.Gold
+                light -> Color(0xFF0F172A)
+                else -> Color(0xFFF8FAFC)
+            }
+            Text(
+                text = "${if (isTransfer) "🔁 TRANSFER" else current.tag} · ${current.headline} · ${current.source} ›",
+                color = txtColor,
+                fontSize = 9.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun LiveSeasonHubPreview(
+    feed: BarcelonaFeed,
+    stateMode: WidgetMode,
+    statusText: String,
+    fixture: com.barcelonafc.v2.data.FixtureItem?,
+    nowMillis: Long,
+    settings: WidgetSettings,
+    activeNews: NewsTickerItem?,
+    onNewsClick: (String) -> Unit
+) {
+    val light = settings.tint == WidgetTint.LIGHT_FROST
+    val primaryText = if (light) Color(0xFF0F172A) else Color.White
+    val secondaryText = if (light) Color(0xFF334155) else Color(0xFFE2E8F0)
+    val accentGold = if (light) Color(0xFFB45309) else Color(0xFFFDE047)
+
+    Box(
+        modifier = Modifier
+            .width(230.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .border(1.2.dp, Color.White.copy(alpha = if (light) 0.65f else 0.45f), RoundedCornerShape(24.dp))
+    ) {
+        if (settings.showStadiumBg) {
+            Image(
+                painter = painterResource(R.drawable.stadium_bg_tall),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.matchParentSize().alpha(if (light) 0.35f else 0.85f)
+            )
+        }
+        Box(modifier = Modifier.matchParentSize().background(glassOverlayBrush(settings)))
+        Column(modifier = Modifier.padding(13.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+                Column(Modifier.weight(1f)) {
+                    Text("#${feed.laLigaPos} LA LIGA", color = primaryText, fontWeight = FontWeight.Black, fontSize = 15.sp)
+                    Text("${feed.laLigaPts} pts (${feed.laLigaGap})", color = accentGold, fontWeight = FontWeight.Bold, fontSize = 11.5.sp)
+                }
+                Image(
+                    painter = painterResource(R.drawable.crest_barcelona),
+                    contentDescription = "FC Barcelona",
+                    modifier = Modifier.size(30.dp),
+                    contentScale = ContentScale.Fit
+                )
+            }
+            Surface(
+                shape = RoundedCornerShape(99.dp),
+                color = Color.Black.copy(alpha = 0.28f),
+                border = BorderStroke(0.6.dp, Color.White.copy(alpha = 0.25f))
+            ) {
+                Text(
+                    text = "${feed.streakText} · ${feed.laLigaForm.joinToString(" ")}",
+                    color = Color(0xFF6EE7B7),
+                    fontSize = 9.5.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                )
+            }
+            CupStatusPill("UCL", feed.uclWidgetText, Color(0xFF60A5FA), primaryText)
+            CupStatusPill("COPA", feed.copaStatus, Color(0xFF34D399), primaryText)
+            CupStatusPill("SC", feed.supercopaStatus, Color(0xFFFB7185), primaryText)
+            val nextTxt = fixture?.let {
+                when (stateMode) {
+                    WidgetMode.COUNTDOWN -> "Next: ${CrestResolver.compactName(it.home)} vs ${CrestResolver.compactName(it.away)} · ${MatchStateMachine.formatCountdown(it.kickoffMillis - nowMillis, true)}"
+                    WidgetMode.LIVE -> "$statusText · ${CrestResolver.compactName(it.home)} vs ${CrestResolver.compactName(it.away)}"
+                    WidgetMode.RESULT_HOLD -> if (settings.spoilerBlur) "FT · Hidden" else "FT ${it.scoreText} · ${CrestResolver.compactName(it.away)}"
+                }
+            } ?: "Tap to open"
+            Text(nextTxt, color = secondaryText, fontSize = 9.5.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (settings.showNewsTicker) {
+                AnimatedNewsTickerBar(activeNews, light, onNewsClick)
+            }
+        }
+    }
+}
+
+@Composable
+private fun CupStatusPill(label: String, value: String, accent: Color, valueColor: Color) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(9.dp),
+        color = Color(0x40000000),
+        border = BorderStroke(0.6.dp, Color.White.copy(alpha = 0.2f))
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(label, color = accent, fontSize = 9.sp, fontWeight = FontWeight.Black)
+            Text(value, color = valueColor, fontSize = 9.5.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+@Composable
 private fun LiveGlassWidgetPreview(
+    feed: BarcelonaFeed,
     stateMode: WidgetMode,
     statusText: String,
     fixture: com.barcelonafc.v2.data.FixtureItem?,
     nextTransitionMillis: Long,
     liveMinute: Int?,
     nowMillis: Long,
-    settings: WidgetSettings
+    settings: WidgetSettings,
+    activeNews: NewsTickerItem?,
+    onNewsClick: (String) -> Unit
 ) {
     val light = settings.tint == WidgetTint.LIGHT_FROST
-    val alpha = (settings.opacityPercent.coerceIn(20, 85) / 100f)
-    val bgBrush = when (settings.tint) {
-        WidgetTint.MINIMAL -> Brush.linearGradient(
-            listOf(Color(0xFF182234).copy(alpha = alpha), Color(0xFF1C1626).copy(alpha = alpha))
-        )
-        WidgetTint.BLAUGRANA -> Brush.linearGradient(
-            listOf(Color(0xFF003E82).copy(alpha = alpha), Color(0xFF8A0C3E).copy(alpha = alpha))
-        )
-        WidgetTint.MIDNIGHT -> Brush.linearGradient(
-            listOf(Color(0xFF090D18).copy(alpha = (alpha + 0.1f).coerceAtMost(0.92f)), Color(0xFF0F1422).copy(alpha = (alpha + 0.1f).coerceAtMost(0.92f)))
-        )
-        WidgetTint.LIGHT_FROST -> Brush.linearGradient(
-            listOf(Color(0xFFF8FAFC).copy(alpha = alpha), Color(0xFFEBF2FA).copy(alpha = alpha))
-        )
-    }
     val primaryText = if (light) Color(0xFF0F172A) else Color.White
-    val secondaryText = if (light) Color(0xFF475569) else Color(0xFFE2E8F0)
+    val secondaryText = if (light) Color(0xFF334155) else Color(0xFFE2E8F0)
     val accentGold = if (light) Color(0xFFB45309) else Color(0xFFFDE047)
     val winGreen = if (light) Color(0xFF047857) else Color(0xFF6EE7B7)
     val liveRed = if (light) Color(0xFFB91C1C) else Color(0xFFFCA5A5)
@@ -405,37 +634,47 @@ private fun LiveGlassWidgetPreview(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(22.dp))
-            .background(bgBrush)
-            .border(1.2.dp, Color.White.copy(alpha = if (light) 0.65f else 0.40f), RoundedCornerShape(22.dp))
-            .padding(14.dp)
+            .border(1.2.dp, Color.White.copy(alpha = if (light) 0.65f else 0.42f), RoundedCornerShape(22.dp))
     ) {
-        if (fixture == null) {
-            Text("BARCELONA 2", color = primaryText, fontWeight = FontWeight.Black)
-            return@Box
+        if (settings.showStadiumBg) {
+            Image(
+                painter = painterResource(R.drawable.stadium_bg_wide),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.matchParentSize().alpha(if (light) 0.35f else 0.85f)
+            )
         }
-        Column {
+        Box(modifier = Modifier.matchParentSize().background(glassOverlayBrush(settings)))
+        Column(modifier = Modifier.padding(14.dp)) {
+            if (fixture == null) {
+                Text("BARCELONA 2", color = primaryText, fontWeight = FontWeight.Black)
+                return@Column
+            }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Text(fixture.comp.uppercase(), color = primaryText, fontSize = 10.sp, fontWeight = FontWeight.Black, letterSpacing = 0.8.sp)
-                Surface(
-                    shape = RoundedCornerShape(99.dp),
-                    color = Color.Black.copy(alpha = if (light) 0.10f else 0.35f)
-                ) {
-                    val pillText = when {
-                        settings.spoilerBlur && stateMode == WidgetMode.RESULT_HOLD -> "FT · HIDDEN"
-                        else -> statusText
-                    }
+                Text(fixture.comp.uppercase(), color = primaryText, fontSize = 10.sp, fontWeight = FontWeight.Black)
+                Text(
+                    text = "${if (feed.uclPhase.equals("LEAGUE", true)) "UCL #${feed.uclPos}" else "UCL ${feed.uclWidgetText}"} · Copa ${feed.copaStatus.substringBefore(" ·")}",
+                    color = secondaryText,
+                    fontSize = 8.5.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(horizontal = 6.dp).weight(1f)
+                )
+                Surface(shape = RoundedCornerShape(99.dp), color = Color.Black.copy(alpha = if (light) 0.12f else 0.38f)) {
+                    val pillText = if (settings.spoilerBlur && stateMode == WidgetMode.RESULT_HOLD) "FT · HIDDEN" else statusText
                     val pillColor = when {
                         stateMode == WidgetMode.LIVE -> liveRed
                         stateMode == WidgetMode.RESULT_HOLD && !settings.spoilerBlur -> winGreen
                         else -> accentGold
                     }
-                    Text(pillText, color = pillColor, fontSize = 9.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp))
+                    Text(pillText, color = pillColor, fontSize = 9.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp))
                 }
             }
             Spacer(Modifier.height(10.dp))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                 TeamPreviewBadge(fixture.home, primaryText, light, Modifier.weight(1f))
-                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1.25f)) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1.3f)) {
                     when (stateMode) {
                         WidgetMode.COUNTDOWN -> {
                             Text("KICKOFF IN", color = secondaryText, fontSize = 9.sp, fontWeight = FontWeight.Bold)
@@ -449,12 +688,7 @@ private fun LiveGlassWidgetPreview(
                         }
                         WidgetMode.LIVE -> {
                             Text("LIVE MATCH", color = liveRed, fontSize = 9.sp, fontWeight = FontWeight.Bold)
-                            Text(
-                                text = if (settings.spoilerBlur) "? – ?" else fixture.scoreText,
-                                color = primaryText,
-                                fontSize = 24.sp,
-                                fontWeight = FontWeight.Black
-                            )
+                            Text(if (settings.spoilerBlur) "? – ?" else fixture.scoreText, color = primaryText, fontSize = 23.sp, fontWeight = FontWeight.Black)
                             Spacer(Modifier.height(3.dp))
                             LinearProgressIndicator(
                                 progress = { ((liveMinute ?: 45).coerceIn(1, 90) / 90f) },
@@ -466,29 +700,22 @@ private fun LiveGlassWidgetPreview(
                         WidgetMode.RESULT_HOLD -> {
                             val hrs = ((nextTransitionMillis - nowMillis) / 3_600_000L).coerceAtLeast(1L)
                             Text("NEXT IN ~${hrs}H", color = secondaryText, fontSize = 9.sp, fontWeight = FontWeight.Bold)
-                            Text(
-                                text = if (settings.spoilerBlur) "? – ?" else fixture.scoreText,
-                                color = primaryText,
-                                fontSize = 24.sp,
-                                fontWeight = FontWeight.Black
-                            )
+                            Text(if (settings.spoilerBlur) "? – ?" else fixture.scoreText, color = primaryText, fontSize = 23.sp, fontWeight = FontWeight.Black)
                             if (settings.showScorers && !settings.spoilerBlur && !fixture.scorers.isNullOrBlank()) {
                                 Text("⚽ ${fixture.scorers}", color = secondaryText, fontSize = 9.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
                     }
+                    Text(MatchStateMachine.formatIstKickoff(fixture.kickoffMillis, fixture.timeTbc), color = accentGold, fontSize = 9.5.sp, fontWeight = FontWeight.ExtraBold)
+                    if (settings.showVenue && fixture.venue.isNotBlank()) {
+                        Text(fixture.venue, color = secondaryText, fontSize = 8.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
                 }
                 TeamPreviewBadge(fixture.away, primaryText, light, Modifier.weight(1f))
             }
-            Spacer(Modifier.height(10.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(MatchStateMachine.formatIstKickoff(fixture.kickoffMillis, fixture.timeTbc), color = accentGold, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold)
-                    if (settings.showVenue && fixture.venue.isNotBlank()) {
-                        Text(fixture.venue, color = secondaryText, fontSize = 9.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
-                }
-                Text("TAP ›", color = primaryText.copy(alpha = 0.8f), fontSize = 9.sp, fontWeight = FontWeight.Black)
+            if (settings.showNewsTicker) {
+                Spacer(Modifier.height(8.dp))
+                AnimatedNewsTickerBar(activeNews, light, onNewsClick)
             }
         }
     }
@@ -499,7 +726,7 @@ private fun TeamPreviewBadge(team: String, textColor: Color, light: Boolean, mod
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             modifier = Modifier
-                .size(44.dp)
+                .size(42.dp)
                 .clip(CircleShape)
                 .background(Color.White.copy(alpha = if (light) 0.7f else 0.16f))
                 .border(1.dp, Color.White.copy(alpha = 0.35f), CircleShape),
@@ -508,15 +735,15 @@ private fun TeamPreviewBadge(team: String, textColor: Color, light: Boolean, mod
             Image(
                 painter = painterResource(CrestResolver.resForTeam(team)),
                 contentDescription = team,
-                modifier = Modifier.size(32.dp),
+                modifier = Modifier.size(30.dp),
                 contentScale = ContentScale.Fit
             )
         }
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(3.dp))
         Text(
             text = CrestResolver.shortName(team),
             color = textColor,
-            fontSize = 10.sp,
+            fontSize = 9.5.sp,
             fontWeight = FontWeight.Black,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis

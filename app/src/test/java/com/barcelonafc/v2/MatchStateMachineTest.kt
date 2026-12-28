@@ -84,4 +84,19 @@ class MatchStateMachineTest {
         val after = MatchStateMachine.resolveWidgetState(sampleFixtures(), espKo - 10_000L, DemoPhase.AFTER)
         assertEquals("osa-bar", after!!.fixture.id)
     }
+
+    @Test
+    fun uclWidgetTextSwitchesAfterLeaguePhase() {
+        val base = com.barcelonafc.v2.data.BarcelonaFeed(
+            version = "2026-12-28", season = "2026–27", coach = "Hansi Flick", streakText = "12 Wins",
+            laLigaPos = 1, laLigaPts = 51, laLigaGap = "+8", laLigaForm = listOf("W", "W", "W"),
+            uclPos = 2, uclPts = 15, uclPhase = "LEAGUE", uclStatusText = "",
+            broadcastIndia = emptyMap(), availability = emptyList(), matches = emptyMap(),
+            fixtures = emptyList(), laLigaTable = emptyList(), uclTable = emptyList(),
+            squad = emptyList(), leaders = emptyList(), yearStats = emptyList()
+        )
+        assertEquals("#2 · 15 pts", base.uclWidgetText)
+        assertEquals("R16", base.copy(uclPhase = "R16").uclWidgetText)
+        assertEquals("QF vs PSG", base.copy(uclPhase = "QF", uclStatusText = "QF vs PSG").uclWidgetText)
+    }
 }

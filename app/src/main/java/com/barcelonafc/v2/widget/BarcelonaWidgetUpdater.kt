@@ -18,15 +18,24 @@ import com.barcelonafc.v2.data.BarcelonaFeed
 import com.barcelonafc.v2.data.BarcelonaRepository
 import com.barcelonafc.v2.data.CrestResolver
 import com.barcelonafc.v2.data.MatchStateMachine
+import com.barcelonafc.v2.data.NewsTickerItem
 import com.barcelonafc.v2.data.WidgetDisplayState
 import com.barcelonafc.v2.data.WidgetMode
 import com.barcelonafc.v2.data.WidgetPrefs
 import com.barcelonafc.v2.data.WidgetSettings
+import java.util.Locale
 
 object BarcelonaWidgetUpdater {
     private const val TAG = "Barcelona2Widgets"
     const val ACTION_WIDGET_REFRESH = "com.barcelonafc.v2.ACTION_WIDGET_REFRESH"
     const val EXTRA_MATCH_ID = "extra_match_id"
+
+    private val NEWS_VIEW_IDS = intArrayOf(
+        R.id.tv_news_item_0,
+        R.id.tv_news_item_1,
+        R.id.tv_news_item_2,
+        R.id.tv_news_item_3
+    )
 
     fun updateAll(context: Context): String? {
         return try {
@@ -44,7 +53,7 @@ object BarcelonaWidgetUpdater {
             val state = MatchStateMachine.resolveWidgetState(feed.fixtures, now, settings.demoPhase)
 
             for (id in cardIds) {
-                runCatching { updateMatchCard(appCtx, mgr, id, state, settings, now) }
+                runCatching { updateMatchCard(appCtx, mgr, id, feed, state, settings, now) }
                     .onFailure { Log.e(TAG, "4x2 update failed $id", it) }
             }
             for (id in compactIds) {
@@ -91,10 +100,62 @@ object BarcelonaWidgetUpdater {
         views.setOnClickPendingIntent(R.id.widget_root, pi)
     }
 
+    private fun bindNewsTicker(
+        context: Context,
+        views: RemoteViews,
+        items: List<NewsTickerItem>,
+        show: Boolean,
+        light: Boolean,
+        baseRequestCode: Int,
+        includeSource: Boolean
+    ) {
+        if (!show || items.isEmpty()) {
+            views.setViewVisibility(R.id.vf_news_ticker, View.GONE)
+            return
+        }
+        views.setViewVisibility(R.id.vf_news_ticker, View.VISIBLE)
+
+        val newsColor = if (light) Color.parseColor("#0F172A") else Color.parseColor("#F8FAFC")
+        val transferColor = if (light) Color.parseColor("#92400E") else Color.parseColor("#FDE047")
+
+        NEWS_VIEW_IDS.forEachIndexed { idx, viewId ->
+            val item = items[idx % items.size]
+            val isTransfer = item.tag.equals("TRANSFER", ignoreCase = true)
+            val prefix = if (isTransfer) "🔁 TRANSFER" else item.tag.uppercase(Locale.ENGLISH)
+            val suffix = if (includeSource && item.source.isNotBlank()) " · ${item.source} ›" else " ›"
+            views.setTextViewText(viewId, "$prefix · ${item.headline}$suffix")
+            views.setTextColor(viewId, if (isTransfer) transferColor else newsColor)
+
+            // Tapping this news/transfer slide opens its exact source page in browser
+            val openUrlIntent = Intent(Intent.ACTION_VIEW, Uri.parse(item.url)).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            }
+            val pi = PendingIntent.getActivity(
+                context,
+                baseRequestCode + idx,
+                openUrlIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            views.setOnClickPendingIntent(viewId, pi)
+        }
+    }
+
+    private fun buildCompactCupSummary(feed: BarcelonaFeed): String {
+        val uclShort = if (feed.uclPhase.equals("LEAGUE", ignoreCase = true)) {
+            "UCL #${feed.uclPos}"
+        } else {
+            "UCL ${feed.uclWidgetText}"
+        }
+        val copaShort = "Copa ${feed.copaStatus.substringBefore(" ·")}"
+        val superShort = "SC ${feed.supercopaStatus.substringBefore(" ·")}"
+        return "$uclShort · $copaShort · $superShort"
+    }
+
     private fun updateMatchCard(
         context: Context,
         mgr: AppWidgetManager,
         appWidgetId: Int,
+        feed: BarcelonaFeed,
         state: WidgetDisplayState?,
         settings: WidgetSettings,
         now: Long
@@ -102,23 +163,42 @@ object BarcelonaWidgetUpdater {
         val views = RemoteViews(context.packageName, R.layout.widget_match_card)
         val light = WidgetBackgroundFactory.isLight(settings.tint)
         val primaryText = if (light) Color.parseColor("#0F172A") else Color.WHITE
-        val secondaryText = if (light) Color.parseColor("#475569") else Color.parseColor("#E2E8F0")
+        val secondaryText = if (light) Color.parseColor("#334155") else Color.parseColor("#E2E8F0")
         val accentGold = if (light) Color.parseColor("#B45309") else Color.parseColor("#FDE047")
         val winGreen = if (light) Color.parseColor("#047857") else Color.parseColor("#6EE7B7")
         val liveRed = if (light) Color.parseColor("#B91C1C") else Color.parseColor("#FCA5A5")
 
-        val bg = WidgetBackgroundFactory.createGlassCardBitmap(900, 420, 52f, settings.opacityPercent, settings.tint)
+        val bg = WidgetBackgroundFactory.createGlassCardBitmap(
+            widthPx = 900,
+            heightPx = 440,
+            cornerPx = 52f,
+            opacityPercent = settings.opacityPercent,
+            tint = settings.tint,
+            context = context,
+            stadiumResId = R.drawable.stadium_bg_wide,
+            showStadium = settings.showStadiumBg
+        )
         views.setImageViewBitmap(R.id.iv_widget_bg, bg)
 
         val targetId = state?.fixture?.detailId ?: "esp-bar"
         bindTapIntent(context, views, 1000 + appWidgetId, targetId)
+        bindNewsTicker(
+            context = context,
+            views = views,
+            items = feed.newsTicker,
+            show = settings.showNewsTicker,
+            light = light,
+            baseRequestCode = 5000 + (appWidgetId * 10),
+            includeSource = true
+        )
 
         views.setTextColor(R.id.tv_competition, primaryText)
         views.setTextColor(R.id.tv_home_name, primaryText)
         views.setTextColor(R.id.tv_away_name, primaryText)
         views.setTextColor(R.id.tv_countdown_label, secondaryText)
         views.setTextColor(R.id.tv_venue, secondaryText)
-        views.setTextColor(R.id.tv_tap_hint, primaryText)
+        views.setTextViewText(R.id.tv_card_cups, buildCompactCupSummary(feed))
+        views.setTextColor(R.id.tv_card_cups, secondaryText)
 
         if (state == null) {
             views.setTextViewText(R.id.tv_competition, "BARCELONA 2")
@@ -129,12 +209,13 @@ object BarcelonaWidgetUpdater {
         }
 
         val f = state.fixture
-        views.setTextViewText(R.id.tv_competition, f.comp.uppercase())
+        views.setTextViewText(R.id.tv_competition, f.comp.uppercase(Locale.ENGLISH))
         views.setTextViewText(R.id.tv_home_name, CrestResolver.shortName(f.home))
         views.setTextViewText(R.id.tv_away_name, CrestResolver.shortName(f.away))
         views.setImageViewResource(R.id.iv_home_crest, CrestResolver.resForTeam(f.home))
         views.setImageViewResource(R.id.iv_away_crest, CrestResolver.resForTeam(f.away))
-        views.setTextViewText(R.id.tv_venue, if (settings.showVenue) f.venue else "")
+        views.setViewVisibility(R.id.tv_venue, if (settings.showVenue && f.venue.isNotBlank()) View.VISIBLE else View.GONE)
+        views.setTextViewText(R.id.tv_venue, f.venue)
         views.setTextViewText(R.id.tv_kickoff_ist, MatchStateMachine.formatIstKickoff(f.kickoffMillis, f.timeTbc))
         views.setTextColor(R.id.tv_kickoff_ist, accentGold)
 
@@ -202,7 +283,16 @@ object BarcelonaWidgetUpdater {
         val winGreen = if (light) Color.parseColor("#047857") else Color.parseColor("#6EE7B7")
         val liveRed = if (light) Color.parseColor("#B91C1C") else Color.parseColor("#FCA5A5")
 
-        val bg = WidgetBackgroundFactory.createGlassCardBitmap(900, 185, 42f, settings.opacityPercent, settings.tint)
+        val bg = WidgetBackgroundFactory.createGlassCardBitmap(
+            widthPx = 900,
+            heightPx = 185,
+            cornerPx = 42f,
+            opacityPercent = settings.opacityPercent,
+            tint = settings.tint,
+            context = context,
+            stadiumResId = R.drawable.stadium_bg_wide,
+            showStadium = settings.showStadiumBg
+        )
         views.setImageViewBitmap(R.id.iv_widget_bg, bg)
 
         val targetId = state?.fixture?.detailId ?: "esp-bar"
@@ -216,7 +306,7 @@ object BarcelonaWidgetUpdater {
         }
 
         val f = state.fixture
-        val compShort = f.comp.substringBefore(" ·").uppercase()
+        val compShort = f.comp.substringBefore(" ·").uppercase(Locale.ENGLISH)
         views.setImageViewResource(R.id.iv_home_crest, CrestResolver.resForTeam(f.home))
         views.setImageViewResource(R.id.iv_away_crest, CrestResolver.resForTeam(f.away))
         views.setTextViewText(R.id.tv_compact_title, "${CrestResolver.compactName(f.home)} vs ${CrestResolver.compactName(f.away)}")
@@ -260,14 +350,35 @@ object BarcelonaWidgetUpdater {
         val views = RemoteViews(context.packageName, R.layout.widget_form_rank)
         val light = WidgetBackgroundFactory.isLight(settings.tint)
         val primaryText = if (light) Color.parseColor("#0F172A") else Color.WHITE
-        val secondaryText = if (light) Color.parseColor("#475569") else Color.parseColor("#E2E8F0")
+        val secondaryText = if (light) Color.parseColor("#334155") else Color.parseColor("#E2E8F0")
         val accentGold = if (light) Color.parseColor("#B45309") else Color.parseColor("#FDE047")
+        val uclColor = if (light) Color.parseColor("#1D4ED8") else Color.parseColor("#60A5FA")
+        val copaColor = if (light) Color.parseColor("#047857") else Color.parseColor("#34D399")
+        val superColor = if (light) Color.parseColor("#BE123C") else Color.parseColor("#FB7185")
 
-        val bg = WidgetBackgroundFactory.createGlassCardBitmap(460, 460, 56f, settings.opacityPercent, settings.tint)
+        val bg = WidgetBackgroundFactory.createGlassCardBitmap(
+            widthPx = 540,
+            heightPx = 680,
+            cornerPx = 56f,
+            opacityPercent = settings.opacityPercent,
+            tint = settings.tint,
+            context = context,
+            stadiumResId = R.drawable.stadium_bg_tall,
+            showStadium = settings.showStadiumBg
+        )
         views.setImageViewBitmap(R.id.iv_widget_bg, bg)
 
         val targetId = state?.fixture?.detailId ?: "esp-bar"
         bindTapIntent(context, views, 3000 + appWidgetId, targetId)
+        bindNewsTicker(
+            context = context,
+            views = views,
+            items = feed.newsTicker,
+            show = settings.showNewsTicker,
+            light = light,
+            baseRequestCode = 7000 + (appWidgetId * 10),
+            includeSource = true
+        )
 
         views.setImageViewResource(R.id.iv_mini_crest, R.drawable.crest_barcelona)
         views.setTextViewText(R.id.tv_mini_rank, "#${feed.laLigaPos} LA LIGA")
@@ -275,12 +386,26 @@ object BarcelonaWidgetUpdater {
         views.setTextViewText(R.id.tv_mini_pts, "${feed.laLigaPts} pts (${feed.laLigaGap})")
         views.setTextColor(R.id.tv_mini_pts, accentGold)
         views.setTextViewText(R.id.tv_mini_streak, "${feed.streakText} · ${feed.laLigaForm.joinToString(" ")}")
-        views.setTextColor(R.id.tv_mini_streak, Color.parseColor("#6EE7B7"))
+        views.setTextColor(R.id.tv_mini_streak, copaColor)
+
+        // Dynamic UCL status: "#2 · 15 pts" in league phase -> auto-switches to knockout stage when done!
+        views.setTextColor(R.id.tv_mini_ucl_label, uclColor)
+        views.setTextViewText(R.id.tv_mini_ucl_val, feed.uclWidgetText)
+        views.setTextColor(R.id.tv_mini_ucl_val, primaryText)
+
+        // Copa del Rey & Supercopa live status
+        views.setTextColor(R.id.tv_mini_copa_label, copaColor)
+        views.setTextViewText(R.id.tv_mini_copa_val, feed.copaStatus)
+        views.setTextColor(R.id.tv_mini_copa_val, primaryText)
+
+        views.setTextColor(R.id.tv_mini_super_label, superColor)
+        views.setTextViewText(R.id.tv_mini_super_val, feed.supercopaStatus)
+        views.setTextColor(R.id.tv_mini_super_val, primaryText)
 
         val nextText = state?.let {
             when (it.mode) {
-                WidgetMode.COUNTDOWN -> "Next: ${CrestResolver.compactName(it.fixture.home)} vs ${CrestResolver.compactName(it.fixture.away)}\n${MatchStateMachine.formatCountdown(it.fixture.kickoffMillis - now, true)}"
-                WidgetMode.LIVE -> "${it.statusText}\n${CrestResolver.compactName(it.fixture.home)} vs ${CrestResolver.compactName(it.fixture.away)}"
+                WidgetMode.COUNTDOWN -> "Next: ${CrestResolver.compactName(it.fixture.home)} vs ${CrestResolver.compactName(it.fixture.away)} · ${MatchStateMachine.formatCountdown(it.fixture.kickoffMillis - now, true)}"
+                WidgetMode.LIVE -> "${it.statusText} · ${CrestResolver.compactName(it.fixture.home)} vs ${CrestResolver.compactName(it.fixture.away)}"
                 WidgetMode.RESULT_HOLD -> if (settings.spoilerBlur) "FT · Tap to reveal" else "FT ${it.fixture.scoreText} · ${CrestResolver.compactName(it.fixture.away)}"
             }
         } ?: "Tap to open"

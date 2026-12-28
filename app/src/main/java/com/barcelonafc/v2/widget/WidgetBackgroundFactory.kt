@@ -1,26 +1,48 @@
 package com.barcelonafc.v2.widget
 
+import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Shader
 import com.barcelonafc.v2.data.WidgetTint
 
 /**
- * Generates crisp anti-aliased 3D frosted-glass card bitmaps at runtime so the user's
- * in-app Opacity slider & Tint picker update real Android home-screen widgets instantly.
+ * Generates crisp anti-aliased 3D frosted-glass card bitmaps at runtime, optionally
+ * compositing the moody Camp Nou night stadium graphic underneath the translucent tint
+ * so the user's in-app Opacity slider & Tint picker control how vividly the stadium shines through.
  */
 object WidgetBackgroundFactory {
+    private val stadiumCache = mutableMapOf<Int, Bitmap>()
+
+    private fun loadStadiumBitmap(context: Context, resId: Int): Bitmap? {
+        synchronized(stadiumCache) {
+            stadiumCache[resId]?.takeIf { !it.isRecycled }?.let { return it }
+            return try {
+                val decoded = BitmapFactory.decodeResource(context.resources, resId)
+                if (decoded != null) stadiumCache[resId] = decoded
+                decoded
+            } catch (_: Throwable) {
+                null
+            }
+        }
+    }
 
     fun createGlassCardBitmap(
         widthPx: Int,
         heightPx: Int,
         cornerPx: Float,
         opacityPercent: Int,
-        tint: WidgetTint
+        tint: WidgetTint,
+        context: Context? = null,
+        stadiumResId: Int? = null,
+        showStadium: Boolean = true
     ): Bitmap {
         val w = widthPx.coerceAtLeast(120)
         val h = heightPx.coerceAtLeast(60)
@@ -39,27 +61,64 @@ object WidgetBackgroundFactory {
         val shadowRect = RectF(cardRect.left + 2f, cardRect.top + 6f, cardRect.right - 2f, cardRect.bottom + 7f)
         canvas.drawRoundRect(shadowRect, cornerPx + 2f, cornerPx + 2f, shadowPaint)
 
-        // 2. Main translucent tinted body
+        val clipPath = Path().apply {
+            addRoundRect(cardRect, cornerPx, cornerPx, Path.Direction.CW)
+        }
+
+        // 2. Optional Camp Nou stadium background graphic (center-cropped inside rounded glass)
+        if (showStadium && context != null && stadiumResId != null) {
+            loadStadiumBitmap(context, stadiumResId)?.let { stadium ->
+                val saved = canvas.save()
+                canvas.clipPath(clipPath)
+                val dstW = cardRect.width()
+                val dstH = cardRect.height()
+                val srcRatio = stadium.width.toFloat() / stadium.height.toFloat()
+                val dstRatio = dstW / dstH
+                val srcRect = if (srcRatio > dstRatio) {
+                    val cropW = (stadium.height * dstRatio).toInt().coerceAtLeast(1)
+                    val left = ((stadium.width - cropW) / 2).coerceAtLeast(0)
+                    Rect(left, 0, left + cropW, stadium.height)
+                } else {
+                    val cropH = (stadium.width / dstRatio).toInt().coerceAtLeast(1)
+                    // Bias slightly lower so the glowing green pitch stays visible
+                    val top = ((stadium.height - cropH) * 0.62f).toInt().coerceIn(0, (stadium.height - cropH).coerceAtLeast(0))
+                    Rect(0, top, stadium.width, top + cropH)
+                }
+                val imgAlpha = if (tint == WidgetTint.LIGHT_FROST) 90 else 210
+                val imgPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
+                    this.alpha = imgAlpha
+                }
+                canvas.drawBitmap(stadium, srcRect, cardRect, imgPaint)
+                canvas.restoreToCount(saved)
+            }
+        }
+
+        // 3. Translucent frosted tint overlay
+        val overlayAlpha = if (showStadium && stadiumResId != null) {
+            (alpha * 0.88f).toInt().coerceIn(48, 215)
+        } else {
+            alpha
+        }
         val (cStart, cMid, cEnd) = when (tint) {
             WidgetTint.MINIMAL -> Triple(
-                Color.argb(alpha, 24, 34, 52),
-                Color.argb((alpha * 0.90f).toInt(), 18, 25, 40),
-                Color.argb(alpha, 28, 22, 38)
+                Color.argb(overlayAlpha, 14, 22, 38),
+                Color.argb((overlayAlpha * 0.90f).toInt(), 12, 18, 32),
+                Color.argb(overlayAlpha, 26, 16, 34)
             )
             WidgetTint.BLAUGRANA -> Triple(
-                Color.argb(alpha, 0, 62, 130),
-                Color.argb((alpha * 0.92f).toInt(), 16, 28, 64),
-                Color.argb(alpha, 138, 12, 62)
+                Color.argb(overlayAlpha, 0, 56, 122),
+                Color.argb((overlayAlpha * 0.90f).toInt(), 12, 24, 58),
+                Color.argb(overlayAlpha, 136, 10, 58)
             )
             WidgetTint.MIDNIGHT -> Triple(
-                Color.argb((alpha + 25).coerceAtMost(235), 9, 13, 24),
-                Color.argb((alpha + 20).coerceAtMost(230), 12, 17, 30),
-                Color.argb((alpha + 25).coerceAtMost(235), 15, 20, 34)
+                Color.argb((overlayAlpha + 22).coerceAtMost(228), 7, 11, 22),
+                Color.argb((overlayAlpha + 16).coerceAtMost(222), 10, 15, 28),
+                Color.argb((overlayAlpha + 22).coerceAtMost(228), 14, 18, 32)
             )
             WidgetTint.LIGHT_FROST -> Triple(
-                Color.argb(alpha, 248, 250, 252),
-                Color.argb((alpha * 0.92f).toInt(), 235, 242, 250),
-                Color.argb(alpha, 241, 245, 249)
+                Color.argb((overlayAlpha + 18).coerceAtMost(230), 248, 250, 252),
+                Color.argb(overlayAlpha, 232, 240, 248),
+                Color.argb((overlayAlpha + 12).coerceAtMost(225), 241, 245, 249)
             )
         }
 
@@ -73,7 +132,7 @@ object WidgetBackgroundFactory {
         }
         canvas.drawRoundRect(cardRect, cornerPx, cornerPx, bodyPaint)
 
-        // 3. Diagonal top-left glass specular sheen
+        // 4. Diagonal top-left glass specular sheen
         val sheenStart = if (tint == WidgetTint.LIGHT_FROST) Color.argb(120, 255, 255, 255) else Color.argb(56, 255, 255, 255)
         val sheenPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(
@@ -85,11 +144,11 @@ object WidgetBackgroundFactory {
         }
         canvas.drawRoundRect(cardRect, cornerPx, cornerPx, sheenPaint)
 
-        // 4. Crisp 3D rim border
+        // 5. Crisp 3D rim border
         val rimColor = if (tint == WidgetTint.LIGHT_FROST) {
-            Color.argb(165, 255, 255, 255)
+            Color.argb(170, 255, 255, 255)
         } else {
-            Color.argb(105, 255, 255, 255)
+            Color.argb(118, 255, 255, 255)
         }
         val rimPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE

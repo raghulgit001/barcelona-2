@@ -19,10 +19,11 @@
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:paddingLeft="14dp"
-        android:paddingTop="11dp"
+        android:paddingTop="10dp"
         android:paddingRight="14dp"
-        android:paddingBottom="13dp">
+        android:paddingBottom="12dp">
 
+        <!-- Top row: Competition pill, cup summary badge, status pill & subtle smaller corner Barca emblem -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -37,20 +38,29 @@
                 android:ellipsize="end"
                 android:fontFamily="sans-serif-medium"
                 android:maxLines="1"
-                android:paddingLeft="10dp"
-                android:paddingTop="3dp"
-                android:paddingRight="10dp"
-                android:paddingBottom="3dp"
+                android:paddingLeft="9dp"
+                android:paddingTop="2dp"
+                android:paddingRight="9dp"
+                android:paddingBottom="2dp"
                 android:text="LA LIGA · MD18"
                 android:textColor="#FFFFFF"
-                android:textSize="11sp"
+                android:textSize="10.5sp"
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/tv_card_cups"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
                 android:layout_weight="1"
-                android:text="" />
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="UCL #2 · Copa Rd16 · SC SF1"
+                android:textColor="#E2E8F0"
+                android:textSize="9sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tv_status_pill"
@@ -58,35 +68,36 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/pill_bg"
                 android:fontFamily="sans-serif-black"
-                android:paddingLeft="10dp"
-                android:paddingTop="3dp"
-                android:paddingRight="10dp"
-                android:paddingBottom="3dp"
+                android:paddingLeft="9dp"
+                android:paddingTop="2dp"
+                android:paddingRight="9dp"
+                android:paddingBottom="2dp"
                 android:text="NEXT"
                 android:textColor="#FDE047"
-                android:textSize="10.5sp"
+                android:textSize="10sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
+        <!-- Match Row -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="3dp"
             android:layout_weight="1"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <LinearLayout
-                android:layout_width="74dp"
+                android:layout_width="68dp"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:orientation="vertical">
 
                 <FrameLayout
-                    android:layout_width="52dp"
-                    android:layout_height="52dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:background="@drawable/crest_pedestal"
-                    android:padding="7dp">
+                    android:padding="6dp">
                     <ImageView
                         android:id="@+id/iv_home_crest"
                         android:layout_width="match_parent"
@@ -100,7 +111,7 @@
                     android:id="@+id/tv_home_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
+                    android:layout_marginTop="2dp"
                     android:ellipsize="end"
                     android:fontFamily="sans-serif-black"
                     android:maxLines="1"
@@ -109,7 +120,7 @@
                     android:shadowRadius="2"
                     android:text="ESPANYOL"
                     android:textColor="#FFFFFF"
-                    android:textSize="11sp"
+                    android:textSize="10.5sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -129,7 +140,7 @@
                     android:letterSpacing="0.08"
                     android:text="KICKOFF IN"
                     android:textColor="#E2E8F0"
-                    android:textSize="9.5sp"
+                    android:textSize="9sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -143,7 +154,7 @@
                     android:shadowRadius="4"
                     android:text="5d 18h 20m"
                     android:textColor="#FFFFFF"
-                    android:textSize="22sp"
+                    android:textSize="21sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -157,7 +168,7 @@
                     android:shadowRadius="4"
                     android:text="3 – 0"
                     android:textColor="#FFFFFF"
-                    android:textSize="28sp"
+                    android:textSize="26sp"
                     android:textStyle="bold"
                     android:visibility="gone" />
 
@@ -166,7 +177,7 @@
                     style="?android:attr/progressBarStyleHorizontal"
                     android:layout_width="match_parent"
                     android:layout_height="5dp"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="3dp"
                     android:max="90"
                     android:progress="0"
                     android:progressDrawable="@drawable/live_progress_drawable"
@@ -182,33 +193,43 @@
                     android:maxLines="1"
                     android:text=""
                     android:textColor="#E2E8F0"
-                    android:textSize="9.5sp"
+                    android:textSize="9sp"
                     android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/tv_kickoff_ist"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="1dp"
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:text="Sun, 03 Jan · 1:30 AM IST"
                     android:textColor="#FDE047"
-                    android:textSize="11sp"
+                    android:textSize="10.5sp"
                     android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_venue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="RCDE Stadium"
+                    android:textColor="#CBD5E1"
+                    android:textSize="9sp" />
             </LinearLayout>
 
             <LinearLayout
-                android:layout_width="74dp"
+                android:layout_width="68dp"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:orientation="vertical">
 
                 <FrameLayout
-                    android:layout_width="52dp"
-                    android:layout_height="52dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:background="@drawable/crest_pedestal"
-                    android:padding="7dp">
+                    android:padding="6dp">
                     <ImageView
                         android:id="@+id/iv_away_crest"
                         android:layout_width="match_parent"
@@ -222,7 +243,7 @@
                     android:id="@+id/tv_away_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
+                    android:layout_marginTop="2dp"
                     android:ellipsize="end"
                     android:fontFamily="sans-serif-black"
                     android:maxLines="1"
@@ -231,37 +252,78 @@
                     android:shadowRadius="2"
                     android:text="BARCELONA"
                     android:textColor="#FFFFFF"
-                    android:textSize="11sp"
+                    android:textSize="10.5sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
 
-        <LinearLayout
+        <!-- Bottom clickable left-to-right scrolling News & Transfer Ticker -->
+        <ViewFlipper
+            android:id="@+id/vf_news_ticker"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:layout_marginTop="3dp"
+            android:autoStart="true"
+            android:background="@drawable/ticker_bg"
+            android:flipInterval="4800"
+            android:inAnimation="@android:anim/slide_in_left"
+            android:outAnimation="@android:anim/slide_out_right"
+            android:paddingLeft="8dp"
+            android:paddingTop="3dp"
+            android:paddingRight="8dp"
+            android:paddingBottom="3dp">
 
             <TextView
-                android:id="@+id/tv_venue"
-                android:layout_width="0dp"
+                android:id="@+id/tv_news_item_0"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
+                android:clickable="true"
                 android:ellipsize="end"
+                android:focusable="true"
                 android:maxLines="1"
-                android:text="RCDE Stadium"
-                android:textColor="#E2E8F0"
-                android:textSize="10sp" />
+                android:text="NEWS · Frantic Jan 2027: up to 9 games await Flick ›"
+                android:textColor="#F8FAFC"
+                android:textSize="9sp"
+                android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/tv_tap_hint"
-                android:layout_width="wrap_content"
+                android:id="@+id/tv_news_item_1"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Barcelona 2 →"
-                android:textColor="#FFFFFF"
-                android:textSize="10sp"
+                android:clickable="true"
+                android:ellipsize="end"
+                android:focusable="true"
+                android:maxLines="1"
+                android:text="TRANSFER · Jan 2027 wishlist: left-footed CB priority ›"
+                android:textColor="#FDE047"
+                android:textSize="9sp"
                 android:textStyle="bold" />
-        </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_news_item_2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:ellipsize="end"
+                android:focusable="true"
+                android:maxLines="1"
+                android:text="CLUB · 33 La Liga wins in 2026 equals all-time record ›"
+                android:textColor="#F8FAFC"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_news_item_3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:ellipsize="end"
+                android:focusable="true"
+                android:maxLines="1"
+                android:text="TRANSFER · 2026/27 ins: Cancelo, Gordon, Adeyemi, Rodri ›"
+                android:textColor="#FDE047"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+        </ViewFlipper>
     </LinearLayout>
 </FrameLayout>

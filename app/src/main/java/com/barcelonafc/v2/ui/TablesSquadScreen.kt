@@ -87,8 +87,8 @@ fun TablesSquadScreen(feed: BarcelonaFeed) {
                 )
                 RoadmapCard(
                     title = "CHAMPIONS LG",
-                    main = "#${feed.uclPos} · ${feed.uclPts} pts",
-                    sub = "League phase",
+                    main = feed.uclWidgetText,
+                    sub = if (feed.uclPhase.equals("LEAGUE", ignoreCase = true)) "League phase" else "Knockout stage",
                     accent = BarcaColors.Gold,
                     modifier = Modifier.weight(1f)
                 )
@@ -97,15 +97,15 @@ fun TablesSquadScreen(feed: BarcelonaFeed) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 RoadmapCard(
                     title = "COPA DEL REY",
-                    main = "Round of 16",
-                    sub = "Active run",
+                    main = feed.copaStatus,
+                    sub = feed.copaNote,
                     accent = BarcaColors.WinGreen,
                     modifier = Modifier.weight(1f)
                 )
                 RoadmapCard(
                     title = "SUPERCOPA",
-                    main = "SF1 vs ATM",
-                    sub = "03 Feb · IST",
+                    main = feed.supercopaStatus,
+                    sub = feed.supercopaNote,
                     accent = BarcaColors.GarnetBright,
                     modifier = Modifier.weight(1f)
                 )

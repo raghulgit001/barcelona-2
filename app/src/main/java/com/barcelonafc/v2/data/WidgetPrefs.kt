@@ -11,6 +11,8 @@ object WidgetPrefs {
     private const val KEY_SHOW_VENUE = "w_show_venue"
     private const val KEY_SHOW_SCORERS = "w_show_scorers"
     private const val KEY_COMPACT_CD = "w_compact_cd"
+    private const val KEY_SHOW_STADIUM = "w_show_stadium"
+    private const val KEY_SHOW_NEWS = "w_show_news"
     private const val KEY_DEMO_PHASE = "w_demo_phase"
     private const val KEY_LAST_SYNC = "last_sync_label"
 
@@ -30,6 +32,8 @@ object WidgetPrefs {
             showVenue = p.getBoolean(KEY_SHOW_VENUE, true),
             showScorers = p.getBoolean(KEY_SHOW_SCORERS, true),
             compactCountdown = p.getBoolean(KEY_COMPACT_CD, false),
+            showStadiumBg = p.getBoolean(KEY_SHOW_STADIUM, true),
+            showNewsTicker = p.getBoolean(KEY_SHOW_NEWS, true),
             demoPhase = demo
         )
     }
@@ -42,6 +46,8 @@ object WidgetPrefs {
             .putBoolean(KEY_SHOW_VENUE, s.showVenue)
             .putBoolean(KEY_SHOW_SCORERS, s.showScorers)
             .putBoolean(KEY_COMPACT_CD, s.compactCountdown)
+            .putBoolean(KEY_SHOW_STADIUM, s.showStadiumBg)
+            .putBoolean(KEY_SHOW_NEWS, s.showNewsTicker)
             .putString(KEY_DEMO_PHASE, s.demoPhase.name)
             .apply()
     }

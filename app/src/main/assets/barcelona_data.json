@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-27T18:00:00Z",
+  "version": "2026-12-28",
   "season": "2026–27",
   "coach": "Hansi Flick",
   "streakText": "12 Wins",
@@ -4201,6 +4201,38 @@
     {
       "label": "Clean Sheets",
       "value": "20"
+    }
+  ],
+  "uclPhase": "LEAGUE",
+  "uclStatusText": "",
+  "copaStatus": "Rd16 · Beat ZAR 3–0",
+  "copaNote": "R32 away win vs Real Zaragoza",
+  "supercopaStatus": "SF1 vs ATM · 03 Feb",
+  "supercopaNote": "03 Feb · 12:30 AM IST · Istanbul",
+  "newsTicker": [
+    {
+      "tag": "NEWS",
+      "headline": "Frantic Jan 2027: up to 9 games await Flick across 3 fronts",
+      "source": "OneFootball",
+      "url": "https://onefootball.com/en/news/barcelona-face-a-frantic-january-2027-up-to-nine-matches-await-44033154"
+    },
+    {
+      "tag": "TRANSFER",
+      "headline": "Jan 2027 wishlist: left-footed CB priority; exits needed",
+      "source": "SI Soccer",
+      "url": "https://www.si.com/soccer/barcelona-2027-january-transfer-wishlist-flick-defensive-upgrades-complement-attack"
+    },
+    {
+      "tag": "CLUB",
+      "headline": "33 La Liga wins in 2026 equals all-time club record",
+      "source": "Goal India",
+      "url": "https://www.goal.com/en-in/news/barcelona-in-2026-exceptional-numbers-domestic-dominance-and-european-disappointment/bltca818ff46985a064"
+    },
+    {
+      "tag": "TRANSFER",
+      "headline": "2026/27 ins: Cancelo, Gordon, Adeyemi, Rodri, Livaković",
+      "source": "La Liga",
+      "url": "https://www.laliga.com/en-GB/clubs/fc-barcelona/transfers"
     }
   ]
 }
