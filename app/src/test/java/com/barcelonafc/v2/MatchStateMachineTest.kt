@@ -1,0 +1,87 @@
+package com.barcelonafc.v2
+
+import com.barcelonafc.v2.data.DemoPhase
+import com.barcelonafc.v2.data.FixtureItem
+import com.barcelonafc.v2.data.MatchStateMachine
+import com.barcelonafc.v2.data.WidgetMode
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class MatchStateMachineTest {
+
+    private val espKo = MatchStateMachine.parseUtcIso("2027-01-02T20:00:00Z")!!
+    private val osaKo = MatchStateMachine.parseUtcIso("2027-01-10T20:00:00Z")!!
+
+    private fun sampleFixtures() = listOf(
+        FixtureItem(
+            id = "esp-bar", month = "January 2027", status = "NS", comp = "La Liga",
+            round = "MD18", dateIST = "Sun, 03 Jan 2027", timeIST = "01:30 AM IST", timeTbc = false,
+            home = "Espanyol", away = "FC Barcelona", hs = null, `as` = null, res = null,
+            venue = "RCDE Stadium", scorers = null, kickoffMillis = espKo, finishedAtMillis = null,
+            detailId = "esp-bar"
+        ),
+        FixtureItem(
+            id = "osa-bar", month = "January 2027", status = "NS", comp = "La Liga",
+            round = "MD19", dateIST = "Sun, 10 Jan 2027", timeIST = "Time TBC", timeTbc = true,
+            home = "Osasuna", away = "FC Barcelona", hs = null, `as` = null, res = null,
+            venue = "El Sadar", scorers = null, kickoffMillis = osaKo, finishedAtMillis = null,
+            detailId = "esp-bar"
+        )
+    )
+
+    @Test
+    fun preMatchShowsCountdown() {
+        val state = MatchStateMachine.resolveWidgetState(sampleFixtures(), espKo - 3_600_000L)
+        assertNotNull(state)
+        assertEquals(WidgetMode.COUNTDOWN, state!!.mode)
+        assertEquals("esp-bar", state.fixture.id)
+    }
+
+    @Test
+    fun extraTimeHoldsResult24hFromActualFinish() {
+        // Copa/UCL knockout finishes 2h50m after kickoff (not hardcoded 2h)
+        val actualFinish = espKo + 170L * 60_000L
+        val fixtures = listOf(
+            sampleFixtures()[0].copy(status = "AET", hs = 1, `as` = 2, finishedAtMillis = actualFinish),
+            sampleFixtures()[1]
+        )
+
+        // 23h59m after actual finish -> STILL in result hold!
+        val holdState = MatchStateMachine.resolveWidgetState(fixtures, actualFinish + 23L * 3_600_000L + 59L * 60_000L)
+        assertEquals(WidgetMode.RESULT_HOLD, holdState!!.mode)
+        assertEquals("esp-bar", holdState.fixture.id)
+        assertTrue(holdState.statusText.contains("WIN"))
+
+        // 24h01m after actual finish -> Advances to Osasuna!
+        val nextState = MatchStateMachine.resolveWidgetState(fixtures, actualFinish + 24L * 3_600_000L + 60_000L)
+        assertEquals(WidgetMode.COUNTDOWN, nextState!!.mode)
+        assertEquals("osa-bar", nextState.fixture.id)
+    }
+
+    @Test
+    fun postponedMatchIsSkipped() {
+        val fixtures = listOf(
+            sampleFixtures()[0].copy(status = "POSTP"),
+            sampleFixtures()[1]
+        )
+        val state = MatchStateMachine.resolveWidgetState(fixtures, espKo - 60_000L)
+        assertEquals("osa-bar", state!!.fixture.id)
+    }
+
+    @Test
+    fun istMidnightConversionIsCorrect() {
+        val formatted = MatchStateMachine.formatIstKickoff(espKo, false)
+        assertTrue("Expected Sun, 03 Jan and 1:30 in '$formatted'", formatted.contains("03 Jan") && formatted.contains("1:30"))
+    }
+
+    @Test
+    fun demoOverridesWork() {
+        val live = MatchStateMachine.resolveWidgetState(sampleFixtures(), espKo - 10_000L, DemoPhase.LIVE)
+        assertEquals(WidgetMode.LIVE, live!!.mode)
+        assertTrue(live.isDemo)
+        val after = MatchStateMachine.resolveWidgetState(sampleFixtures(), espKo - 10_000L, DemoPhase.AFTER)
+        assertEquals("osa-bar", after!!.fixture.id)
+    }
+}

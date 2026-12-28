@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Barcelona 2</string>
+    <string name="widget_label_card">Barcelona 2 · Match Card (4×2)</string>
+    <string name="widget_label_compact">Barcelona 2 · Compact Bar (4×1)</string>
+    <string name="widget_label_mini">Barcelona 2 · Rank &amp; Form (2×2)</string>
+    <string name="widget_desc_card">Customizable 3D glass card · Dual crests, IST kickoff, live bar, 24h result hold.</string>
+    <string name="widget_desc_compact">Slim translucent glass bar · Overlapping crests, IST kickoff, countdown or score.</string>
+    <string name="widget_desc_mini">2×2 mini tile · La Liga rank, points gap, 5-game form &amp; next kickoff.</string>
+</resources>

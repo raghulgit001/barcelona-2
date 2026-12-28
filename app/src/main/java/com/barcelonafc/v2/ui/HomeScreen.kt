@@ -1,0 +1,843 @@
+package com.barcelonafc.v2.ui
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.barcelonafc.v2.data.BarcelonaFeed
+import com.barcelonafc.v2.data.CrestResolver
+import com.barcelonafc.v2.data.LineupPlayer
+import com.barcelonafc.v2.data.MatchDetail
+import com.barcelonafc.v2.data.MatchStateMachine
+import com.barcelonafc.v2.data.WidgetPrefs
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun HomeScreen(
+    feed: BarcelonaFeed,
+    nowMillis: Long,
+    selectedMatchId: String,
+    spoilersHidden: Boolean,
+    onSelectMatch: (String) -> Unit,
+    onOpenFixtures: () -> Unit
+) {
+    val context = LocalContext.current
+    var subTab by remember { mutableIntStateOf(0) } // 0 Overview, 1 Lineups, 2 Commentary, 3 Stats & xG, 4 H2H
+    var pitchSideHome by remember { mutableStateOf(true) }
+    var commFilter by remember { mutableStateOf("all") }
+    var revealedIds by remember { mutableStateOf(setOf<String>()) }
+    var selectedPlayer by remember { mutableStateOf<Pair<String, LineupPlayer>?>(null) }
+    var pollPick by remember(selectedMatchId) { mutableStateOf(WidgetPrefs.getPollPick(context, selectedMatchId)) }
+
+    val match = feed.matches[selectedMatchId] ?: feed.matches["esp-bar"] ?: feed.matches.values.first()
+    val spoiled = spoilersHidden && match.status == "FT" && match.id !in revealedIds
+    val nextFixture = feed.fixtures.firstOrNull { it.status == "NS" }
+    val broadcast = feed.broadcastIndia[match.comp] ?: "Check India broadcaster"
+
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        item { Spacer(Modifier.height(2.dp)) }
+
+        // Availability & Rotation Watch Strip
+        item {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                feed.availability.forEach { a ->
+                    val badgeColor = when (a.status) {
+                        "SUSPENDED" -> BarcaColors.LossRed
+                        "DOUBTFUL" -> BarcaColors.DrawAmber
+                        else -> BarcaColors.WinGreen
+                    }
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = BarcaColors.Card,
+                        border = BorderStroke(1.dp, BarcaColors.Border)
+                    ) {
+                        Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text(a.name, color = BarcaColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                Text(
+                                    a.status,
+                                    color = badgeColor,
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                            }
+                            Text(a.note, color = BarcaColors.TextMuted, fontSize = 11.sp, maxLines = 1)
+                        }
+                    }
+                }
+            }
+        }
+
+        // Quick Match Switcher
+        item {
+            val switcher = listOf(
+                "esp-bar" to "NEXT · Espanyol",
+                "bar-rso" to "BAR 3–0 RSO",
+                "zar-bar" to "ZAR 0–3 BAR",
+                "bar-mci" to "UCL · 2–1 MCI"
+            ).filter { feed.matches.containsKey(it.first) }
+
+            Row(
+                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                switcher.forEach { (id, label) ->
+                    val active = id == selectedMatchId
+                    FilterChip(
+                        selected = active,
+                        onClick = { onSelectMatch(id) },
+                        label = {
+                            Text(
+                                if (spoilersHidden && id != "esp-bar" && id !in revealedIds) label.replace(Regex("\\d–\\d"), "?–?") else label,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = BarcaColors.BlueBright,
+                            selectedLabelColor = Color.White,
+                            containerColor = BarcaColors.Card,
+                            labelColor = BarcaColors.TextMuted
+                        )
+                    )
+                }
+            }
+        }
+
+        // Scoreboard Hero Glass Card
+        item {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(
+                        Brush.linearGradient(
+                            listOf(Color(0xFF0E2244), Color(0xFF131D34), Color(0xFF2B1228))
+                        )
+                    )
+                    .border(1.dp, Color(0x38FFFFFF), RoundedCornerShape(22.dp))
+                    .padding(16.dp)
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            "${match.comp.uppercase()} · ${match.round}",
+                            color = BarcaColors.TextMuted,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Surface(shape = RoundedCornerShape(50), color = Color(0x28FFFFFF)) {
+                            Text(
+                                if (match.status == "FT") "FULL TIME" else "UPCOMING",
+                                color = if (match.status == "FT") Color(0xFF6EE7B7) else BarcaColors.Gold,
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
+                            )
+                        }
+                    }
+
+                    Spacer(Modifier.height(14.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        TeamCrestBlock(match.home, Modifier.weight(1f))
+
+                        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(horizontal = 6.dp)) {
+                            if (match.status == "UPCOMING") {
+                                val koMs = nextFixture?.kickoffMillis ?: MatchStateMachine.parseUtcIso("2027-01-02T20:00:00Z")!!
+                                Text(
+                                    "KICKOFF IN",
+                                    color = BarcaColors.TextMuted,
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 1.sp
+                                )
+                                Text(
+                                    MatchStateMachine.formatCountdownWithSeconds(koMs - nowMillis),
+                                    color = Color.White,
+                                    fontSize = 20.sp,
+                                    fontWeight = FontWeight.Black,
+                                    fontFamily = FontFamily.Monospace
+                                )
+                                Text(
+                                    "${match.dateIST} · ${match.timeIST}",
+                                    color = BarcaColors.Gold,
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            } else if (spoiled) {
+                                Text("? – ?", color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.Black)
+                                Spacer(Modifier.height(4.dp))
+                                Button(
+                                    onClick = { revealedIds = revealedIds + match.id },
+                                    colors = ButtonDefaults.buttonColors(containerColor = BarcaColors.BlueBright),
+                                    shape = RoundedCornerShape(50)
+                                ) {
+                                    Text("Reveal Score", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                }
+                            } else {
+                                Text(
+                                    "${match.scoreH} – ${match.scoreA}",
+                                    color = Color.White,
+                                    fontSize = 34.sp,
+                                    fontWeight = FontWeight.Black,
+                                    fontFamily = FontFamily.Monospace
+                                )
+                                match.ht?.let {
+                                    Text("HT $it · ${match.timeIST}", color = BarcaColors.TextMuted, fontSize = 11.sp)
+                                }
+                            }
+                        }
+
+                        TeamCrestBlock(match.away, Modifier.weight(1f))
+                    }
+
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        "${match.venue}  ·  📺 $broadcast",
+                        color = BarcaColors.TextMuted,
+                        fontSize = 11.sp,
+                        textAlign = TextAlign.Center,
+                        maxLines = 2
+                    )
+
+                    if (match.status == "UPCOMING") {
+                        Spacer(Modifier.height(12.dp))
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            listOf("H" to match.home, "D" to "Draw", "A" to match.away).forEach { (k, label) ->
+                                val picked = pollPick == k
+                                val pct = when (k) { "H" -> "14%"; "D" -> "18%"; else -> "68%" }
+                                Surface(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .clickable {
+                                            pollPick = k
+                                            WidgetPrefs.setPollPick(context, match.id, k)
+                                        },
+                                    shape = RoundedCornerShape(10.dp),
+                                    color = if (picked) BarcaColors.BlueBright else Color(0x1EFFFFFF),
+                                    border = BorderStroke(1.dp, if (picked) Color.White.copy(alpha = 0.4f) else BarcaColors.Border)
+                                ) {
+                                    Column(
+                                        Modifier.padding(vertical = 7.dp, horizontal = 4.dp),
+                                        horizontalAlignment = Alignment.CenterHorizontally
+                                    ) {
+                                        Text(label, color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        if (pollPick != null) Text(pct, color = Color.White.copy(alpha = 0.85f), fontSize = 10.sp)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Match Center Sub-Tabs
+        item {
+            val labels = listOf("Overview", "Lineups", "Commentary", "Stats & xG", "H2H")
+            Row(
+                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                labels.forEachIndexed { idx, label ->
+                    FilterChip(
+                        selected = subTab == idx,
+                        onClick = { subTab = idx },
+                        label = { Text(label, fontSize = 12.sp, fontWeight = FontWeight.SemiBold) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = Color.White,
+                            selectedLabelColor = Color(0xFF0F172A),
+                            containerColor = BarcaColors.Card,
+                            labelColor = BarcaColors.TextMuted
+                        )
+                    )
+                }
+            }
+        }
+
+        if (spoiled) {
+            item {
+                CardBox {
+                    Text("🙈 Morning Spoiler-Free Mode", fontWeight = FontWeight.Bold, color = BarcaColors.TextPrimary)
+                    Spacer(Modifier.height(4.dp))
+                    Text("Tap \"Reveal Score\" above to view momentum, lineups, commentary, and stats.", color = BarcaColors.TextMuted, fontSize = 12.sp)
+                }
+            }
+        } else {
+            when (subTab) {
+                0 -> item { OverviewSection(match, onOpenFixtures) }
+                1 -> item {
+                    LineupsSection(
+                        match = match,
+                        homeSelected = pitchSideHome,
+                        onToggleSide = { pitchSideHome = it },
+                        onPlayerClick = { team, p -> selectedPlayer = team to p }
+                    )
+                }
+                2 -> item { CommentarySection(match, commFilter) { commFilter = it } }
+                3 -> item { StatsAndShotMapSection(match) }
+                4 -> item { H2HSection(match) }
+            }
+        }
+
+        item { Spacer(Modifier.height(16.dp)) }
+    }
+
+    selectedPlayer?.let { (team, player) ->
+        ModalBottomSheet(
+            onDismissRequest = { selectedPlayer = null },
+            containerColor = BarcaColors.Card
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Box(
+                            modifier = Modifier
+                                .size(46.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(if (team.contains("Barcelona")) BarcaColors.Blue else Color(0xFF334155)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text("${player.num}", color = Color.White, fontWeight = FontWeight.Black, fontSize = 18.sp)
+                        }
+                        Column {
+                            Text(player.name, color = BarcaColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                            Text("$team · ${player.pos}", color = BarcaColors.TextMuted, fontSize = 12.sp)
+                        }
+                    }
+                    player.rating?.let {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(BarcaColors.ratingColor(it))
+                                .padding(horizontal = 10.dp, vertical = 6.dp)
+                        ) {
+                            Text(String.format("%.1f", it), color = Color.White, fontWeight = FontWeight.Black, fontSize = 15.sp)
+                        }
+                    }
+                }
+                if (player.stats.isNotEmpty()) {
+                    player.stats.entries.chunked(2).forEach { pair ->
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            pair.forEach { (k, v) ->
+                                Surface(
+                                    modifier = Modifier.weight(1f),
+                                    shape = RoundedCornerShape(10.dp),
+                                    color = BarcaColors.Bg
+                                ) {
+                                    Column(Modifier.padding(10.dp)) {
+                                        Text(k, color = BarcaColors.TextMuted, fontSize = 11.sp)
+                                        Text(v, color = BarcaColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    Text("Detailed match stats update after kickoff.", color = BarcaColors.TextMuted, fontSize = 12.sp)
+                }
+                Spacer(Modifier.height(22.dp))
+            }
+        }
+    }
+}
+
+@Composable
+private fun TeamCrestBlock(name: String, modifier: Modifier = Modifier) {
+    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(
+            modifier = Modifier
+                .size(56.dp)
+                .clip(CircleShape)
+                .background(Color(0x28FFFFFF))
+                .border(1.dp, Color(0x55FFFFFF), CircleShape)
+                .padding(8.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Image(
+                painter = painterResource(CrestResolver.resForTeam(name)),
+                contentDescription = name,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.fillMaxSize()
+            )
+        }
+        Spacer(Modifier.height(6.dp))
+        Text(
+            CrestResolver.shortName(name),
+            color = Color.White,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Black,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
+@Composable
+private fun OverviewSection(match: MatchDetail, onOpenFixtures: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        CardBox {
+            Text("Match Report", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = BarcaColors.TextPrimary)
+            Spacer(Modifier.height(4.dp))
+            Text(match.summary, color = BarcaColors.TextMuted, fontSize = 12.5.sp, lineHeight = 18.sp)
+            Spacer(Modifier.height(8.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text("Kit: ${match.kit}", color = BarcaColors.Gold, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                Text("All Fixtures →", color = BarcaColors.BlueBright, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clickable { onOpenFixtures() })
+            }
+        }
+
+        if (match.momentum.isNotEmpty()) {
+            CardBox {
+                Text("Attack Momentum", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = BarcaColors.TextPrimary)
+                Spacer(Modifier.height(8.dp))
+                Canvas(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(92.dp)
+                ) {
+                    val midY = size.height / 2f
+                    drawLine(Color(0x33FFFFFF), Offset(0f, midY), Offset(size.width, midY), strokeWidth = 1.5f)
+                    val bw = size.width / match.momentum.size
+                    match.momentum.forEachIndexed { idx, v ->
+                        val frac = (kotlin.math.abs(v) / 100f).coerceIn(0.05f, 1f)
+                        val h = frac * (midY - 6f)
+                        val isHome = v >= 0
+                        drawRect(
+                            color = if (isHome) BarcaColors.BlueBright else BarcaColors.GarnetBright,
+                            topLeft = Offset(idx * bw + 0.5f, if (isHome) midY - h else midY),
+                            size = Size((bw - 1f).coerceAtLeast(1f), h)
+                        )
+                    }
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text("0'", color = BarcaColors.TextMuted, fontSize = 10.sp)
+                    Text("HT", color = BarcaColors.TextMuted, fontSize = 10.sp)
+                    Text("90'+", color = BarcaColors.TextMuted, fontSize = 10.sp)
+                }
+            }
+        }
+
+        match.potm?.let { p ->
+            CardBox {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    Column {
+                        Text("PLAYER OF THE MATCH", color = BarcaColors.TextMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        Text("#${p.num} ${p.name}", color = BarcaColors.TextPrimary, fontWeight = FontWeight.Black, fontSize = 16.sp)
+                        Text(p.note, color = BarcaColors.TextMuted, fontSize = 12.sp)
+                    }
+                    Box(
+                        modifier = Modifier
+                            .size(48.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(BarcaColors.ratingColor(p.rating)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(String.format("%.1f", p.rating), color = Color.White, fontWeight = FontWeight.Black, fontSize = 16.sp)
+                    }
+                }
+            }
+        }
+
+        if (match.events.isNotEmpty()) {
+            CardBox {
+                Text("Match Timeline", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = BarcaColors.TextPrimary)
+                Spacer(Modifier.height(8.dp))
+                match.events.forEach { e ->
+                    val icon = when (e.type) { "goal" -> "⚽"; "red" -> "🟥"; "yellow" -> "🟨"; "sub" -> "🔁"; else -> "•" }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .width(38.dp)
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(BarcaColors.CardElevated)
+                                .padding(vertical = 2.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text("${e.min}'", color = BarcaColors.Gold, fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
+                        }
+                        Spacer(Modifier.width(10.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text("$icon ${e.player}", color = BarcaColors.TextPrimary, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+                            Text("${e.detail}${e.score?.let { " · $it" } ?: ""}", color = BarcaColors.TextMuted, fontSize = 11.sp)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LineupsSection(
+    match: MatchDetail,
+    homeSelected: Boolean,
+    onToggleSide: (Boolean) -> Unit,
+    onPlayerClick: (String, LineupPlayer) -> Unit
+) {
+    val teamName = if (homeSelected) match.home else match.away
+    val players = if (homeSelected) match.homeXI else match.awayXI
+    val formation = if (homeSelected) match.homeFormation else match.awayFormation
+    val subs = if (homeSelected) match.homeSubs else match.awaySubs
+    val isBarca = teamName.contains("Barcelona")
+
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(selected = homeSelected, onClick = { onToggleSide(true) }, label = { Text("${match.home} (${match.homeFormation})", fontSize = 11.sp) }, modifier = Modifier.weight(1f))
+            FilterChip(selected = !homeSelected, onClick = { onToggleSide(false) }, label = { Text("${match.away} (${match.awayFormation})", fontSize = 11.sp) }, modifier = Modifier.weight(1f))
+        }
+
+        BoxWithConstraints(
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(0.82f)
+                .clip(RoundedCornerShape(18.dp))
+                .border(1.dp, BarcaColors.Border, RoundedCornerShape(18.dp))
+        ) {
+            val wDp = maxWidth
+            val hDp = maxHeight
+            Canvas(Modifier.fillMaxSize()) {
+                val stripes = 10
+                val sh = size.height / stripes
+                for (i in 0 until stripes) {
+                    drawRect(if (i % 2 == 0) BarcaColors.PitchLight else BarcaColors.PitchDark, Offset(0f, i * sh), Size(size.width, sh))
+                }
+                val line = Color.White.copy(alpha = 0.35f)
+                drawRect(line, Offset(16f, 16f), Size(size.width - 32f, size.height - 32f), style = Stroke(2.5f))
+                drawLine(line, Offset(16f, size.height / 2f), Offset(size.width - 16f, size.height / 2f), 2f)
+                drawCircle(line, size.width * 0.14f, Offset(size.width / 2f, size.height / 2f), style = Stroke(2f))
+                drawRect(line, Offset(size.width * 0.22f, 16f), Size(size.width * 0.56f, size.height * 0.14f), style = Stroke(2f))
+                drawRect(line, Offset(size.width * 0.22f, size.height * 0.86f - 16f), Size(size.width * 0.56f, size.height * 0.14f), style = Stroke(2f))
+            }
+
+            players.forEach { p ->
+                val xPos = wDp * (p.x / 100f) - 34.dp
+                val yPos = hDp * (p.y / 100f) - 24.dp
+                Column(
+                    modifier = Modifier
+                        .offset(x = xPos, y = yPos)
+                        .width(68.dp)
+                        .clickable { onPlayerClick(teamName, p) },
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Box {
+                        Box(
+                            modifier = Modifier
+                                .size(34.dp)
+                                .clip(CircleShape)
+                                .background(if (isBarca) BarcaColors.Blue else Color(0xFF1E293B))
+                                .border(2.dp, if (p.potm) BarcaColors.Gold else if (isBarca) BarcaColors.Garnet else Color.White, CircleShape),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text("${p.num}", color = Color.White, fontWeight = FontWeight.Black, fontSize = 12.sp)
+                        }
+                        p.rating?.let {
+                            Box(
+                                modifier = Modifier
+                                    .align(Alignment.BottomEnd)
+                                    .offset(x = 8.dp, y = 4.dp)
+                                    .clip(RoundedCornerShape(6.dp))
+                                    .background(BarcaColors.ratingColor(it))
+                                    .padding(horizontal = 4.dp, vertical = 1.dp)
+                            ) {
+                                Text(String.format("%.1f", it), color = Color.White, fontSize = 9.sp, fontWeight = FontWeight.ExtraBold)
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        p.name,
+                        color = Color.White,
+                        fontSize = 9.5.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(4.dp))
+                            .background(Color(0x99000000))
+                            .padding(horizontal = 4.dp, vertical = 1.dp)
+                    )
+                }
+            }
+        }
+
+        CardBox {
+            Text("$teamName Bench · $formation", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = BarcaColors.TextPrimary)
+            Spacer(Modifier.height(6.dp))
+            if (subs.isEmpty()) {
+                Text("Bench list not published in this snapshot.", color = BarcaColors.TextMuted, fontSize = 12.sp)
+            } else {
+                subs.forEach { s ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 4.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text("${s.num}  ${s.name} (${s.pos})", color = BarcaColors.TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                        Text(
+                            listOfNotNull(s.inMin?.let { "↑$it" }, s.rating?.let { String.format("%.1f", it) }).joinToString(" · ").ifEmpty { s.note },
+                            color = BarcaColors.TextMuted,
+                            fontSize = 11.sp
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CommentarySection(match: MatchDetail, filter: String, onFilter: (String) -> Unit) {
+    val chips = listOf("all" to "All", "key" to "Key", "goal" to "Goals", "card" to "Cards", "sub" to "Subs")
+    val list = if (filter == "all") match.commentary else match.commentary.filter { it.cat == filter }
+    CardBox {
+        Row(modifier = Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            chips.forEach { (k, label) ->
+                FilterChip(selected = filter == k, onClick = { onFilter(k) }, label = { Text(label, fontSize = 11.sp) })
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        list.forEach { c ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(
+                    if (c.min < 0) "PRE" else "${c.min}'",
+                    color = BarcaColors.BlueBright,
+                    fontWeight = FontWeight.Black,
+                    fontFamily = FontFamily.Monospace,
+                    fontSize = 12.sp,
+                    modifier = Modifier.width(34.dp)
+                )
+                Text(c.text, color = BarcaColors.TextPrimary, fontSize = 12.5.sp, lineHeight = 17.sp)
+            }
+        }
+    }
+}
+
+@Composable
+private fun StatsAndShotMapSection(match: MatchDetail) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (match.shots.isNotEmpty()) {
+            CardBox {
+                Text("Barça Shot Map (xG)", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = BarcaColors.TextPrimary)
+                Text("Green = Goal · Amber = Saved · Grey = Blocked/Off", color = BarcaColors.TextMuted, fontSize = 11.sp)
+                Spacer(Modifier.height(8.dp))
+                Canvas(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(170.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                ) {
+                    drawRect(BarcaColors.PitchDark)
+                    val line = Color.White.copy(alpha = 0.4f)
+                    drawRect(line, Offset(12f, 12f), Size(size.width - 24f, size.height - 24f), style = Stroke(2f))
+                    // Penalty box on right side
+                    drawRect(line, Offset(size.width * 0.62f, size.height * 0.16f), Size(size.width * 0.38f - 12f, size.height * 0.68f), style = Stroke(2f))
+                    drawRect(line, Offset(size.width * 0.84f, size.height * 0.32f), Size(size.width * 0.16f - 12f, size.height * 0.36f), style = Stroke(2f))
+                    match.shots.forEach { s ->
+                        val col = when (s.outcome) {
+                            "GOAL" -> Color(0xFF22C55E)
+                            "SAVED" -> Color(0xFFF59E0B)
+                            else -> Color(0xFF94A3B8)
+                        }
+                        val rad = (7f + s.xg * 22f)
+                        drawCircle(col.copy(alpha = 0.88f), rad, Offset(s.x * size.width, s.y * size.height))
+                        drawCircle(Color.White.copy(alpha = 0.7f), rad, Offset(s.x * size.width, s.y * size.height), style = Stroke(1.5f))
+                    }
+                }
+            }
+        }
+
+        match.stats.forEach { grp ->
+            CardBox {
+                Text(grp.group, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = BarcaColors.TextPrimary)
+                Spacer(Modifier.height(10.dp))
+                grp.items.forEach { s ->
+                    val tot = (kotlin.math.abs(s.h) + kotlin.math.abs(s.a)).coerceAtLeast(0.001)
+                    val lp = (kotlin.math.abs(s.h) / tot).toFloat()
+                    val fmt: (Double) -> String = { v ->
+                        when (s.fmt) {
+                            "pct" -> "${v}%"
+                            "dec" -> String.format("%.2f", v)
+                            else -> v.toInt().toString()
+                        }
+                    }
+                    Column(Modifier.padding(vertical = 5.dp)) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text(fmt(s.h), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                            Text(s.label, color = BarcaColors.TextMuted, fontSize = 11.5.sp)
+                            Text(fmt(s.a), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                        }
+                        Spacer(Modifier.height(4.dp))
+                        Row(Modifier.fillMaxWidth().height(7.dp), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Box(
+                                Modifier
+                                    .weight(lp.coerceAtLeast(0.05f))
+                                    .fillMaxSize()
+                                    .clip(RoundedCornerShape(topStart = 50.dp, bottomStart = 50.dp))
+                                    .background(BarcaColors.BlueBright)
+                            )
+                            Box(
+                                Modifier
+                                    .weight((1f - lp).coerceAtLeast(0.05f))
+                                    .fillMaxSize()
+                                    .clip(RoundedCornerShape(topEnd = 50.dp, bottomEnd = 50.dp))
+                                    .background(BarcaColors.GarnetBright)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun H2HSection(match: MatchDetail) {
+    val h = match.h2h
+    val tot = (h.w + h.d + h.l).coerceAtLeast(1).toFloat()
+    CardBox {
+        Text(h.title, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = BarcaColors.TextPrimary)
+        Spacer(Modifier.height(10.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            StatPillBox("Barça Wins", "${h.w}", BarcaColors.WinGreen, Modifier.weight(1f))
+            StatPillBox("Draws", "${h.d}", BarcaColors.DrawAmber, Modifier.weight(1f))
+            StatPillBox("Opponent", "${h.l}", BarcaColors.LossRed, Modifier.weight(1f))
+        }
+        Spacer(Modifier.height(8.dp))
+        Row(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50))) {
+            Box(Modifier.weight((h.w / tot).coerceAtLeast(0.02f)).fillMaxSize().background(BarcaColors.WinGreen))
+            if (h.d > 0) Box(Modifier.weight(h.d / tot).fillMaxSize().background(BarcaColors.DrawAmber))
+            if (h.l > 0) Box(Modifier.weight(h.l / tot).fillMaxSize().background(BarcaColors.LossRed))
+        }
+        Spacer(Modifier.height(10.dp))
+        h.recent.forEach { r ->
+            Row(
+                Modifier.fillMaxWidth().padding(vertical = 5.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("${r.comp} · ${r.home} ${r.hs}–${r.`as`} ${r.away}", color = BarcaColors.TextPrimary, fontSize = 12.sp)
+                Box(
+                    modifier = Modifier.size(22.dp).clip(RoundedCornerShape(6.dp)).background(BarcaColors.formColor(r.res)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(r.res, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun StatPillBox(label: String, value: String, color: Color, modifier: Modifier = Modifier) {
+    Surface(modifier = modifier, shape = RoundedCornerShape(12.dp), color = color.copy(alpha = 0.14f), border = BorderStroke(1.dp, color.copy(alpha = 0.35f))) {
+        Column(Modifier.padding(vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(value, color = color, fontWeight = FontWeight.Black, fontSize = 20.sp)
+            Text(label, color = BarcaColors.TextMuted, fontSize = 10.sp)
+        }
+    }
+}
+
+@Composable
+fun CardBox(content: @Composable () -> Unit) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        color = BarcaColors.Card,
+        border = BorderStroke(1.dp, BarcaColors.Border)
+    ) {
+        Column(Modifier.padding(14.dp)) { content() }
+    }
+}

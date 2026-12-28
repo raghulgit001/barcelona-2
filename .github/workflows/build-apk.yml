@@ -1,0 +1,69 @@
+name: Build Barcelona 2 APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Android SDK Platform 34
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDKMGR="$(command -v sdkmanager || ls "$SDK_ROOT"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -n 1)"
+          yes | "$SDKMGR" --licenses >/dev/null || true
+          "$SDKMGR" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Run unit tests & build debug APK
+        run: gradle testDebugUnitTest assembleDebug --no-daemon --stacktrace
+
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk barcelona-2.apk
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: barcelona-2-apk
+          path: barcelona-2.apk
+
+      - name: Publish APK to latest Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Barcelona 2 v2.0.0 (Latest Build)
+          make_latest: "true"
+          body: |
+            ## Barcelona 2 — Native Jetpack Compose Edition
+            Installs **side-by-side** with the original `Barcelona FC` app (`com.barcelonafc.v2` vs `com.barcelonafc.tracker`).
+
+            ### Download & Install
+            Tap **`barcelona-2.apk`** below on your Android phone to install.
+
+            ### Highlights
+            - **Native Jetpack Compose UI** (no WebView / CDN dependency, fully offline-first)
+            - **3 Customizable 3D Frosted-Glass Home-Screen Widgets**: `4×2` Match Card, `4×1` Compact Bar, and `2×2` Form & Rank
+            - **In-App Widget Lab**: live glass opacity slider (`20%–85%`), 4 tints, lifecycle phase tester (`PRE`/`LIVE`/`24h Hold`/`After 24h`), spoiler blur, 1-tap widget pinning, live feed sync, and GitHub update checker
+            - **SofaScore-depth Match Center (IST)**: countdown, lineups on tactical pitch with player modal sheet, filtered commentary, stats + momentum + xG shot map, H2H, fixtures with Add to Calendar, La Liga/UCL tables, squad, India broadcast info, and fan poll
+            - **29 real transparent PNG club crests** bundled offline
+            - **Pure Kotlin unit tests** verifying match lifecycle, extra-time 24h holds, postponed skipping, and IST formatting
+          files: barcelona-2.apk
