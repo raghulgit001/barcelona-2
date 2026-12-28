@@ -123,7 +123,10 @@ private fun FixtureRowCard(
             .clickable(enabled = f.detailId != null) { onClick() },
         shape = RoundedCornerShape(16.dp),
         color = BarcaColors.Card,
-        border = BorderStroke(1.dp, BarcaColors.Border)
+        border = BorderStroke(
+            width = 1.dp,
+            color = if (!spoilersHidden && f.status != "NS" && f.res != null) BarcaColors.formColor(f.res).copy(alpha = 0.55f) else BarcaColors.Border
+        )
     ) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {

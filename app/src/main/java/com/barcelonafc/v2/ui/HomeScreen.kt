@@ -103,9 +103,9 @@ fun HomeScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 feed.availability.forEach { a ->
-                    val badgeColor = when (a.status) {
-                        "SUSPENDED" -> BarcaColors.LossRed
-                        "DOUBTFUL" -> BarcaColors.DrawAmber
+                    val badgeColor = when (a.status.uppercase()) {
+                        "OUT", "SUSPENDED" -> BarcaColors.LossRed
+                        "DOUBT", "DOUBTFUL" -> BarcaColors.DrawGray
                         else -> BarcaColors.WinGreen
                     }
                     Surface(
@@ -168,6 +168,17 @@ fun HomeScreen(
 
         // Scoreboard Hero Glass Card
         item {
+            val matchOutcomeColor = if (match.status == "FT" && match.scoreH != null && match.scoreA != null) {
+                val isHome = match.home.contains("Barcelona", ignoreCase = true)
+                val our = if (isHome) match.scoreH else match.scoreA
+                val opp = if (isHome) match.scoreA else match.scoreH
+                when {
+                    our > opp -> Color(0xFF4ADE80)
+                    our == opp -> Color(0xFFCBD5E1)
+                    else -> Color(0xFFF87171)
+                }
+            } else BarcaColors.Gold
+
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -195,7 +206,7 @@ fun HomeScreen(
                         Surface(shape = RoundedCornerShape(50), color = Color(0x28FFFFFF)) {
                             Text(
                                 if (match.status == "FT") "FULL TIME" else "UPCOMING",
-                                color = if (match.status == "FT") Color(0xFF6EE7B7) else BarcaColors.Gold,
+                                color = if (match.status == "FT") (if (spoiled) BarcaColors.Gold else matchOutcomeColor) else BarcaColors.Gold,
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.ExtraBold,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
@@ -792,13 +803,13 @@ private fun H2HSection(match: MatchDetail) {
         Spacer(Modifier.height(10.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             StatPillBox("Barça Wins", "${h.w}", BarcaColors.WinGreen, Modifier.weight(1f))
-            StatPillBox("Draws", "${h.d}", BarcaColors.DrawAmber, Modifier.weight(1f))
+            StatPillBox("Draws", "${h.d}", BarcaColors.DrawGray, Modifier.weight(1f))
             StatPillBox("Opponent", "${h.l}", BarcaColors.LossRed, Modifier.weight(1f))
         }
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50))) {
             Box(Modifier.weight((h.w / tot).coerceAtLeast(0.02f)).fillMaxSize().background(BarcaColors.WinGreen))
-            if (h.d > 0) Box(Modifier.weight(h.d / tot).fillMaxSize().background(BarcaColors.DrawAmber))
+            if (h.d > 0) Box(Modifier.weight(h.d / tot).fillMaxSize().background(BarcaColors.DrawGray))
             if (h.l > 0) Box(Modifier.weight(h.l / tot).fillMaxSize().background(BarcaColors.LossRed))
         }
         Spacer(Modifier.height(10.dp))

@@ -50,18 +50,11 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Barcelona 2 v2.1.0 (Latest Build)
+          name: Barcelona 2 v2.2.0 (Latest Build)
           make_latest: "true"
           body: |
-            ## Barcelona 2 v2.1.0 — Stadium Glass & Live Ticker Edition
-            Installs **side-by-side** with the original `Barcelona FC` app (`com.barcelonafc.v2` vs `com.barcelonafc.tracker`).
-
-            ### Download & Install
-            Tap **`barcelona-2.apk`** below on your Android phone to update/install.
-
-            ### What's New in v2.1.0
-            - **Camp Nou Night Stadium Backgrounds** composited inside the frosted-glass widget frames (`4×2`, `4×1`, `2×2`), controlled by your **Glass Opacity slider** + a new toggle in **Widgets Lab**
-            - **Redesigned `2×2` Season Hub Widget**: smaller FC Barcelona crest tucked cleanly in the **top-right corner**, La Liga rank/pts, winning streak, plus **dynamic UCL status** (shows `#2 · 15 pts` during league phase, auto-switches to knockout stage once done), **Copa del Rey**, and **Supercopa**
-            - **Clickable Left→Right Scrolling News & Transfer Ticker**: runs automatically at the bottom of both `2×2` and `4×2` widgets (`ViewFlipper` slide left-to-right); tapping any headline or transfer update opens the **exact source page** in your browser
-            - **Live Feed & Widget Lab**: preview both `4×2` and `2×2` widgets live with stadium art + animated ticker inside the app
+            ## Barcelona 2 v2.2.0 — Clear W/D/L Colors Edition
+            - **Win = Green, Loss = Red, Draw = Gray** consistently across the app (**Fixtures**, **Match Center**, **H2H**, **Tables**) and **all 3 home-screen widgets** (including individual color-coded `W`/`D`/`L` letters in the `2×2` Season Hub pill!)
+            - Improved crest framing on `Galatasaray`, `Málaga`, and `Sporting CP` PNGs
+            - Retains Camp Nou stadium glass backdrops, top-right smaller crest, dynamic UCL/Copa/Supercopa status, and clickable left→right scrolling news & transfer ticker
           files: barcelona-2.apk

@@ -18,6 +18,7 @@ object BarcaColors {
     val GarnetBright = Color(0xFFE11D48)
     val Gold = Color(0xFFFDE047)
     val WinGreen = Color(0xFF16A34A)
+    val DrawGray = Color(0xFF64748B)
     val DrawAmber = Color(0xFFD97706)
     val LossRed = Color(0xFFDC2626)
     val PitchLight = Color(0xFF1B703D)
@@ -34,7 +35,7 @@ object BarcaColors {
 
     fun formColor(code: String): Color = when (code.uppercase()) {
         "W" -> WinGreen
-        "D" -> DrawAmber
+        "D" -> DrawGray
         "L" -> LossRed
         else -> Color(0xFF475569)
     }
