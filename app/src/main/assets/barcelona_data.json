@@ -4707,17 +4707,6 @@
   "supercopaNote": "03 Feb · 12:30 AM IST · Istanbul",
   "newsTicker": [
     {
-      "id": "bar-abf5e3751e",
-      "tag": "TRANSFER",
-      "headline": "Romano: Barça tell Mendes Baldé is staying, Man Utd could raise January budget",
-      "source": "AllFootball",
-      "journalist": "Fabrizio Romano",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOY3JSd1dXU2MxZldwVVRra2lRVXI3WkpJMkN5RlI4MjZpMWx3VlViUnYwTmRTdENzUTZWaXRNYTQ0MFkwcFZCU0xPbjM2WDVGSktXZk5aUGo3N0liV2RwR2N4NUoySXJpNHViSWZSTktpa1ZGa0g4cVBvMzRkdUNUMGN0SkZpSW1QQUVGSEVuTWYxNWh2SHJrdQ?oc=5",
-      "publishedAtUtc": "2026-12-29T05:46:36Z",
-      "isBreaking": true
-    },
-    {
       "id": "bar-ae48c6c17b",
       "tag": "TRANSFER",
       "headline": "Barcelona reach FINAL ‘decision’ on selling Alejandro Balde to Liverpool after agreement claims",
@@ -4969,9 +4958,20 @@
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPX2ZYMDJ5NnpmTkRSaVNlSEQwM1puZS01aUN5RzVWcWNBS2FQVlF4OWwydG9GZjJqYmg0MDlvQXNIdG5BNzRmX2cyZlI5ZEJFanNCblN3THNYUXJlOUhXWkl3QW84Nk9pdFAyLThHcWcxSnJiUHg4aFpnSVR5c1hVemFNZ05KaF9RYVVlbUlJMk04THo2VFl2YkFQVWhiUTdqRHdCSGVlQ1AtNmswWnNwSjNB0gG3AUFVX3lxTE1fbFB3bmlydnNiREJyUmtpWVVSczRISFYtdmlETWtENUVzNy03RG1FVWp6d3dkTFZKWUVKSW91M1d6cDFxcDV6VHdVdThXaFhuTHBGS2FsMXVGUlhOaDlQUlNYOE5SOWxMb0tYdWFxUHN5dS12eEF2cU42UWFjT0g0Ny1Cck42Z2ZtNzFQdUJxcVNnU1Bvdk5RWjJlT2x6WEVZT0V5RW5VQzV5V3FrUzhoMjAzTURlSQ?oc=5",
       "publishedAtUtc": "2026-08-10T07:00:00Z",
       "isBreaking": false
+    },
+    {
+      "id": "bar-f0c9dd5138",
+      "tag": "TRANSFER",
+      "headline": "Barcelona make €45m Rodri offer to Manchester City - The Athletic",
+      "source": "The New York Times",
+      "journalist": "David Ornstein",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOcE81ckdaaUR3S0xKM3k3VEFpYkpkZV9hSnh0eG8wU2s2cHdEZU5zVWwyakFvUWlvSmY1dUJGVFB5azk2S2IyQy1OZkg5ZW0zekJvWF9ETEZmVnNLRFk2dFRDT09scmQyd0VEUTlMRWIyRFVxc0otNjdBS2IzeVJjaFVCb2pWZFd2dGx4Mi03UmMxQ1U?oc=5",
+      "publishedAtUtc": "2026-08-07T07:00:00Z",
+      "isBreaking": false
     }
   ],
-  "newsUpdatedAtUtc": "2026-12-29T17:20:38Z",
+  "newsUpdatedAtUtc": "2026-12-29T23:43:57Z",
   "uclExitedAtUtc": null,
   "copaExitedAtUtc": null,
   "supercopaExitedAtUtc": null,
