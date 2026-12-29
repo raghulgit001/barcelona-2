@@ -4974,5 +4974,21 @@
   "newsUpdatedAtUtc": "2026-12-29T06:13:36Z",
   "uclExitedAtUtc": null,
   "copaExitedAtUtc": null,
-  "supercopaExitedAtUtc": null
+  "supercopaExitedAtUtc": null,
+  "transferWindows": [
+    {
+      "name": "Winter 2027",
+      "leagueLabel": "La Liga",
+      "opensAtUtc": "2027-01-01T23:00:00Z",
+      "closesAtUtc": "2027-02-01T23:00:00Z",
+      "tbc": false
+    },
+    {
+      "name": "Summer 2027",
+      "leagueLabel": "La Liga",
+      "opensAtUtc": "2027-06-30T22:00:00Z",
+      "closesAtUtc": "2027-09-01T21:59:00Z",
+      "tbc": true
+    }
+  ]
 }

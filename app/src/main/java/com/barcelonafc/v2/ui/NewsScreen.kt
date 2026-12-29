@@ -27,6 +27,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -49,6 +50,10 @@ import com.barcelonafc.v2.data.BarcelonaFeed
 import com.barcelonafc.v2.data.BarcelonaRepository
 import com.barcelonafc.v2.data.MatchStateMachine
 import com.barcelonafc.v2.data.NewsTickerItem
+import com.barcelonafc.v2.data.TransferWindowManager
+import com.barcelonafc.v2.data.TransferWindowPhase
+import com.barcelonafc.v2.data.TransferWindowState
+import com.barcelonafc.v2.data.WidgetPrefs
 import com.barcelonafc.v2.widget.BarcelonaWidgetUpdater
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -66,11 +71,19 @@ fun NewsScreen(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val settings = remember(nowMillis / 3000L) { WidgetPrefs.loadWidgetSettings(context) }
+    val twState = remember(feed.transferWindows, nowMillis / 1000L, settings.transferWindowDemo) {
+        TransferWindowManager.resolve(feed.transferWindows, nowMillis, settings.transferWindowDemo)
+    }
     var filter by remember { mutableStateOf("ALL") } // ALL, TRANSFER, TIER1, INJURY, CLUB
     var isSyncing by remember { mutableStateOf(false) }
 
-    val sortedNews = remember(feed.newsTicker, highlightedNewsId) {
-        val base = feed.newsTicker.sortedWith(
+    val sortedNews = remember(feed.newsTicker, highlightedNewsId, twState.isOpen, settings.tier1OnlyWhenClosed) {
+        val base = feed.newsTicker.filter { item ->
+            if (!twState.isOpen && settings.tier1OnlyWhenClosed && item.tag.equals("TRANSFER", true)) {
+                item.tier == 1 || item.tier == 0
+            } else true
+        }.sortedWith(
             compareByDescending<NewsTickerItem> { if (!highlightedNewsId.isNullOrBlank() && it.id == highlightedNewsId) 1 else 0 }
                 .thenByDescending { if (it.isFreshBreaking(nowMillis)) 1 else 0 }
                 .thenByDescending { it.publishedAtMillis }
@@ -95,6 +108,15 @@ fun NewsScreen(
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         item { Spacer(Modifier.height(2.dp)) }
+
+        if (settings.showTransferWindow) {
+            item {
+                TransferWindowBannerCard(
+                    state = twState,
+                    tier1OnlyWhenClosed = settings.tier1OnlyWhenClosed
+                )
+            }
+        }
 
         item {
             CardBox {
@@ -305,6 +327,124 @@ private fun NewsStoryCard(
                         modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
                     )
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TransferWindowBannerCard(
+    state: TransferWindowState,
+    tier1OnlyWhenClosed: Boolean
+) {
+    val w = state.window
+    val accentColor = when (state.phase) {
+        TransferWindowPhase.OPENS_SOON -> Color(0xFFF59E0B)
+        TransferWindowPhase.OPEN -> Color(0xFF10B981)
+        TransferWindowPhase.ENDING_SOON -> Color(0xFFF87171)
+        TransferWindowPhase.HIDDEN -> Color(0xFF94A3B8)
+    }
+    val bgColor = when (state.phase) {
+        TransferWindowPhase.OPENS_SOON -> Color(0xFF281D0A)
+        TransferWindowPhase.OPEN -> Color(0xFF0A251D)
+        TransferWindowPhase.ENDING_SOON -> Color(0xFF2F0D10)
+        TransferWindowPhase.HIDDEN -> BarcaColors.Card
+    }
+    val badgeText = when (state.phase) {
+        TransferWindowPhase.OPENS_SOON -> "OPENS IN ≤100H"
+        TransferWindowPhase.OPEN -> "WINDOW OPEN"
+        TransferWindowPhase.ENDING_SOON -> "● FINAL 100H"
+        TransferWindowPhase.HIDDEN -> "CLOSED"
+    }
+    val headlineLabel = when (state.phase) {
+        TransferWindowPhase.OPENS_SOON -> "${w.name.uppercase(Locale.ENGLISH)} OPENS IN"
+        TransferWindowPhase.OPEN -> "TIME REMAINING IN ${w.name.uppercase(Locale.ENGLISH)}"
+        TransferWindowPhase.ENDING_SOON -> "TRANSFER WINDOW ENDING IN"
+        TransferWindowPhase.HIDDEN -> "NEXT WINDOW: ${w.name.uppercase(Locale.ENGLISH)}"
+    }
+
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        color = bgColor,
+        border = BorderStroke(1.2.dp, accentColor.copy(alpha = if (state.phase == TransferWindowPhase.HIDDEN) 0.35f else 0.75f))
+    ) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Surface(shape = RoundedCornerShape(50), color = BarcaColors.Blue.copy(alpha = 0.55f)) {
+                    Text(
+                        "${w.leagueLabel.uppercase(Locale.ENGLISH)} · ${w.name.uppercase(Locale.ENGLISH)}",
+                        color = Color.White,
+                        fontSize = 9.5.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp)
+                    )
+                }
+                Surface(shape = RoundedCornerShape(50), color = accentColor.copy(alpha = 0.22f), border = BorderStroke(1.dp, accentColor.copy(alpha = 0.6f))) {
+                    Text(
+                        badgeText,
+                        color = accentColor,
+                        fontSize = 9.5.sp,
+                        fontWeight = FontWeight.Black,
+                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp)
+                    )
+                }
+            }
+
+            if (state.phase != TransferWindowPhase.HIDDEN) {
+                Text(headlineLabel, color = BarcaColors.TextMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp)
+                val timerText = when (state.phase) {
+                    TransferWindowPhase.OPEN -> TransferWindowManager.formatDaysOrHours(state.remainingMillis)
+                    else -> TransferWindowManager.formatHoursMinutesSeconds(state.remainingMillis)
+                }
+                Text(
+                    timerText,
+                    color = if (state.phase == TransferWindowPhase.ENDING_SOON) Color(0xFFFCA5A5) else Color.White,
+                    fontSize = 26.sp,
+                    fontWeight = FontWeight.Black,
+                    fontFamily = FontFamily.Monospace
+                )
+                LinearProgressIndicator(
+                    progress = { state.progress.coerceIn(0.02f, 1f) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(6.dp)
+                        .clip(RoundedCornerShape(50)),
+                    color = accentColor,
+                    trackColor = Color(0x33FFFFFF)
+                )
+            } else {
+                Text(
+                    if (w.opensAtMillis > 0L) "Opens ${TransferWindowManager.formatIst(w.opensAtMillis, w.tbc)}" else "Schedule TBC",
+                    color = BarcaColors.TextPrimary,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                if (tier1OnlyWhenClosed) {
+                    Text(
+                        "Off-window mode: showing Tier 1 journalist transfer rumours only (plus club/injury/match news).",
+                        color = BarcaColors.Gold,
+                        fontSize = 10.5.sp,
+                        lineHeight = 14.sp
+                    )
+                }
+            }
+
+            if (state.phase != TransferWindowPhase.HIDDEN) {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text("Opens: ${TransferWindowManager.formatIst(w.opensAtMillis, w.tbc)}", color = BarcaColors.TextMuted, fontSize = 11.sp)
+                    Text("Closes: ${TransferWindowManager.formatIst(w.closesAtMillis, w.tbc)}", color = if (state.phase == TransferWindowPhase.ENDING_SOON) Color(0xFFFCA5A5) else BarcaColors.TextPrimary, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                    state.nextWindow?.let { nxt ->
+                        Text("Next: ${nxt.name} (${TransferWindowManager.formatIst(nxt.opensAtMillis, nxt.tbc)})", color = BarcaColors.TextMuted, fontSize = 10.sp)
+                    }
+                }
+            }
+            if (state.isDemo) {
+                Text("PREVIEW MODE · Switch back to Auto in Widgets tab", color = BarcaColors.Gold, fontSize = 9.5.sp, fontWeight = FontWeight.Bold)
             }
         }
     }

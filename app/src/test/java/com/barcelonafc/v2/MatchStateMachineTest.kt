@@ -132,4 +132,37 @@ class MatchStateMachineTest {
         assertTrue(!freshT2.isFreshBreaking(now))
         assertEquals("TIER 1 · ROMANO", freshT1.badgeLabel)
     }
+
+    @Test
+    fun transferWindowTransitionsCleanly() {
+        val ws = com.barcelonafc.v2.data.TransferWindowManager.DEFAULT_WINDOWS
+        val openMs = ws[0].opensAtMillis
+        val closeMs = ws[0].closesAtMillis
+
+        // 150h before open -> HIDDEN (not shown on widgets)
+        val hidden = com.barcelonafc.v2.data.TransferWindowManager.resolve(ws, openMs - 150L * 3_600_000L)
+        assertEquals(com.barcelonafc.v2.data.TransferWindowPhase.HIDDEN, hidden.phase)
+        assertTrue(!hidden.showOnWidget)
+
+        // 88h before open -> OPENS_SOON
+        val soon = com.barcelonafc.v2.data.TransferWindowManager.resolve(ws, openMs - 88L * 3_600_000L)
+        assertEquals(com.barcelonafc.v2.data.TransferWindowPhase.OPENS_SOON, soon.phase)
+        assertTrue(soon.showOnWidget)
+        assertTrue(!soon.isOpen)
+
+        // Mid-window -> OPEN
+        val open = com.barcelonafc.v2.data.TransferWindowManager.resolve(ws, openMs + 10L * 24L * 3_600_000L)
+        assertEquals(com.barcelonafc.v2.data.TransferWindowPhase.OPEN, open.phase)
+        assertTrue(open.isOpen)
+
+        // 99h before close -> ENDING_SOON
+        val ending = com.barcelonafc.v2.data.TransferWindowManager.resolve(ws, closeMs - 99L * 3_600_000L)
+        assertEquals(com.barcelonafc.v2.data.TransferWindowPhase.ENDING_SOON, ending.phase)
+        assertTrue(ending.isOpen && ending.showOnWidget)
+
+        // 2h after close -> HIDDEN & rolls over to Summer 2027
+        val after = com.barcelonafc.v2.data.TransferWindowManager.resolve(ws, closeMs + 2L * 3_600_000L)
+        assertEquals(com.barcelonafc.v2.data.TransferWindowPhase.HIDDEN, after.phase)
+        assertEquals("Summer 2027", after.window.name)
+    }
 }

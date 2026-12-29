@@ -81,6 +81,7 @@ import com.barcelonafc.v2.data.CrestResolver
 import com.barcelonafc.v2.data.DemoPhase
 import com.barcelonafc.v2.data.MatchStateMachine
 import com.barcelonafc.v2.data.NewsTickerItem
+import com.barcelonafc.v2.data.TransferWindowDemo
 import com.barcelonafc.v2.data.WidgetMode
 import com.barcelonafc.v2.data.WidgetPrefs
 import com.barcelonafc.v2.data.WidgetSettings
@@ -360,6 +361,37 @@ fun WidgetLabScreen(
                         else notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                     } else {
                         updateSettings(settings.copy(tier1Notifications = enable))
+                    }
+                }
+                SettingToggleRow(
+                    title = "Transfer Window Countdown",
+                    subtitle = "Auto-shows 100h before open, final 100h & hides when closed",
+                    checked = settings.showTransferWindow
+                ) { updateSettings(settings.copy(showTransferWindow = it)) }
+                SettingToggleRow(
+                    title = "Tier 1 Transfers Only (Off-Window)",
+                    subtitle = "When window closes, keep only Tier 1 journalist transfer rumours",
+                    checked = settings.tier1OnlyWhenClosed
+                ) { updateSettings(settings.copy(tier1OnlyWhenClosed = it)) }
+                Spacer(Modifier.height(6.dp))
+                Text("Transfer Window Preview", color = BarcaColors.TextMuted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(4.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    TransferWindowDemo.values().forEach { mode ->
+                        FilterChip(
+                            selected = settings.transferWindowDemo == mode,
+                            onClick = { updateSettings(settings.copy(transferWindowDemo = mode)) },
+                            label = { Text(mode.label, fontSize = 10.5.sp, fontWeight = FontWeight.Bold) },
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = BarcaColors.Gold,
+                                selectedLabelColor = Color(0xFF0F172A),
+                                containerColor = BarcaColors.CardElevated,
+                                labelColor = BarcaColors.TextMuted
+                            )
+                        )
                     }
                 }
             }
