@@ -1092,52 +1092,80 @@
       "localTime": "Tue 8 Dec · 21:00 CET",
       "venue": "Spotify Camp Nou, Barcelona",
       "attendance": "59,410",
-      "referee": "UEFA Appointment",
+      "referee": "Clément Turpin",
       "home": "FC Barcelona",
       "away": "Manchester City",
       "scoreH": 2,
       "scoreA": 1,
       "ht": "1–0",
-      "summary": "Fermín López opened the scoring after a slick Gordon cross and captain Raphinha curled in a 78th-minute winner after Erling Haaland had levelled, moving Barça to 15 pts in the League Phase.",
+      "summary": "FC Barcelona edged Enzo Maresca's Manchester City 2–1 at Spotify Camp Nou in UCL Matchday 6. Fermín López opened the scoring on 34', Erling Haaland levelled on 73' from Antoine Semenyo's pass off the bench, and Raphinha struck the winner on 78' assisted by Dani Olmo.",
       "homeFormation": "4-2-3-1",
       "awayFormation": "4-3-3",
       "potm": {
         "num": 11,
         "name": "Raphinha",
         "team": "FC Barcelona",
-        "rating": 8.4,
-        "note": "Winner 78' · 5th UCL goal"
+        "rating": 8.0,
+        "note": "78' match-winner · UCL MD6"
       },
       "homeCoach": "Hansi Flick",
-      "awayCoach": "Pep Guardiola",
+      "awayCoach": "Enzo Maresca",
       "events": [
+        {
+          "min": 16,
+          "type": "yellow",
+          "team": "away",
+          "player": "Elliot Anderson",
+          "detail": "Foul"
+        },
+        {
+          "min": 30,
+          "type": "yellow",
+          "team": "away",
+          "player": "Enzo Fernández",
+          "detail": "Foul"
+        },
         {
           "min": 34,
           "type": "goal",
           "team": "home",
           "player": "Fermín López",
-          "detail": "Rebound finish (10th of season)",
+          "detail": "Clinical finish inside the box",
           "score": "1–0"
         },
         {
           "min": 50,
           "type": "sub",
           "team": "away",
-          "player": "E. Anderson IN",
-          "detail": "Nico O'Reilly OUT"
+          "player": "Nico O'Reilly IN",
+          "detail": "Elliot Anderson OUT"
         },
         {
           "min": 66,
           "type": "sub",
           "team": "away",
-          "player": "R. Cherki / J. Doku / M. Nunes IN",
-          "detail": "Triple City change"
+          "player": "Rayan Cherki IN",
+          "detail": "Enzo Fernández OUT"
+        },
+        {
+          "min": 66,
+          "type": "sub",
+          "team": "away",
+          "player": "Rico Lewis IN",
+          "detail": "Matheus Nunes OUT"
+        },
+        {
+          "min": 66,
+          "type": "sub",
+          "team": "away",
+          "player": "Antoine Semenyo IN",
+          "detail": "Jérémy Doku OUT"
         },
         {
           "min": 70,
           "type": "sub",
           "team": "home",
-          "player": "Fresh Legs IN",
+          "player": "Marc Bernal IN",
           "detail": "Anthony Gordon OUT"
         },
         {
@@ -1145,7 +1173,7 @@
           "type": "goal",
           "team": "away",
           "player": "Erling Haaland",
-          "detail": "Deflected Semenyo cross",
+          "detail": "Assist: Antoine Semenyo",
           "score": "1–1"
         },
         {
@@ -1153,15 +1181,22 @@
           "type": "goal",
           "team": "home",
           "player": "Raphinha",
-          "detail": "Assist: Dani Olmo (far-post curl)",
+          "detail": "Assist: Dani Olmo",
           "score": "2–1"
         },
         {
           "min": 84,
           "type": "sub",
           "team": "home",
-          "player": "Gabriel Jesus & A. Balde IN",
-          "detail": "Adeyemi & Fermín OUT"
+          "player": "Gabriel Jesus IN",
+          "detail": "Karim Adeyemi OUT"
+        },
+        {
+          "min": 84,
+          "type": "sub",
+          "team": "home",
+          "player": "Alejandro Balde IN",
+          "detail": "Fermín López OUT"
         },
         {
           "min": 89,
@@ -1173,64 +1208,64 @@
       ],
       "commentary": [
         {
-          "min": 93,
+          "min": -1,
           "cat": "key",
-          "text": "FULL TIME! FC Barcelona 2–1 Manchester City. Statement victory at Camp Nou! City hit the post in stoppage time through Khusanov."
+          "text": "UCL Matchday 6 at Spotify Camp Nou. Hansi Flick vs Enzo Maresca. Referee: Clément Turpin."
         },
         {
-          "min": 92,
-          "cat": "all",
-          "text": "Attempt saved! Tense finish as City push high after winning a corner conceded by Rodri."
+          "min": 16,
+          "cat": "card",
+          "text": "Yellow card for Elliot Anderson (Man City)."
         },
         {
-          "min": 89,
-          "cat": "sub",
-          "text": "Substitution (FCB): Gavi replaces assist-provider Dani Olmo and wins a crucial foul on the left flank."
-        },
-        {
-          "min": 84,
-          "cat": "sub",
-          "text": "Double change (FCB): Gabriel Jesus and Alejandro Balde replace Karim Adeyemi and Fermín López."
-        },
-        {
-          "min": 78,
-          "cat": "goal",
-          "text": "GOAL! FC Barcelona 2–1 Manchester City — RAPHINHA! Dani Olmo slips the captain through and Raphinha curls gloriously into the far corner!"
-        },
-        {
-          "min": 73,
-          "cat": "goal",
-          "text": "GOAL! FC Barcelona 1–1 Manchester City — ERLING HAALAND! Capitalises on a deflected cross from substitute Antoine Semenyo."
-        },
-        {
-          "min": 49,
-          "cat": "all",
-          "text": "Raphinha flashes a sharp drive just over the bar from the edge of the penalty area."
-        },
-        {
-          "min": 45,
-          "cat": "key",
-          "text": "HALF TIME: FC Barcelona 1–0 Manchester City. Balanced heavyweight clash; Fermín's 34th-minute strike is the difference."
+          "min": 30,
+          "cat": "card",
+          "text": "Yellow card for Enzo Fernández (Man City)."
         },
         {
           "min": 34,
           "cat": "goal",
-          "text": "GOAL! FC Barcelona 1–0 Manchester City — FERMÍN LÓPEZ! Adeyemi drives infield, Raphinha feeds Gordon, Donnarumma palms out weakly and Fermín pounces!"
+          "text": "GOAL! 1–0 Barça! Fermín López fires Barcelona ahead in front of the Camp Nou crowd."
         },
         {
-          "min": 18,
+          "min": 45,
           "cat": "key",
-          "text": "BIG SAVES! Joan García tips Haaland's corner header over the bar and denies Enzo Fernández at the near post."
+          "text": "Half-time: FC Barcelona 1–0 Manchester City."
         },
         {
-          "min": 5,
-          "cat": "all",
-          "text": "Early chance! Raphinha slips Anthony Gordon in first-time, but Donnarumma makes a sharp stop."
+          "min": 50,
+          "cat": "sub",
+          "text": "Man City sub: Nico O'Reilly replaces Elliot Anderson."
         },
         {
-          "min": 0,
-          "cat": "key",
-          "text": "KICK-OFF (01:30 AM IST)! UEFA Champions League Matchday 6 at Spotify Camp Nou."
+          "min": 66,
+          "cat": "sub",
+          "text": "Man City triple change: Rayan Cherki IN for Fernández, Rico Lewis IN for Nunes, Antoine Semenyo IN for Doku."
+        },
+        {
+          "min": 70,
+          "cat": "sub",
+          "text": "Barça sub: Marc Bernal replaces Anthony Gordon."
+        },
+        {
+          "min": 73,
+          "cat": "goal",
+          "text": "GOAL! 1–1 Man City! Sub Antoine Semenyo sets up Erling Haaland for the equaliser."
+        },
+        {
+          "min": 78,
+          "cat": "goal",
+          "text": "GOAL! 2–1 Barça! Raphinha strikes the winner off a Dani Olmo assist!"
+        },
+        {
+          "min": 84,
+          "cat": "sub",
+          "text": "Barça double change: Gabriel Jesus IN for Adeyemi, Alejandro Balde IN for Fermín López."
+        },
+        {
+          "min": 89,
+          "cat": "sub",
+          "text": "Late Barça change: Gavi replaces Dani Olmo to see out the 2–1 victory. FT!"
         }
       ],
       "momentum": [
@@ -1332,39 +1367,92 @@
           "items": [
             {
               "label": "Ball possession",
-              "h": 57,
-              "a": 43,
-              "fmt": "pct"
-            },
-            {
-              "label": "Expected goals (xG)",
-              "h": 1.34,
-              "a": 1.01,
-              "fmt": "dec"
-            },
-            {
-              "label": "xG on target (xGOT)",
-              "h": 1.78,
-              "a": 2.26,
-              "fmt": "dec"
+              "h": 58.0,
+              "a": 42.0,
+              "fmt": "pct",
+              "inv": false
             },
             {
               "label": "Total shots",
-              "h": 16,
-              "a": 8,
-              "fmt": "int"
+              "h": 16.0,
+              "a": 8.0,
+              "fmt": "int",
+              "inv": false
             },
             {
               "label": "Shots on target",
-              "h": 6,
-              "a": 6,
-              "fmt": "int"
+              "h": 6.0,
+              "a": 6.0,
+              "fmt": "int",
+              "inv": false
             },
             {
-              "label": "Big chances",
-              "h": 4,
-              "a": 2,
-              "fmt": "int"
+              "label": "Corners",
+              "h": 5.0,
+              "a": 4.0,
+              "fmt": "int",
+              "inv": false
+            },
+            {
+              "label": "Hit woodwork",
+              "h": 0.0,
+              "a": 2.0,
+              "fmt": "int",
+              "inv": false
+            }
+          ]
+        },
+        {
+          "group": "Passing & discipline",
+          "items": [
+            {
+              "label": "Passes",
+              "h": 556.0,
+              "a": 402.0,
+              "fmt": "int",
+              "inv": false
+            },
+            {
+              "label": "Pass accuracy",
+              "h": 88.0,
+              "a": 84.0,
+              "fmt": "pct",
+              "inv": false
+            },
+            {
+              "label": "Saves",
+              "h": 5.0,
+              "a": 4.0,
+              "fmt": "int",
+              "inv": false
+            },
+            {
+              "label": "Fouls",
+              "h": 14.0,
+              "a": 18.0,
+              "fmt": "int",
+              "inv": true
+            },
+            {
+              "label": "Offsides",
+              "h": 2.0,
+              "a": 2.0,
+              "fmt": "int",
+              "inv": true
+            },
+            {
+              "label": "Yellow cards",
+              "h": 0.0,
+              "a": 2.0,
+              "fmt": "int",
+              "inv": true
+            },
+            {
+              "label": "Red cards",
+              "h": 0.0,
+              "a": 0.0,
+              "fmt": "int",
+              "inv": true
             }
           ]
         }
@@ -1374,168 +1462,173 @@
           "num": 1,
           "name": "Joan García",
           "pos": "GK",
-          "rating": 7.5,
-          "x": 50,
-          "y": 90,
+          "rating": 7.4,
+          "x": 50.0,
+          "y": 90.0,
           "tags": [],
+          "potm": false,
           "stats": {
-            "Saves": 5
+            "Saves": "5"
           }
         },
         {
           "num": 23,
-          "name": "J. Koundé",
+          "name": "Jules Koundé",
           "pos": "RB",
-          "rating": 7.1,
-          "x": 84,
-          "y": 72,
+          "rating": 6.8,
+          "x": 82.0,
+          "y": 72.0,
           "tags": [],
-          "stats": {
-            "Tackles": 3
-          }
+          "potm": false,
+          "stats": {}
         },
         {
           "num": 5,
-          "name": "P. Cubarsí",
+          "name": "Pau Cubarsí",
           "pos": "CB",
-          "rating": 7.4,
-          "x": 62,
-          "y": 75,
+          "rating": 6.8,
+          "x": 61.0,
+          "y": 74.0,
           "tags": [],
-          "stats": {
-            "Clearances": 4
-          }
+          "potm": false,
+          "stats": {}
         },
         {
           "num": 24,
           "name": "Eric García",
           "pos": "CB",
-          "rating": 7.2,
-          "x": 38,
-          "y": 75,
+          "rating": 6.8,
+          "x": 39.0,
+          "y": 74.0,
           "tags": [],
-          "stats": {
-            "PassAcc": "93%"
-          }
+          "potm": false,
+          "stats": {}
         },
         {
           "num": 18,
-          "name": "G. Martín",
+          "name": "Gerard Martín",
           "pos": "LB",
-          "rating": 6.9,
-          "x": 16,
-          "y": 72,
+          "rating": 6.7,
+          "x": 18.0,
+          "y": 72.0,
           "tags": [],
-          "stats": {
-            "DuelsWon": 5
-          }
-        },
-        {
-          "num": 16,
-          "name": "Rodri",
-          "pos": "CM",
-          "rating": 7.6,
-          "x": 38,
-          "y": 54,
-          "tags": [],
-          "stats": {
-            "PassAcc": "94%"
-          }
+          "potm": false,
+          "stats": {}
         },
         {
           "num": 7,
           "name": "Fermín López",
           "pos": "CM",
-          "rating": 8.1,
-          "x": 62,
-          "y": 54,
+          "rating": 7.6,
+          "x": 66.0,
+          "y": 54.0,
           "tags": [
-            "G",
+            "⚽ 34'",
             "↓84'"
           ],
+          "potm": false,
           "stats": {
-            "Goals": 1,
-            "Min": "84'"
+            "Goals": "1",
+            "Subbed off": "84'"
           }
+        },
+        {
+          "num": 16,
+          "name": "Rodri",
+          "pos": "DM",
+          "rating": 7.1,
+          "x": 50.0,
+          "y": 58.0,
+          "tags": [],
+          "potm": false,
+          "stats": {}
         },
         {
           "num": 20,
           "name": "Dani Olmo",
-          "pos": "AM",
-          "rating": 7.8,
-          "x": 50,
-          "y": 36,
+          "pos": "CM",
+          "rating": 7.5,
+          "x": 34.0,
+          "y": 54.0,
           "tags": [
-            "A",
             "↓89'"
           ],
+          "potm": false,
           "stats": {
-            "Assists": 1,
-            "Min": "89'"
+            "Assists": "1",
+            "Subbed off": "89'"
+          }
+        },
+        {
+          "num": 14,
+          "name": "Karim Adeyemi",
+          "pos": "RW",
+          "rating": 7.0,
+          "x": 80.0,
+          "y": 30.0,
+          "tags": [
+            "↓84'"
+          ],
+          "potm": false,
+          "stats": {
+            "Subbed off": "84'"
           }
         },
         {
           "num": 11,
           "name": "Raphinha",
-          "pos": "RW",
-          "rating": 8.4,
-          "x": 80,
-          "y": 24,
+          "pos": "ST",
+          "rating": 8.0,
+          "x": 50.0,
+          "y": 18.0,
           "tags": [
-            "C",
-            "G"
+            "⚽ 78'"
           ],
           "potm": true,
           "stats": {
-            "Goals": 1,
-            "Shots": 5
+            "Goals": "1"
           }
         },
         {
           "num": 17,
-          "name": "A. Gordon",
+          "name": "Anthony Gordon",
           "pos": "LW",
-          "rating": 6.7,
-          "x": 20,
-          "y": 24,
+          "rating": 6.6,
+          "x": 20.0,
+          "y": 30.0,
           "tags": [
             "↓70'"
           ],
+          "potm": false,
           "stats": {
-            "Min": "70'"
-          }
-        },
-        {
-          "num": 14,
-          "name": "K. Adeyemi",
-          "pos": "ST",
-          "rating": 7,
-          "x": 50,
-          "y": 14,
-          "tags": [
-            "↓84'"
-          ],
-          "stats": {
-            "Min": "84'"
+            "Subbed off": "70'"
           }
         }
       ],
       "homeSubs": [
+        {
+          "num": 22,
+          "name": "Marc Bernal",
+          "pos": "MF",
+          "rating": 6.3,
+          "inMin": "70'",
+          "note": "Replaced Anthony Gordon"
+        },
         {
           "num": 9,
           "name": "Gabriel Jesus",
           "pos": "FW",
           "rating": 6.5,
           "inMin": "84'",
-          "note": "For Adeyemi"
+          "note": "Replaced Karim Adeyemi"
         },
         {
           "num": 3,
-          "name": "A. Balde",
+          "name": "Alejandro Balde",
           "pos": "DF",
-          "rating": 6.4,
+          "rating": 6.2,
           "inMin": "84'",
-          "note": "For Fermín"
+          "note": "Replaced Fermín López"
         },
         {
           "num": 6,
@@ -1543,174 +1636,319 @@
           "pos": "MF",
           "rating": null,
           "inMin": "89'",
-          "note": "For Olmo"
+          "note": "Replaced Dani Olmo"
+        },
+        {
+          "num": 25,
+          "name": "Dominik Livaković",
+          "pos": "GK",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 13,
+          "name": "Wojciech Szczęsny",
+          "pos": "GK",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 2,
+          "name": "João Cancelo",
+          "pos": "DF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 4,
+          "name": "Brian Fariñas",
+          "pos": "MF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 27,
+          "name": "Jesse Bisiwu",
+          "pos": "FW",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 32,
+          "name": "Orian Goren",
+          "pos": "MF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 40,
+          "name": "Guillem Víctor",
+          "pos": "DF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 41,
+          "name": "Alex Campos",
+          "pos": "DF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
         }
       ],
       "awayXI": [
         {
-          "num": 25,
-          "name": "Donnarumma",
+          "num": 1,
+          "name": "Gianluigi Donnarumma",
           "pos": "GK",
-          "rating": 6.4,
-          "x": 50,
-          "y": 90,
+          "rating": 7.4,
+          "x": 50.0,
+          "y": 90.0,
           "tags": [],
+          "potm": false,
           "stats": {
-            "Saves": 4
+            "Saves": "4"
           }
         },
         {
-          "num": 82,
-          "name": "R. Lewis",
+          "num": 27,
+          "name": "Matheus Nunes",
           "pos": "RB",
-          "rating": 6.6,
-          "x": 82,
-          "y": 72,
+          "rating": 6.2,
+          "x": 82.0,
+          "y": 72.0,
           "tags": [
             "↓66'"
           ],
+          "potm": false,
           "stats": {
-            "Min": "66'"
-          }
-        },
-        {
-          "num": 45,
-          "name": "Khusanov",
-          "pos": "CB",
-          "rating": 6.5,
-          "x": 62,
-          "y": 75,
-          "tags": [],
-          "stats": {
-            "Woodwork": "90+1'"
+            "Subbed off": "66'"
           }
         },
         {
           "num": 6,
-          "name": "M. Guéhi",
+          "name": "Marc Guéhi",
           "pos": "CB",
           "rating": 6.7,
-          "x": 38,
-          "y": 75,
+          "x": 61.0,
+          "y": 74.0,
           "tags": [],
-          "stats": {
-            "Clearances": 5
-          }
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 45,
+          "name": "Abdukodir Khusanov",
+          "pos": "CB",
+          "rating": 6.3,
+          "x": 39.0,
+          "y": 74.0,
+          "tags": [],
+          "potm": false,
+          "stats": {}
         },
         {
           "num": 24,
-          "name": "J. Gvardiol",
+          "name": "Joško Gvardiol",
           "pos": "LB",
-          "rating": 6.8,
-          "x": 18,
-          "y": 72,
-          "tags": [],
-          "stats": {
-            "Tackles": 3
-          }
-        },
-        {
-          "num": 8,
-          "name": "E. Fernández",
-          "pos": "CM",
           "rating": 6.9,
-          "x": 38,
-          "y": 54,
-          "tags": [
-            "↓66'"
-          ],
-          "stats": {
-            "Min": "66'"
-          }
+          "x": 18.0,
+          "y": 72.0,
+          "tags": [],
+          "potm": false,
+          "stats": {}
         },
         {
-          "num": 75,
-          "name": "N. O'Reilly",
-          "pos": "CM",
-          "rating": 6.1,
-          "x": 62,
-          "y": 54,
+          "num": 5,
+          "name": "Elliot Anderson",
+          "pos": "DM",
+          "rating": 6.4,
+          "x": 62.0,
+          "y": 55.0,
           "tags": [
+            "YC 16'",
             "↓50'"
           ],
+          "potm": false,
           "stats": {
-            "Min": "50'"
+            "Booked": "16'",
+            "Subbed off": "50'"
           }
         },
         {
-          "num": 10,
-          "name": "R. Cherki",
+          "num": 32,
+          "name": "Ayyoub Bouaddi",
+          "pos": "DM",
+          "rating": 6.7,
+          "x": 38.0,
+          "y": 55.0,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 7,
+          "name": "Iliman Ndiaye",
+          "pos": "RW",
+          "rating": 7.0,
+          "x": 80.0,
+          "y": 36.0,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 17,
+          "name": "Enzo Fernández",
           "pos": "AM",
           "rating": 6.4,
-          "x": 50,
-          "y": 36,
+          "x": 50.0,
+          "y": 34.0,
           "tags": [
+            "YC 30'",
             "↓66'"
           ],
+          "potm": false,
           "stats": {
-            "Min": "66'"
-          }
-        },
-        {
-          "num": 24,
-          "name": "A. Semenyo",
-          "pos": "RW",
-          "rating": 7.1,
-          "x": 80,
-          "y": 24,
-          "tags": [
-            "A",
-            "↓66'"
-          ],
-          "stats": {
-            "Assists": 1
+            "Booked": "30'",
+            "Subbed off": "66'"
           }
         },
         {
           "num": 11,
-          "name": "J. Doku",
+          "name": "Jérémy Doku",
           "pos": "LW",
-          "rating": 6.9,
-          "x": 20,
-          "y": 24,
+          "rating": 6.8,
+          "x": 20.0,
+          "y": 36.0,
           "tags": [
             "↓66'"
           ],
+          "potm": false,
           "stats": {
-            "Dribbles": 4
+            "Subbed off": "66'"
           }
         },
         {
           "num": 9,
-          "name": "E. Haaland",
+          "name": "Erling Haaland",
           "pos": "ST",
-          "rating": 7.5,
-          "x": 50,
-          "y": 14,
+          "rating": 7.3,
+          "x": 50.0,
+          "y": 16.0,
           "tags": [
-            "G"
+            "C",
+            "⚽ 73'"
           ],
+          "potm": false,
           "stats": {
-            "Goals": 1
+            "Goals": "1"
           }
         }
       ],
       "awaySubs": [
         {
-          "num": 14,
-          "name": "E. Anderson",
+          "num": 33,
+          "name": "Nico O'Reilly",
           "pos": "MF",
-          "rating": 6.3,
+          "rating": 6.1,
           "inMin": "50'",
-          "note": "For O'Reilly"
+          "note": "Replaced Elliot Anderson"
         },
         {
-          "num": 27,
-          "name": "M. Nunes",
+          "num": 10,
+          "name": "Rayan Cherki",
           "pos": "MF",
-          "rating": 6.2,
+          "rating": 6.7,
           "inMin": "66'",
-          "note": "For Lewis"
+          "note": "Replaced Enzo Fernández"
+        },
+        {
+          "num": 82,
+          "name": "Rico Lewis",
+          "pos": "DF",
+          "rating": 6.4,
+          "inMin": "66'",
+          "note": "Replaced Matheus Nunes"
+        },
+        {
+          "num": 42,
+          "name": "Antoine Semenyo",
+          "pos": "FW",
+          "rating": 7.1,
+          "inMin": "66'",
+          "note": "Assist for Haaland 73'"
+        },
+        {
+          "num": 28,
+          "name": "Gerónimo Rulli",
+          "pos": "GK",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 13,
+          "name": "Marcus Bettinelli",
+          "pos": "GK",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 3,
+          "name": "Rúben Dias",
+          "pos": "DF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 21,
+          "name": "Rayan Aït-Nouri",
+          "pos": "DF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 22,
+          "name": "Vitor Reis",
+          "pos": "DF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 37,
+          "name": "Allan",
+          "pos": "MF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 47,
+          "name": "Phil Foden",
+          "pos": "MF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 75,
+          "name": "Floyd Samba",
+          "pos": "MF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
         }
       ],
       "h2h": {
@@ -1791,15 +2029,15 @@
       "scoreH": 0,
       "scoreA": 3,
       "ht": "0–3",
-      "summary": "First-half blitz from Gabriel Jesus (7', 42') and Karim Adeyemi (12') sent Barça cruising into the Copa del Rey Round of 16. Orian Goren became the 17th player to debut under Hansi Flick.",
+      "summary": "João Cancelo starred on the left wing with all three first-half assists — feeding Gabriel Jesus (7', 42') and Karim Adeyemi (12') for three headed goals — before being sent off straight red on 66' for a gesture toward referee Alejandro Quintero. Seventeen-year-old Orian Goren made his senior Barça debut at half-time as the 10-man Blaugrana calmly closed out a 3–0 Copa del Rey Round of 32 victory.",
       "homeFormation": "4-4-2",
-      "awayFormation": "4-2-3-1",
+      "awayFormation": "4-3-3",
       "potm": {
         "num": 9,
         "name": "Gabriel Jesus",
         "team": "FC Barcelona",
-        "rating": 8.9,
-        "note": "2 goals · Clinical first half"
+        "rating": 8.8,
+        "note": "2 headed goals (7', 42') · Highest rated"
       },
       "homeCoach": "Ibai Gómez",
       "awayCoach": "Hansi Flick",
@@ -1809,7 +2047,7 @@
           "type": "goal",
           "team": "away",
           "player": "Gabriel Jesus",
-          "detail": "Early breakthrough",
+          "detail": "Header · Assist: João Cancelo",
           "score": "0–1"
         },
         {
@@ -1817,7 +2055,7 @@
           "type": "goal",
           "team": "away",
           "player": "Karim Adeyemi",
-          "detail": "Lightning counter finish",
+          "detail": "Header · Assist: João Cancelo",
           "score": "0–2"
         },
         {
@@ -1825,52 +2063,135 @@
           "type": "goal",
           "team": "away",
           "player": "Gabriel Jesus",
-          "detail": "Brace before the break",
+          "detail": "Set-piece header · Assist: João Cancelo",
           "score": "0–3"
         },
         {
-          "min": 75,
+          "min": 46,
+          "type": "sub",
+          "team": "away",
+          "player": "Anthony Gordon IN",
+          "detail": "Karim Adeyemi OUT"
+        },
+        {
+          "min": 46,
           "type": "sub",
           "team": "away",
           "player": "Orian Goren IN (DEBUT)",
-          "detail": "17th Flick debutant"
+          "detail": "Dani Olmo OUT"
+        },
+        {
+          "min": 46,
+          "type": "sub",
+          "team": "home",
+          "player": "Diego Monzón IN",
+          "detail": "Tactical HT change"
+        },
+        {
+          "min": 46,
+          "type": "sub",
+          "team": "home",
+          "player": "Iker Vadillo IN",
+          "detail": "Tactical HT change"
+        },
+        {
+          "min": 60,
+          "type": "sub",
+          "team": "home",
+          "player": "Rubén Díez IN",
+          "detail": "Fresh midfield legs"
+        },
+        {
+          "min": 60,
+          "type": "sub",
+          "team": "home",
+          "player": "Edu Espiau IN",
+          "detail": "Attacking change"
+        },
+        {
+          "min": 66,
+          "type": "red",
+          "team": "away",
+          "player": "João Cancelo",
+          "detail": "Straight red card (dissent gesture)"
+        },
+        {
+          "min": 74,
+          "type": "sub",
+          "team": "away",
+          "player": "Gerard Martín IN",
+          "detail": "Defensive refresh (10 men)"
+        },
+        {
+          "min": 82,
+          "type": "sub",
+          "team": "away",
+          "player": "Alex Campos IN",
+          "detail": "Defensive refresh (10 men)"
+        },
+        {
+          "min": 83,
+          "type": "sub",
+          "team": "away",
+          "player": "Fermín López IN",
+          "detail": "Late midfield refresh"
         }
       ],
       "commentary": [
         {
-          "min": 90,
+          "min": -1,
           "cat": "key",
-          "text": "FULL TIME! Real Zaragoza 0–3 FC Barcelona. Barça march comfortably into the Copa del Rey Round of 16."
-        },
-        {
-          "min": 75,
-          "cat": "sub",
-          "text": "MILESTONE! 17-year-old midfielder Orian Goren enters for his senior Barça debut — the 17th debutant under Hansi Flick."
-        },
-        {
-          "min": 45,
-          "cat": "key",
-          "text": "HALF TIME: Real Zaragoza 0–3 FC Barcelona. Game virtually settled before the interval."
-        },
-        {
-          "min": 42,
-          "cat": "goal",
-          "text": "GOAL! Real Zaragoza 0–3 FC Barcelona — GABRIEL JESUS doubles his tally with a sharp finish inside the area!"
-        },
-        {
-          "min": 12,
-          "cat": "goal",
-          "text": "GOAL! Real Zaragoza 0–2 FC Barcelona — KARIM ADEYEMI sprints in behind and slots coolly past the keeper!"
+          "text": "Copa del Rey Round of 32 at Estadio Ibercaja. Ibai Gómez vs Hansi Flick. Ref: Alejandro Quintero."
         },
         {
           "min": 7,
           "cat": "goal",
-          "text": "GOAL! Real Zaragoza 0–1 FC Barcelona — GABRIEL JESUS strikes early to silence the home crowd!"
+          "text": "GOAL! 0–1 Barça! Gabriel Jesus heads in Cancelo's low cross from close range."
         },
         {
-          "min": 0,
+          "min": 12,
+          "cat": "goal",
+          "text": "GOAL! 0–2 Barça! Karim Adeyemi ghosts in to head home Cancelo's second assist!"
+        },
+        {
+          "min": 42,
+          "cat": "goal",
+          "text": "GOAL! 0–3 Barça! Gabriel Jesus completes his brace with a header from Cancelo's free-kick."
+        },
+        {
+          "min": 46,
+          "cat": "sub",
+          "text": "Half-time changes: Anthony Gordon IN for Adeyemi and 17-year-old Orian Goren IN for Olmo (senior debut!). Zaragoza bring on Diego Monzón and Iker Vadillo."
+        },
+        {
+          "min": 60,
+          "cat": "sub",
+          "text": "Zaragoza double change: Rubén Díez and Edu Espiau enter as hosts press higher."
+        },
+        {
+          "min": 64,
           "cat": "key",
-          "text": "KICK-OFF (01:30 AM IST)! Copa del Rey Round of 32 under cool 6°C Zaragoza skies."
+          "text": "Great save by Joan García to deny Yussif Saidu's close-range header!"
+        },
+        {
+          "min": 66,
+          "cat": "card",
+          "text": "RED CARD! Straight red for João Cancelo (FC Barcelona) for a dissent gesture aimed at referee Alejandro Quintero. No VAR at this stage."
+        },
+        {
+          "min": 74,
+          "cat": "sub",
+          "text": "Barça sub: Gerard Martín enters as Flick adjusts his 10-man defence."
+        },
+        {
+          "min": 82,
+          "cat": "sub",
+          "text": "Barça sub: Alex Campos enters for fresh legs at the back."
+        },
+        {
+          "min": 83,
+          "cat": "sub",
+          "text": "Barça sub: Fermín López comes on to close out the final minutes. FT 0–3!"
         }
       ],
       "momentum": [
@@ -1971,276 +2292,451 @@
           "items": [
             {
               "label": "Ball possession",
-              "h": 31,
-              "a": 69,
-              "fmt": "pct"
+              "h": 34.0,
+              "a": 66.0,
+              "fmt": "pct",
+              "inv": false
             },
             {
               "label": "Total shots",
-              "h": 6,
-              "a": 18,
-              "fmt": "int"
+              "h": 14.0,
+              "a": 9.0,
+              "fmt": "int",
+              "inv": false
             },
             {
               "label": "Shots on target",
-              "h": 2,
-              "a": 8,
-              "fmt": "int"
+              "h": 3.0,
+              "a": 6.0,
+              "fmt": "int",
+              "inv": false
             },
             {
-              "label": "Corner kicks",
-              "h": 2,
-              "a": 7,
-              "fmt": "int"
+              "label": "Big chances",
+              "h": 1.0,
+              "a": 3.0,
+              "fmt": "int",
+              "inv": false
+            },
+            {
+              "label": "Corners",
+              "h": 7.0,
+              "a": 5.0,
+              "fmt": "int",
+              "inv": false
+            }
+          ]
+        },
+        {
+          "group": "Passing & discipline",
+          "items": [
+            {
+              "label": "Pass accuracy",
+              "h": 81.7,
+              "a": 93.3,
+              "fmt": "pct",
+              "inv": false
+            },
+            {
+              "label": "Yellow cards",
+              "h": 4.0,
+              "a": 1.0,
+              "fmt": "int",
+              "inv": true
+            },
+            {
+              "label": "Red cards",
+              "h": 0.0,
+              "a": 1.0,
+              "fmt": "int",
+              "inv": true
+            },
+            {
+              "label": "Interceptions",
+              "h": 10.0,
+              "a": 3.0,
+              "fmt": "int",
+              "inv": false
             }
           ]
         }
       ],
       "homeXI": [
         {
-          "num": 1,
-          "name": "Zaragoza GK",
+          "num": 0,
+          "name": "Anartz Peña",
           "pos": "GK",
-          "rating": 6,
-          "x": 50,
-          "y": 90,
+          "rating": null,
+          "x": 50.0,
+          "y": 90.0,
           "tags": [],
+          "potm": false,
           "stats": {}
         },
         {
-          "num": 2,
-          "name": "RB",
+          "num": 0,
+          "name": "Diego González",
           "pos": "RB",
-          "rating": 5.9,
-          "x": 82,
-          "y": 72,
-          "tags": [],
+          "rating": null,
+          "x": 82.0,
+          "y": 72.0,
+          "tags": [
+            "YC"
+          ],
+          "potm": false,
           "stats": {}
         },
         {
-          "num": 4,
-          "name": "CB",
+          "num": 0,
+          "name": "Jokin Gabilondo",
           "pos": "CB",
-          "rating": 5.8,
-          "x": 60,
-          "y": 75,
+          "rating": null,
+          "x": 61.0,
+          "y": 74.0,
           "tags": [],
+          "potm": false,
           "stats": {}
         },
         {
-          "num": 5,
-          "name": "CB",
+          "num": 0,
+          "name": "Rubén Iranzo",
           "pos": "CB",
-          "rating": 5.9,
-          "x": 40,
-          "y": 75,
+          "rating": null,
+          "x": 39.0,
+          "y": 74.0,
           "tags": [],
-          "stats": {}
-        },
-        {
-          "num": 3,
-          "name": "LB",
-          "pos": "LB",
-          "rating": 6,
-          "x": 18,
-          "y": 72,
-          "tags": [],
-          "stats": {}
-        },
-        {
-          "num": 7,
-          "name": "RM",
-          "pos": "RM",
-          "rating": 6.1,
-          "x": 80,
-          "y": 48,
-          "tags": [],
-          "stats": {}
-        },
-        {
-          "num": 6,
-          "name": "CM",
-          "pos": "CM",
-          "rating": 6,
-          "x": 60,
-          "y": 50,
-          "tags": [],
-          "stats": {}
-        },
-        {
-          "num": 8,
-          "name": "CM",
-          "pos": "CM",
-          "rating": 6.1,
-          "x": 40,
-          "y": 50,
-          "tags": [],
-          "stats": {}
-        },
-        {
-          "num": 11,
-          "name": "LM",
-          "pos": "LM",
-          "rating": 6,
-          "x": 20,
-          "y": 48,
-          "tags": [],
-          "stats": {}
-        },
-        {
-          "num": 9,
-          "name": "ST",
-          "pos": "ST",
-          "rating": 6.2,
-          "x": 62,
-          "y": 20,
-          "tags": [],
-          "stats": {}
-        },
-        {
-          "num": 10,
-          "name": "ST",
-          "pos": "ST",
-          "rating": 6.1,
-          "x": 38,
-          "y": 20,
-          "tags": [],
-          "stats": {}
-        }
-      ],
-      "homeSubs": [],
-      "awayXI": [
-        {
-          "num": 25,
-          "name": "D. Livaković",
-          "pos": "GK",
-          "rating": 7.4,
-          "x": 50,
-          "y": 90,
-          "tags": [],
+          "potm": false,
           "stats": {
-            "CleanSheet": "Yes"
+            "Clearances": "10"
           }
         },
         {
-          "num": 12,
-          "name": "Xavi Espart",
+          "num": 0,
+          "name": "Raúl Pereira",
+          "pos": "LB",
+          "rating": null,
+          "x": 18.0,
+          "y": 72.0,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 0,
+          "name": "Peter Ademo",
+          "pos": "RM",
+          "rating": null,
+          "x": 82.0,
+          "y": 48.0,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 0,
+          "name": "Hugo Pinilla",
+          "pos": "CM",
+          "rating": null,
+          "x": 60.0,
+          "y": 50.0,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 0,
+          "name": "Yussif Saidu",
+          "pos": "CM",
+          "rating": null,
+          "x": 40.0,
+          "y": 50.0,
+          "tags": [
+            "YC"
+          ],
+          "potm": false,
+          "stats": {
+            "Shots": "4",
+            "Duels won": "8"
+          }
+        },
+        {
+          "num": 0,
+          "name": "Jaime Tobajas",
+          "pos": "LM",
+          "rating": null,
+          "x": 18.0,
+          "y": 48.0,
+          "tags": [
+            "YC"
+          ],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 0,
+          "name": "Marcos Cuenca",
+          "pos": "ST",
+          "rating": null,
+          "x": 62.0,
+          "y": 20.0,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Key passes": "2"
+          }
+        },
+        {
+          "num": 0,
+          "name": "Pau Sans",
+          "pos": "ST",
+          "rating": null,
+          "x": 38.0,
+          "y": 20.0,
+          "tags": [
+            "C"
+          ],
+          "potm": false,
+          "stats": {}
+        }
+      ],
+      "homeSubs": [
+        {
+          "num": 0,
+          "name": "Diego Monzón",
+          "pos": "MF",
+          "rating": 7.0,
+          "inMin": "46'",
+          "note": "Strong second-half pressing"
+        },
+        {
+          "num": 0,
+          "name": "Iker Vadillo",
+          "pos": "MF",
+          "rating": null,
+          "inMin": "46'",
+          "note": "Booked · HT sub"
+        },
+        {
+          "num": 0,
+          "name": "Rubén Díez",
+          "pos": "MF",
+          "rating": 7.0,
+          "inMin": "60'",
+          "note": "Key midfield energy"
+        },
+        {
+          "num": 0,
+          "name": "Edu Espiau",
+          "pos": "FW",
+          "rating": null,
+          "inMin": "60'",
+          "note": "Second-half attacking threat"
+        }
+      ],
+      "awayXI": [
+        {
+          "num": 1,
+          "name": "Joan García",
+          "pos": "GK",
+          "rating": null,
+          "x": 50.0,
+          "y": 90.0,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Saves": "3"
+          }
+        },
+        {
+          "num": 4,
+          "name": "Brian Fariñas",
           "pos": "RB",
-          "rating": 7.2,
-          "x": 82,
-          "y": 72,
+          "rating": null,
+          "x": 82.0,
+          "y": 72.0,
           "tags": [],
-          "stats": {}
+          "potm": false,
+          "stats": {
+            "Touches": "113",
+            "Passes": "92/94"
+          }
         },
         {
-          "num": 15,
-          "name": "Christensen",
+          "num": 23,
+          "name": "Jules Koundé",
           "pos": "CB",
-          "rating": 7.3,
-          "x": 62,
-          "y": 75,
+          "rating": null,
+          "x": 61.0,
+          "y": 74.0,
           "tags": [],
-          "stats": {}
+          "potm": false,
+          "stats": {
+            "Passes": "72/73"
+          }
         },
         {
-          "num": 41,
-          "name": "Àlex Campos",
+          "num": 24,
+          "name": "Eric García",
           "pos": "CB",
-          "rating": 7.1,
-          "x": 38,
-          "y": 75,
-          "tags": [],
-          "stats": {}
+          "rating": null,
+          "x": 39.0,
+          "y": 74.0,
+          "tags": [
+            "C"
+          ],
+          "potm": false,
+          "stats": {
+            "Passes": "85/86",
+            "Clearances": "8"
+          }
         },
         {
           "num": 3,
-          "name": "A. Balde",
+          "name": "Alejandro Balde",
           "pos": "LB",
-          "rating": 7.3,
-          "x": 18,
-          "y": 72,
-          "tags": [],
+          "rating": null,
+          "x": 18.0,
+          "y": 72.0,
+          "tags": [
+            "YC"
+          ],
+          "potm": false,
           "stats": {}
         },
         {
           "num": 22,
           "name": "Marc Bernal",
-          "pos": "CM",
-          "rating": 7.5,
-          "x": 38,
-          "y": 54,
+          "pos": "DM",
+          "rating": null,
+          "x": 50.0,
+          "y": 56.0,
           "tags": [],
-          "stats": {}
+          "potm": false,
+          "stats": {
+            "Pass%": "91%"
+          }
+        },
+        {
+          "num": 20,
+          "name": "Dani Olmo",
+          "pos": "CM",
+          "rating": null,
+          "x": 66.0,
+          "y": 48.0,
+          "tags": [
+            "↓46'"
+          ],
+          "potm": false,
+          "stats": {
+            "Duels won": "5/5",
+            "Subbed off": "46'"
+          }
         },
         {
           "num": 6,
           "name": "Gavi",
           "pos": "CM",
-          "rating": 7.6,
-          "x": 62,
-          "y": 54,
+          "rating": null,
+          "x": 34.0,
+          "y": 48.0,
           "tags": [],
-          "stats": {}
-        },
-        {
-          "num": 4,
-          "name": "Brian Fariñas",
-          "pos": "AM",
-          "rating": 7.2,
-          "x": 50,
-          "y": 36,
-          "tags": [],
-          "stats": {}
-        },
-        {
-          "num": 14,
-          "name": "K. Adeyemi",
-          "pos": "RW",
-          "rating": 8.1,
-          "x": 80,
-          "y": 24,
-          "tags": [
-            "G"
-          ],
+          "potm": false,
           "stats": {
-            "Goals": 1
+            "Pass%": "97%"
           }
         },
         {
-          "num": 19,
-          "name": "R. Bardghji",
+          "num": 14,
+          "name": "Karim Adeyemi",
+          "pos": "RW",
+          "rating": null,
+          "x": 80.0,
+          "y": 28.0,
+          "tags": [
+            "⚽ 12'",
+            "↓46'"
+          ],
+          "potm": false,
+          "stats": {
+            "Goals": "1",
+            "Subbed off": "46'"
+          }
+        },
+        {
+          "num": 2,
+          "name": "João Cancelo",
           "pos": "LW",
-          "rating": 7.3,
-          "x": 20,
-          "y": 24,
-          "tags": [],
-          "stats": {}
+          "rating": null,
+          "x": 20.0,
+          "y": 28.0,
+          "tags": [
+            "🟥 66'"
+          ],
+          "potm": false,
+          "stats": {
+            "Assists": "3",
+            "Key passes": "4",
+            "Red card": "66'"
+          }
         },
         {
           "num": 9,
           "name": "Gabriel Jesus",
           "pos": "ST",
-          "rating": 8.9,
-          "x": 50,
-          "y": 14,
+          "rating": 8.8,
+          "x": 50.0,
+          "y": 16.0,
           "tags": [
-            "G",
-            "G"
+            "⚽ 7'",
+            "⚽ 42'"
           ],
           "potm": true,
           "stats": {
-            "Goals": 2
+            "Goals": "2",
+            "Shots on target": "3/3"
           }
         }
       ],
       "awaySubs": [
         {
+          "num": 17,
+          "name": "Anthony Gordon",
+          "pos": "FW",
+          "rating": null,
+          "inMin": "46'",
+          "note": "Replaced Karim Adeyemi · 3 shots"
+        },
+        {
           "num": 32,
           "name": "Orian Goren",
           "pos": "MF",
-          "rating": 6.8,
-          "inMin": "75'",
-          "note": "Senior Barça debut!"
+          "rating": null,
+          "inMin": "46'",
+          "note": "Senior Barça debut! 20/21 passes"
+        },
+        {
+          "num": 18,
+          "name": "Gerard Martín",
+          "pos": "DF",
+          "rating": null,
+          "inMin": "74'",
+          "note": "Ten-man defensive refresh"
+        },
+        {
+          "num": 41,
+          "name": "Alex Campos",
+          "pos": "DF",
+          "rating": null,
+          "inMin": "82'",
+          "note": "Late defensive refresh"
+        },
+        {
+          "num": 7,
+          "name": "Fermín López",
+          "pos": "MF",
+          "rating": null,
+          "inMin": "83'",
+          "note": "Late midfield refresh"
         }
       ],
       "h2h": {

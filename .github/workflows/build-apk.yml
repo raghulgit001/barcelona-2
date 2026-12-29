@@ -50,11 +50,15 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Barcelona 2 v2.2.0 (Latest Build)
+          name: Barcelona 2 v2.3.0 (Latest Build)
           make_latest: "true"
           body: |
-            ## Barcelona 2 v2.2.0 — Clear W/D/L Colors Edition
-            - **Win = Green, Loss = Red, Draw = Gray** consistently across the app (**Fixtures**, **Match Center**, **H2H**, **Tables**) and **all 3 home-screen widgets** (including individual color-coded `W`/`D`/`L` letters in the `2×2` Season Hub pill!)
-            - Improved crest framing on `Galatasaray`, `Málaga`, and `Sporting CP` PNGs
-            - Retains Camp Nou stadium glass backdrops, top-right smaller crest, dynamic UCL/Copa/Supercopa status, and clickable left→right scrolling news & transfer ticker
+            ## Barcelona 2 v2.3.0 — Complete Match Reports & Chronological Scorers
+            - **Scoreboard Hero Card Scorers & Red Cards**: Shows goalscorers and red cards chronologically directly beneath the final score (home left, away right; yellow cards omitted)
+            - **Complete Lineups Tab**: Head coach banner, full Opening Starting XI list below the pitch (with captain, goal, red card, POTM, sub-off `↓XX'`, and rating), dedicated **Substitutions Timeline** (`XX' · ↑ IN / ↓ OUT` for both teams), and **Used / Unused Bench** breakdown
+            - **Match Info & Coaches Card**: Both coaches, venue, attendance, referee, half-time score, kickoff (IST + local), and kit
+            - **Verified Match Report Fixes**:
+              - **Barça 2–1 Man City (UCL MD6)**: Corrected opponent coach to **Enzo Maresca**, referee **Clément Turpin**, full starting XIs, 12-man benches, and all 8 exact substitutions
+              - **Real Zaragoza 0–3 Barça (Copa R32)**: Replaced placeholder XIs with verified lineups, **Ibai Gómez** vs **Hansi Flick**, **João Cancelo 66' straight red card**, and exact substitutions including **Orian Goren** debut at `46'`
+            - **Fixtures Screen**: Earlier completed matches open a clean **Match Summary sheet** showing their own score, venue, scorers, and outcome instead of pointing to the wrong match
           files: barcelona-2.apk
