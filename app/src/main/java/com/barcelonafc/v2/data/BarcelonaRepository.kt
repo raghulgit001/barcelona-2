@@ -192,18 +192,23 @@ object BarcelonaRepository {
 
         val newsTicker = root.optJSONArray("newsTicker").toList { o ->
             NewsTickerItem(
+                id = o.optString("id", ""),
                 tag = o.optString("tag", "NEWS"),
                 headline = o.optString("headline"),
                 source = o.optString("source", "Barcelona"),
-                url = o.optString("url", "https://www.fcbarcelona.com/en/football/first-team/news")
+                url = o.optString("url", "https://www.fcbarcelona.com/en/football/first-team/news"),
+                journalist = o.optString("journalist", ""),
+                tier = o.optInt("tier", 2),
+                publishedAtUtc = o.optString("publishedAtUtc", ""),
+                isBreaking = o.optBoolean("isBreaking", false)
             )
         }.filter { it.headline.isNotBlank() && it.url.startsWith("http") }
 
         return BarcelonaFeed(
-            version = root.optString("version", "2026-12-28"),
+            version = root.optString("version", "2026-12-29"),
             season = root.optString("season", "2026–27"),
             coach = root.optString("coach", "Hansi Flick"),
-            streakText = root.optString("streakText", "12 Wins"),
+            streakText = root.optString("streakText", "17W 0D 1L"),
             laLigaPos = root.optInt("laLigaPos", 1),
             laLigaPts = root.optInt("laLigaPts", 51),
             laLigaGap = root.optString("laLigaGap", "+8"),
@@ -216,6 +221,10 @@ object BarcelonaRepository {
             copaNote = root.optString("copaNote", "Beat Zaragoza 3–0 (R32)"),
             supercopaStatus = root.optString("supercopaStatus", "SF1 vs ATM"),
             supercopaNote = root.optString("supercopaNote", "03 Feb IST · Istanbul"),
+            uclExitedAtUtc = if (root.isNull("uclExitedAtUtc")) null else root.optString("uclExitedAtUtc").ifBlank { null },
+            copaExitedAtUtc = if (root.isNull("copaExitedAtUtc")) null else root.optString("copaExitedAtUtc").ifBlank { null },
+            supercopaExitedAtUtc = if (root.isNull("supercopaExitedAtUtc")) null else root.optString("supercopaExitedAtUtc").ifBlank { null },
+            newsUpdatedAtUtc = root.optString("newsUpdatedAtUtc", ""),
             newsTicker = newsTicker,
             broadcastIndia = broadcast,
             availability = availability,

@@ -99,4 +99,37 @@ class MatchStateMachineTest {
         assertEquals("R16", base.copy(uclPhase = "R16").uclWidgetText)
         assertEquals("QF vs PSG", base.copy(uclPhase = "QF", uclStatusText = "QF vs PSG").uclWidgetText)
     }
+
+    @Test
+    fun exitedCompetitionHidesAfter24Hours() {
+        val exitStr = "2026-09-16T20:58:00Z"
+        val exitMs = MatchStateMachine.parseUtcIso(exitStr)!!
+        val base = com.barcelonafc.v2.data.BarcelonaFeed(
+            version = "2026-12-29", season = "2026–27", coach = "Hansi Flick", streakText = "17W 0D 1L",
+            laLigaPos = 1, laLigaPts = 51, laLigaGap = "+8", laLigaForm = listOf("W", "W", "W"),
+            uclPos = 2, uclPts = 15, copaExitedAtUtc = exitStr,
+            broadcastIndia = emptyMap(), availability = emptyList(), matches = emptyMap(),
+            fixtures = emptyList(), laLigaTable = emptyList(), uclTable = emptyList(),
+            squad = emptyList(), leaders = emptyList(), yearStats = emptyList()
+        )
+        assertTrue(base.isCompVisibleInWidget(exitStr, exitMs + 23L * 3_600_000L))
+        assertTrue(!base.isCompVisibleInWidget(exitStr, exitMs + 24L * 3_600_000L + 1000L))
+        assertTrue(base.activeWidgetCups(exitMs + 25L * 3_600_000L).none { it.label == "COPA" })
+    }
+
+    @Test
+    fun tier1BreakingWindowWorks() {
+        val now = MatchStateMachine.parseUtcIso("2026-12-29T06:00:00Z")!!
+        val freshT1 = com.barcelonafc.v2.data.NewsTickerItem(
+            id = "n1", tag = "TRANSFER", headline = "Deal agreed", source = "Test",
+            url = "https://example.com", journalist = "Fabrizio Romano", tier = 1,
+            publishedAtUtc = "2026-12-28T18:00:00Z"
+        )
+        val oldT1 = freshT1.copy(id = "n2", publishedAtUtc = "2026-12-25T00:00:00Z")
+        val freshT2 = freshT1.copy(id = "n3", tier = 2)
+        assertTrue(freshT1.isFreshBreaking(now))
+        assertTrue(!oldT1.isFreshBreaking(now))
+        assertTrue(!freshT2.isFreshBreaking(now))
+        assertEquals("TIER 1 · ROMANO", freshT1.badgeLabel)
+    }
 }

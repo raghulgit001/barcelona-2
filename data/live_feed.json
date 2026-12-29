@@ -2,7 +2,7 @@
   "version": "2026-12-28",
   "season": "2026–27",
   "coach": "Hansi Flick",
-  "streakText": "12 Wins",
+  "streakText": "17W 0D 1L",
   "laLigaPos": 1,
   "laLigaPts": 51,
   "laLigaGap": "+8",
@@ -4707,28 +4707,272 @@
   "supercopaNote": "03 Feb · 12:30 AM IST · Istanbul",
   "newsTicker": [
     {
-      "tag": "NEWS",
-      "headline": "Frantic Jan 2027: up to 9 games await Flick across 3 fronts",
-      "source": "OneFootball",
-      "url": "https://onefootball.com/en/news/barcelona-face-a-frantic-january-2027-up-to-nine-matches-await-44033154"
-    },
-    {
+      "id": "bar-abf5e3751e",
       "tag": "TRANSFER",
-      "headline": "Jan 2027 wishlist: left-footed CB priority; exits needed",
-      "source": "SI Soccer",
-      "url": "https://www.si.com/soccer/barcelona-2027-january-transfer-wishlist-flick-defensive-upgrades-complement-attack"
+      "headline": "Romano: Barça tell Mendes Baldé is staying, Man Utd could raise January budget",
+      "source": "AllFootball",
+      "journalist": "Fabrizio Romano",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOY3JSd1dXU2MxZldwVVRra2lRVXI3WkpJMkN5RlI4MjZpMWx3VlViUnYwTmRTdENzUTZWaXRNYTQ0MFkwcFZCU0xPbjM2WDVGSktXZk5aUGo3N0liV2RwR2N4NUoySXJpNHViSWZSTktpa1ZGa0g4cVBvMzRkdUNUMGN0SkZpSW1QQUVGSEVuTWYxNWh2SHJrdQ?oc=5",
+      "publishedAtUtc": "2026-12-29T05:46:36Z",
+      "isBreaking": true
     },
     {
+      "id": "bar-211539ca0d",
+      "tag": "TRANSFER",
+      "headline": "Fabrizio Romano reveals Barcelona verdict on selling Balde to Liverpool or Man Utd in January",
+      "source": "Football365",
+      "journalist": "Fabrizio Romano",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNLVhqekcxX3Z3WE5iTE1laDVIdFdSZ1Y5ZGdodHdXaWFTRzAwQndYQXNVT2ZITXZielZ0X0xxb1pOekotdElkb1ZqQkFzLTJuRFlQVFN3a3ZFTVdWNHJpUlhpcGVnMTFaZlNMUGhCV0x1bVVoMms3Vk55bnFXaGpSdUFDU0YxMDgxNUpsTEc1NDZydXNjdFIyRW02dVFpQQ?oc=5",
+      "publishedAtUtc": "2026-12-28T16:43:10Z",
+      "isBreaking": true
+    },
+    {
+      "id": "bar-ae48c6c17b",
+      "tag": "TRANSFER",
+      "headline": "Barcelona reach FINAL ‘decision’ on selling Alejandro Balde to Liverpool after agreement claims",
+      "source": "TEAMtalk",
+      "journalist": "Fabrizio Romano",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPa09rclVmMXREckFjNEJvRkhNSVFkajNWZzlBQy14Z1VuaVBRLXRNQkZQeHF3U19TeWI2ZkxWU0V4eEhuMU9BVG5FMkF4N1cyYVdJcDRDTmZSNjNneXF0Sm5vS0lMY1ZDTE5STFNOclBUS29Rd0p4aWRxVWZuREV3c3pTUG0yWm82cmJHWGRtOW9JeUpwZlZhWm1aRTdpa3dwLWZhdGVqWDRBRzNYODZn?oc=5",
+      "publishedAtUtc": "2026-12-28T16:20:51Z",
+      "isBreaking": true
+    },
+    {
+      "id": "bar-caba8c6c49",
       "tag": "CLUB",
-      "headline": "33 La Liga wins in 2026 equals all-time club record",
-      "source": "Goal India",
-      "url": "https://www.goal.com/en-in/news/barcelona-in-2026-exceptional-numbers-domestic-dominance-and-european-disappointment/bltca818ff46985a064"
+      "headline": "Fabrizio Romano relays breaking Balde to Liverpool update",
+      "source": "Yahoo Sports",
+      "journalist": "Fabrizio Romano",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPNnlqakQ1UmhKdkxiamtzeGZyaE5ickRKNm5XcENlR2REcGZ0WHAyQWo2dTlwUHBCLXN3ei1DTXVPXzJYYy0wYm04aHJ5SGxsRVNvNHpXYXpZdk12ME5PZDV6VFhjMVFhaGRNRmd3SE1sVXpSVkRMSWk1dzVKOW9jS1R0eEVkODQzOWd1SGR3Nnd0MDhqRkZqUQ?oc=5",
+      "publishedAtUtc": "2026-12-28T15:38:00Z",
+      "isBreaking": true
     },
     {
+      "id": "bar-705dc6441f",
       "tag": "TRANSFER",
-      "headline": "2026/27 ins: Cancelo, Gordon, Adeyemi, Rodri, Livaković",
-      "source": "La Liga",
-      "url": "https://www.laliga.com/en-GB/clubs/fc-barcelona/transfers"
+      "headline": "Transfer rumors, news: Liverpool, Man Utd, Barça monitoring Arsenal's Ben White",
+      "source": "ESPN",
+      "journalist": "Fabrizio Romano",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQd2xZbG01R1VMYWVjMnU0Z2Y4WDExdzhURWJOakV5MlVmY29VMHpTYUlUaEtYUGpjVVBabGtlR3FfRWQtMzJYQ2UwV3QyN054YTE4QXpSTTZqaS1ZT21iYzFsU242aHlBTEJXTk1HdVE0X3pXNTVrSlI1cFkzSmNqNXVOMkxFX2xISWxlel9BYV9tUEZkaEZVM081U19XckcxS0dubXhDaw?oc=5",
+      "publishedAtUtc": "2026-12-26T20:28:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "bar-9b58bfd28b",
+      "tag": "TRANSFER",
+      "headline": "Barcelona enter the race for PSG superstar’s 16-year-old brother – report",
+      "source": "Yahoo Sports",
+      "journalist": "Matteo Moretto",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQQ3V2S0dSVjJZRWFBOEVjMU11WU1nc1JKWEp5NlV6R0RJNzZ5R1dYTnNxbUFqSFFzc0t6eTBZQzUxaXg2MGxUZk81dGxZQnFYS2YyTVBjMHpOenp6Q1NmY0c0SnRpbEhBblBsaGFHaXVHOVROcmlkYnZiZHFOQjA3LTdOcXhOZXh2cXpISmpPRlJuYjFl?oc=5",
+      "publishedAtUtc": "2026-12-21T16:00:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "bar-47c3d27f7b",
+      "tag": "TRANSFER",
+      "headline": "Fabrizio Romano Transfer News: Barcelona and Man Utd swap deal, Endrick and Osimhen latest",
+      "source": "FootballTransfers.com",
+      "journalist": "Fabrizio Romano",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPNXRPU3Z4aC1mZ2NNZDNudGZ3UTZGTmVBS2RuelZPR3hPYXRXSjBUT1hTaE94X1ltRy1aa0JDaTdQRU0yd3FSc2VteFJZNkJIeHQyYjRqazNxSmxzYjNsTFFUcS1hVVNRbGduYlpMN29NRExyWXJCcFBLMENXWU9uSzRSRzM0NTQxejBSVHRWY0d4ejVxa1EwMTMtS2V1V1FNcXF1UzYzMnp0amJvTm5reGdNekRWNXdQR3AxUHhBaVdpVGJ3OXRoYmZoSVJjdU1XV292MmV0bzY5ZnlYOHU3eFN2ZkNuMFE2d2xrcDM2RzhZd1k?oc=5",
+      "publishedAtUtc": "2026-12-16T12:48:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "bar-2e9c1fe764",
+      "tag": "TRANSFER",
+      "headline": "Romano settles the debate: Barcelona and Real Madrid's stance on signing Haaland",
+      "source": "Goal.com",
+      "journalist": "Fabrizio Romano",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQSXNGd20zMmx2TWItODl5R2dUUUd5eEMwRmxkeFhmbjlsd2dxaFRnNUlCSWVOOGJwU2pZUDlOYTNMa1NlcktRS0ZNMmpxSjRHQTQ3TDdSVW9QdUdYai15UnhjYTZiemp1akFlSUI4SUhMVFZSQkpfQlFiZGVGdExYYktvQ3AxNktuU0FYVDBjWVQxVzZteldHLTA2eEhhWUptRU5CS014b0dNbUdSYy1Ud1Bvc0NralI4b1BrNjV3Wm91YXJxaWZV?oc=5",
+      "publishedAtUtc": "2026-12-14T08:00:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "bar-06d58c6981",
+      "tag": "TRANSFER",
+      "headline": "Barcelona expected to wrap up deal to sign Premier League star after exit of key attacker - Romero",
+      "source": "Barca Universal",
+      "journalist": "Gerard Romero",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOM0YzQ3pXRUt0a1VSQk9UdDBGOVRndEUtYkVNTXhlNkVONTFrTjBSUnFWN180UXNHTEUwVmtSNDRidm9XX0R3dFZCYzZyZzBsZXNBeGZkcWFoMVVjX1RVWC1XTExJTldXT2NocHlldnkyQmhJa3pWa0h5QkFxQUl3RFFrRkplUVh0Nm9wWHF5QzViblpWNnBmZk0ybUJ6U002RXM3MUt2MGlSb0FHY09lMDhwQUFnd3VPemJiOXRLTU5NZw?oc=5",
+      "publishedAtUtc": "2026-12-08T08:00:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "bar-f4dbc84048",
+      "tag": "CLUB",
+      "headline": "Ahead of PSG and Arsenal: Barcelona receive a valuable signal from France striker",
+      "source": "LiveScore",
+      "journalist": "David Ornstein",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQT1psTGctZ29kal9Nc0hid0RmSkxFZXhDMXQyelBzSDFiamxDWmMtb2dMNVJJMndPdE01M1UyaXFjN3cwOUZCYWxZbmVPcWJTYVA3aUJTNHZxR0FzTFd6bF9lOXVMVUJQY0xMT25oZ0w4NHpHS05mcHlIRnFnMTNmWlZpNkg2SWhISzJhMUhxdzdYdF9HeEJGUDlMYVdCQk5zZG1pcVI5b3BCZGhXNGpGUkRuQjk2bGNaZ1JheUE2R1A2RHR4ZURwODZidHFxTDVyT0NV?oc=5",
+      "publishedAtUtc": "2026-11-22T08:00:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "bar-778591f6fc",
+      "tag": "CLUB",
+      "headline": "Arsenal: Ornstein hints at Kroupi decision on joining Gunners over Barcelona in 2027 - 'my information is'",
+      "source": "Football365",
+      "journalist": "David Ornstein",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNQjRKVmhpQzJqZjd4bzktY3dYbENDZjVVS1FBaWFicE9DNEFXTGdHbVE1U3hCUWhNVWlqbmxmN2I3LTVJUHJrUkxsTWszQ2dwYWdrQmxXZ09RN1M3X0RndXhOQWFZUzNvV3BYVjFjVW9pLXRlakZJTDlBWEF4cm5MMU1la0ZzREZhM3A2Q2QzMU9VcHpJNFRESkNxYTliZUxzNTVLMA?oc=5",
+      "publishedAtUtc": "2026-11-18T08:00:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "bar-74777dadde",
+      "tag": "TRANSFER",
+      "headline": "Man Utd make approach to Barcelona and Atletico Madrid to sign two midfielders",
+      "source": "Metro.co.uk",
+      "journalist": "Matteo Moretto",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOSER4b1p4TDVSRWhqd1BXMnIxb1FjZDN0WDlZMXpZdkFjVXNzdG1obVJCb2xLM3U5REtFeHVDdTNlQnVyWXRCa2dNWnhkcWVmRUh6Y3F0V1RneFdHc1lnVEI3a1pkTTZkcW1WRVNtRU9VY01qWUhKVUk2TWZEVi1BOHR1eUVCS3NPc0xDd1dHZXRfYUpxMm9peWFIeEI4bzZ6d2dYOHJLRUlaWXpwZlHSAbMBQVVfeXFMUEFFcFhzTXlTbEdSM3E1cWVzc04tdmYwOEJTWDEyWHJkSnhYaHhTNGdUcXNkV0RoeGh0YThWdjhqR3c4WTlWMW5JYzdGbVcwNTNIdVZUNUpidkhnUUdRLUlXZXkzWVZkdVVMc0ExZFVhWkRkcFlHMWplTnFSMmhpTFJPT0dSTkJWbXd4ZEdwWkN0WUZVc3dXWUFKbjZFdlFiajJ2VWwwSUZidFQxQVlndjhUYjQ?oc=5",
+      "publishedAtUtc": "2026-10-30T07:00:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "bar-483f670a6b",
+      "tag": "TRANSFER",
+      "headline": "Inter Milan could consider major offers for €65m-rated Barcelona defensive target – report",
+      "source": "Barca Universal",
+      "journalist": "Matteo Moretto",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNaU1wNjVzZnpYOXRwcHZET3Ixc0J1RDZtQWJLSGFidnlTeW0xZUdUa1M1R2tNTzJtOWg2dG9iM29HUnAwbU10MnVDTllaVnVUTWRXQkpiVUJNelhBOWt6anlUUlVIRmdHZVM0WmJ4LWg2NllyNzhYejU0bm9sMXJNVFpub0hEQmRuRnZkZHZBZE52SDZNWGRhWmdqMkZLVlV1VjczOUFtZ3VsYklGbWJMcGZsR1BydW8?oc=5",
+      "publishedAtUtc": "2026-10-30T07:00:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "bar-75dc1e8827",
+      "tag": "CLUB",
+      "headline": "Haaland and a future that points to Real Madrid or Barcelona: \"His next step will be LaLiga\"",
+      "source": "MARCA",
+      "journalist": "Matteo Moretto",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPWnNIVW5lTS1oa1lDY3g4OE81cDR5cmV0SmZZTGtKd2h3RnhySmFEd1JVbkRCV2w2UWdfd2hJYmx6N19BUlhOWHg1WU50UVQ4dFU5OERaakZNUWl3TnpsSjA4bTVGdldHNVdySVl3dTEtbW9KMTlfTFdMUVBMZ2VRN0p4cmdMWkt0R2VjVm5XakljYy1idzRaRVZEVlJ0bXBJczdYWEttM2xVWTFYNjdKam9kQU95cVgwM1lOeVFRbmdNYWRHOEZZRy1YTmZSWkFsM1RnWUtVV2ZsazVDWEVjZnhVTDFRUXBKaVHSAeoBQVVfeXFMTTVPNXdxNlY0a0pMUlVPb1Z4UXJ2OGFPMHpfZEh3dGtMdnhtaVpTLXd0X29zMDB1cTk3ZjluUVoxRWg2ZXUxaHhlTGJyZjZvVlVfcVhnYms0OEtpbU44ZEo2eWpTN2ZtVnFZYjR2MnA2Rlo5WWtZSU9WLW90V2xHWlZyNXNZRTVMX0wwLW1CeFpVUGVWb3BjbWkwam9URUtJbXF3RFBoMVVpX1BCek9jQXBXcDNoZklYY3FwR0JLNTZvcVo0em8tMEdCeHRkSkcxYzRCdDZaRWlJV2JVVzZvVDJyT2JuRW5Ub01B?oc=5",
+      "publishedAtUtc": "2026-10-23T07:00:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "bar-67fa61770c",
+      "tag": "CLUB",
+      "headline": "Fabrizio Romano rules out Barcelona negotiations for Chelsea defender: 'Nothing is happening'",
+      "source": "Barca Universal",
+      "journalist": "Fabrizio Romano",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQSktWSkxFRG5Xd19BMEZjVmRpc211X1JVdklyaXR1ek45RElJa05YUm5ab0phZFlUOUtmcmVHckVyNzN2WnljV0dfSi1HMDFSLXVueTYzU0thS2xSMlhZNWhmTU81UVp4cnY0eTRIa0xtVkROYXUxSjJWbXRiM0dvRVBTcmhfMmZHbUNHNzVMYzZ4aFZGTVRJYklFMGhDZjhvS2VvTUNNNktTajJVMDBQTUpaYU5WM1lXZlE?oc=5",
+      "publishedAtUtc": "2026-10-11T07:00:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "bar-80f935ec41",
+      "tag": "TRANSFER",
+      "headline": "Why Barcelona walked away from signing Dutch prospect Ruud Nijstad",
+      "source": "Everything Barca",
+      "journalist": "Mundo Deportivo",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNNExxR0tlRU9fWTc4T0o2cF81R05DY2dKdGpNZWw2dVVGQ3ZSYmNNS3NGTkRmeUhYczlVdW10emFhM09weGtaaW1fQXdCWWlEbE54THZueW1XUzJjR2VqamdSRTE0SmNDaVZJRC10VmZxSDRwR2R1NWlZWE1fVEZtXzlxQ2FDdw?oc=5",
+      "publishedAtUtc": "2026-09-02T07:00:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "bar-5737968873",
+      "tag": "TRANSFER",
+      "headline": "Barcelona agree to sign Arsenal striker, Gunners set to shatter transfer record",
+      "source": "football360.com.au",
+      "journalist": "David Ornstein",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNRHVJRmZDMXViNW52dWlCeU5HbVE1azdtWkhjVlotSFNmVUdxMlBWOGhqOHNkWUswSnRDeVVvTUlJcXBrcm5fbHJrMnRmUllTejVSVHF0ZXR6bU1oeHpnelU2UFNzUmEyem9EdDNrRURQekh4WVJSMDB1TENTSmRuQWJ0SERoTlhDUTVXNUx0NG5UV2txRFFvbVJ3Nk1lTXNiME1sZW5ZcWpWTE55MGVHb2tpa0xLSVR0VFFyN0hQbGhGdE1ieUtNUnV3?oc=5",
+      "publishedAtUtc": "2026-08-31T07:00:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "bar-8161bf985f",
+      "tag": "TRANSFER",
+      "headline": "Barcelona have not tabled an official bid for Argentina forward – Romero",
+      "source": "Barca Universal",
+      "journalist": "Gerard Romero",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQNEVTY2dyNE1qRGQtVk1iQU1INDZIdUREQ3lKNEk1WHBkV0tnWlk5aTBmOHZpbXg2N1RxdXBVYlJoRVprV0tQc2ozNHhHWThFNHg0RF9iNEpZM3l0WFcwWUxJZHhEa3E4dUJXRkNWT2VhaTdnX3NhVkw3dW1uamREY0NXRll4UjZ3OVRyb2s0dWlTdnNrRzhyYkRoWFdWT1E?oc=5",
+      "publishedAtUtc": "2026-08-23T07:00:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "bar-9325b3416d",
+      "tag": "TRANSFER",
+      "headline": "Barcelona reach €76.5m Rodri transfer agreement in principle with Manchester City - The Athletic",
+      "source": "The New York Times",
+      "journalist": "David Ornstein",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPXzZSSEZlbHdYcVNQR21YZmEyZlFEMjRnVEl3dW4zbFBoNW0zYXhoaDdTNlhZSGlEekthT3hkMGVfQmR0dTVkUmh0REdnVlVaQV9VQXJWN2lDV0k5b25Oemo2SzVoOHZ0TlU2bVdTendmeEIydFdOS2o3VC1meTNJdV9DR3poanpWdFRmUXFEQQ?oc=5",
+      "publishedAtUtc": "2026-08-21T07:00:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "bar-65a355b4c8",
+      "tag": "TRANSFER",
+      "headline": "Barcelona made enquiry for Inter Milan captain but transfer has already stalled",
+      "source": "Barca Universal",
+      "journalist": "Matteo Moretto",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOUnExN3QzMEFzazFJT1lDNW5lWHptTWZ1ZHBTc0RCcU9JYUVIQVRHWmtXb1RabktENGQ5RUlJdnA2a21aYzFBN0hZbzFKYUJleEdpVmthcEQ4STRTSVVSUG01RW5Ia0EwcTJGTGVjclp1MVlMVFpaSWJDZDd5b2lQc1l4c1ZaRW45SnBLc3pRellHRnRjYVFqdVdWc2NmalVKa1NFaWJsY1dtQWM?oc=5",
+      "publishedAtUtc": "2026-08-19T07:00:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "bar-a201862ca6",
+      "tag": "TRANSFER",
+      "headline": "Lautaro Martínez, Barcelona’s New Target",
+      "source": "beIN SPORTS",
+      "journalist": "Gerard Romero",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOVXYtSzBVa1g0QV84dE9DRVNndG1Dd19ITGlQRjlnNnAwT285YVgzZnJPelhGM29yd0dqSDdoTWFjNUJWREJWcGxPRXI3R29rdk1KR1lkWUh3dHJpT016Y0ZMbTI3eExkeXlYY3BBc0lkUEE4ZjNEamZiU1lQT0xyV1V0QzEtR0lkMl9vM05ReEl5YmxTZUFjT3BoOXBfaWM5SUhMaTV1T20tenVqY01IVC13?oc=5",
+      "publishedAtUtc": "2026-08-19T07:00:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "bar-880794da98",
+      "tag": "TRANSFER",
+      "headline": "Rodri transfer fee revealed as Spain star set to sign on at Barcelona until 2030",
+      "source": "Barca Blaugranes",
+      "journalist": "David Ornstein",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQZmY1VDdrZ1Q2aWpPZ3V5T3RCNTYwd2VxclhYXzFKdWZpeWx2bEY2ZHdnR2dpS3ZOeTM0Ukd2ZERleXpPTTV1R2dYVXNFOE94R19sTVB0UXVLYzh5dV9TdjZrVEV0UWdpMVhlbVZPWk4zT0RTTEgtRWxicjRRa1BSWGx6VVlpWUxES2Y4T3FDR2t2VlZGU0NOazY4QTF5YzhRalE?oc=5",
+      "publishedAtUtc": "2026-08-16T07:00:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "bar-d65388ed0e",
+      "tag": "CLUB",
+      "headline": "‘Simply not true’ - Barcelona star Frenkie de Jong lets rip at Gerard Romero in explosive interview",
+      "source": "Barca Blaugranes",
+      "journalist": "Gerard Romero",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNRG1OcnF0TS1HZnV2RVAtRU9XcFc5d0FBNkRZSnVJX2FYVmZnM1NaOHpScTRyNnRmZ0lHNll0QnZUU0F2WndqZE9McXp2Rkk0N2JONkc2Z0gxTHFtMzFZVVhmYkl4azVEZ0xjTlYtVDJGQzFzcHQta0NOZndfRXNPYnBYeVlnX195aUl5WjVMUkxJUkwxQlE5LU5lRk4zdU5GYWtlU1BXQlMtOHdIZ2hMVGc3VDZzR3dueUljcGV2NTJnNDlhQ3RSQ1dWTnVKTDhjcGNSZm9DOTgzR3NfaV8yUWdVVGpZeWc?oc=5",
+      "publishedAtUtc": "2026-08-14T07:00:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "bar-c0dcad5034",
+      "tag": "CLUB",
+      "headline": "Barcelona's Frenkie de Jong: 'Fake news does damage to my image'",
+      "source": "ESPN",
+      "journalist": "Gerard Romero",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSEZNMzFYQ3Y1V0I1VW0wRTVjc1Z1ajhkQnBDRGYxQlFPUW1IOUh3VVNJYmVRN2x2YmthUFZkNkk2Z2IyRlh2VHlpWXdQaXhkc1pqMEZ2aDlJSnk0akN1eWlPcmdRQ1ZkSVhJdnRqVVVuLW8xLTlqbElHN3ZjLUJ4djNqMlEzbEdJWkdmVzEwRUdoNFBHT050cmVWQjlYQUs5?oc=5",
+      "publishedAtUtc": "2026-08-14T07:00:00Z",
+      "isBreaking": false
     }
-  ]
+  ],
+  "newsUpdatedAtUtc": "2026-12-29T06:13:36Z",
+  "uclExitedAtUtc": null,
+  "copaExitedAtUtc": null,
+  "supercopaExitedAtUtc": null
 }
