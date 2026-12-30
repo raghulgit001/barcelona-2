@@ -165,4 +165,59 @@ class MatchStateMachineTest {
         assertEquals(com.barcelonafc.v2.data.TransferWindowPhase.HIDDEN, after.phase)
         assertEquals("Summer 2027", after.window.name)
     }
+
+    @Test
+    fun liveClockAndStoppageTimeTrackedAccurately() {
+        val htFixtures = listOf(
+            sampleFixtures()[0].copy(status = "HT", hs = 1, `as` = 0, liveClock = "45'+3'"),
+            sampleFixtures()[1]
+        )
+        val htState = MatchStateMachine.resolveWidgetState(htFixtures, espKo + 50L * 60_000L)!!
+        assertEquals(WidgetMode.LIVE, htState.mode)
+        assertEquals("● HT · 45'+3'", htState.statusText)
+        assertEquals(45, htState.liveMinute)
+
+        val stoppageFixtures = listOf(
+            sampleFixtures()[0].copy(status = "1H", hs = 1, `as` = 0, liveClock = "45'+11'"),
+            sampleFixtures()[1]
+        )
+        val stopState = MatchStateMachine.resolveWidgetState(stoppageFixtures, espKo + 56L * 60_000L)!!
+        assertEquals("● LIVE 45'+11'", stopState.statusText)
+
+        val h2Fixtures = listOf(
+            sampleFixtures()[0].copy(status = "2H", hs = 1, `as` = 0, liveClock = "46'"),
+            sampleFixtures()[1]
+        )
+        val h2State = MatchStateMachine.resolveWidgetState(h2Fixtures, espKo + 62L * 60_000L)!!
+        assertEquals("● LIVE 46'", h2State.statusText)
+        assertEquals(46, h2State.liveMinute)
+
+        // Offline NS past kickoff -> honest LIVE · SYNC with NO fake minute
+        val offlineState = MatchStateMachine.resolveWidgetState(sampleFixtures(), espKo + 58L * 60_000L)!!
+        assertEquals(WidgetMode.LIVE, offlineState.mode)
+        assertEquals("● LIVE · SYNC", offlineState.statusText)
+        assertEquals(null, offlineState.liveMinute)
+
+        // Offline NS after 2h with no score -> AWAITING FT (not fake FT · FT)
+        val waitFt = MatchStateMachine.resolveWidgetState(sampleFixtures(), espKo + 125L * 60_000L)!!
+        assertEquals("● AWAITING FT", waitFt.statusText)
+
+        // ESPN ISO format without seconds parses cleanly
+        assertNotNull(com.barcelonafc.v2.data.LiveMatchClient.parseEspnUtc("2027-01-02T20:00Z"))
+        assertEquals("HT", com.barcelonafc.v2.data.LiveMatchClient.mapEspnStatus("STATUS_HALFTIME", 1, false))
+        assertEquals("2H", com.barcelonafc.v2.data.LiveMatchClient.mapEspnStatus("STATUS_SECOND_HALF", 2, false))
+        assertEquals("FT", com.barcelonafc.v2.data.LiveMatchClient.mapEspnStatus("STATUS_FULL_TIME", 2, true))
+    }
+
+    @Test
+    fun autoSelectActiveMatchWorks() {
+        val fixtures = listOf(
+            sampleFixtures()[0].copy(status = "FT", hs = 2, `as` = 0, finishedAtMillis = espKo + 110L * 60_000L),
+            sampleFixtures()[1].copy(status = "2H", hs = 1, `as` = 1, liveClock = "52'")
+        )
+        val picked = MatchStateMachine.resolveActiveMatchId(
+            fixtures, espKo + 180L * 60_000L, setOf("esp-bar", "osa-bar"), "esp-bar"
+        )
+        assertEquals("osa-bar", picked)
+    }
 }
