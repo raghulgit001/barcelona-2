@@ -4707,6 +4707,17 @@
   "supercopaNote": "03 Feb · 12:30 AM IST · Istanbul",
   "newsTicker": [
     {
+      "id": "bar-23e522db94",
+      "tag": "CLUB",
+      "headline": "Koundé tells Mundo Deportivo's Fernando Polo: \"Check your sources\" over Barcelona story",
+      "source": "懂球帝",
+      "journalist": "Fernando Polo",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5tbkpfWTZWZm9tdFo2RlBzSVN4OGtKSGVkNV80WTVEY2E4MURQR1l3ZmJUZ0wtWE1seE1wS2hwdXJfNnE4NmwtMC1VeGdBYkU?oc=5",
+      "publishedAtUtc": "2026-12-30T16:04:00Z",
+      "isBreaking": true
+    },
+    {
       "id": "bar-9ff376b6a3",
       "tag": "CLUB",
       "headline": "Jules Koundé responds to Fernando Polo over Barcelona form",
@@ -4958,20 +4969,9 @@
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPSmVTdW1GcU52X3pEeDE5V3QySTdvamk4Ql9iTy1KeHVvWDRyM09ZM0ZpZTY0SU43eUNEb3pCQjFkaHRCbmIxWnNJZFctT2F4ZGpndnJJdnJuS2NxeXZ6MEk5ejA3SVFHbDJWQzBLQjRTTE40QS04MjZacVF4UVU1X05VTEtucmFFejIzb0V0TXY?oc=5",
       "publishedAtUtc": "2026-08-15T07:00:00Z",
       "isBreaking": false
-    },
-    {
-      "id": "bar-d65388ed0e",
-      "tag": "CLUB",
-      "headline": "‘Simply not true’ - Barcelona star Frenkie de Jong lets rip at Gerard Romero in explosive interview",
-      "source": "Barca Blaugranes",
-      "journalist": "Gerard Romero",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNRG1OcnF0TS1HZnV2RVAtRU9XcFc5d0FBNkRZSnVJX2FYVmZnM1NaOHpScTRyNnRmZ0lHNll0QnZUU0F2WndqZE9McXp2Rkk0N2JONkc2Z0gxTHFtMzFZVVhmYkl4azVEZ0xjTlYtVDJGQzFzcHQta0NOZndfRXNPYnBYeVlnX195aUl5WjVMUkxJUkwxQlE5LU5lRk4zdU5GYWtlU1BXQlMtOHdIZ2hMVGc3VDZzR3dueUljcGV2NTJnNDlhQ3RSQ1dWTnVKTDhjcGNSZm9DOTgzR3NfaV8yUWdVVGpZeWc?oc=5",
-      "publishedAtUtc": "2026-08-14T07:00:00Z",
-      "isBreaking": false
     }
   ],
-  "newsUpdatedAtUtc": "2026-12-30T17:04:54Z",
+  "newsUpdatedAtUtc": "2026-12-30T23:41:04Z",
   "uclExitedAtUtc": null,
   "copaExitedAtUtc": null,
   "supercopaExitedAtUtc": null,
