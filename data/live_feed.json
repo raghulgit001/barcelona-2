@@ -4707,25 +4707,14 @@
   "supercopaNote": "03 Feb · 12:30 AM IST · Istanbul",
   "newsTicker": [
     {
-      "id": "bar-ae48c6c17b",
-      "tag": "TRANSFER",
-      "headline": "Barcelona reach FINAL ‘decision’ on selling Alejandro Balde to Liverpool after agreement claims",
-      "source": "TEAMtalk",
-      "journalist": "Fabrizio Romano",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPa09rclVmMXREckFjNEJvRkhNSVFkajNWZzlBQy14Z1VuaVBRLXRNQkZQeHF3U19TeWI2ZkxWU0V4eEhuMU9BVG5FMkF4N1cyYVdJcDRDTmZSNjNneXF0Sm5vS0lMY1ZDTE5STFNOclBUS29Rd0p4aWRxVWZuREV3c3pTUG0yWm82cmJHWGRtOW9JeUpwZlZhWm1aRTdpa3dwLWZhdGVqWDRBRzNYODZn?oc=5",
-      "publishedAtUtc": "2026-12-28T16:20:51Z",
-      "isBreaking": true
-    },
-    {
-      "id": "bar-caba8c6c49",
+      "id": "bar-9ff376b6a3",
       "tag": "CLUB",
-      "headline": "Fabrizio Romano relays breaking Balde to Liverpool update",
-      "source": "Yahoo Sports",
-      "journalist": "Fabrizio Romano",
+      "headline": "Jules Koundé responds to Fernando Polo over Barcelona form",
+      "source": "jadwallive.com",
+      "journalist": "Fernando Polo",
       "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPNnlqakQ1UmhKdkxiamtzeGZyaE5ickRKNm5XcENlR2REcGZ0WHAyQWo2dTlwUHBCLXN3ei1DTXVPXzJYYy0wYm04aHJ5SGxsRVNvNHpXYXpZdk12ME5PZDV6VFhjMVFhaGRNRmd3SE1sVXpSVkRMSWk1dzVKOW9jS1R0eEVkODQzOWd1SGR3Nnd0MDhqRkZqUQ?oc=5",
-      "publishedAtUtc": "2026-12-28T15:38:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE42b1UxUk9NYld6WjBRTzJ2YkRsb3ZhYWZlVTFwV1BEZEs5WHFEZnMwZFBxaGJUS2thMjBwYUZUOV9JMnJTVnF0ajRBTzA?oc=5",
+      "publishedAtUtc": "2026-12-30T10:47:00Z",
       "isBreaking": true
     },
     {
@@ -4736,8 +4725,30 @@
       "journalist": "Fabrizio Romano",
       "tier": 1,
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNLVhqekcxX3Z3WE5iTE1laDVIdFdSZ1Y5ZGdodHdXaWFTRzAwQndYQXNVT2ZITXZielZ0X0xxb1pOekotdElkb1ZqQkFzLTJuRFlQVFN3a3ZFTVdWNHJpUlhpcGVnMTFaZlNMUGhCV0x1bVVoMms3Vk55bnFXaGpSdUFDU0YxMDgxNUpsTEc1NDZydXNjdFIyRW02dVFpQQ?oc=5",
-      "publishedAtUtc": "2026-12-28T15:32:23Z",
-      "isBreaking": true
+      "publishedAtUtc": "2026-12-28T16:43:10Z",
+      "isBreaking": false
+    },
+    {
+      "id": "bar-ae48c6c17b",
+      "tag": "TRANSFER",
+      "headline": "Barcelona reach FINAL ‘decision’ on selling Alejandro Balde to Liverpool after agreement claims",
+      "source": "TEAMtalk",
+      "journalist": "Fabrizio Romano",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPa09rclVmMXREckFjNEJvRkhNSVFkajNWZzlBQy14Z1VuaVBRLXRNQkZQeHF3U19TeWI2ZkxWU0V4eEhuMU9BVG5FMkF4N1cyYVdJcDRDTmZSNjNneXF0Sm5vS0lMY1ZDTE5STFNOclBUS29Rd0p4aWRxVWZuREV3c3pTUG0yWm82cmJHWGRtOW9JeUpwZlZhWm1aRTdpa3dwLWZhdGVqWDRBRzNYODZn?oc=5",
+      "publishedAtUtc": "2026-12-28T16:20:51Z",
+      "isBreaking": false
+    },
+    {
+      "id": "bar-caba8c6c49",
+      "tag": "CLUB",
+      "headline": "Fabrizio Romano relays breaking Balde to Liverpool update",
+      "source": "Yahoo Sports",
+      "journalist": "Fabrizio Romano",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPNnlqakQ1UmhKdkxiamtzeGZyaE5ickRKNm5XcENlR2REcGZ0WHAyQWo2dTlwUHBCLXN3ei1DTXVPXzJYYy0wYm04aHJ5SGxsRVNvNHpXYXpZdk12ME5PZDV6VFhjMVFhaGRNRmd3SE1sVXpSVkRMSWk1dzVKOW9jS1R0eEVkODQzOWd1SGR3Nnd0MDhqRkZqUQ?oc=5",
+      "publishedAtUtc": "2026-12-28T15:38:00Z",
+      "isBreaking": false
     },
     {
       "id": "bar-705dc6441f",
@@ -4762,6 +4773,17 @@
       "isBreaking": false
     },
     {
+      "id": "bar-47c3d27f7b",
+      "tag": "TRANSFER",
+      "headline": "Fabrizio Romano Transfer News: Barcelona and Man Utd swap deal, Endrick and Osimhen latest",
+      "source": "FootballTransfers.com",
+      "journalist": "Fabrizio Romano",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPNXRPU3Z4aC1mZ2NNZDNudGZ3UTZGTmVBS2RuelZPR3hPYXRXSjBUT1hTaE94X1ltRy1aa0JDaTdQRU0yd3FSc2VteFJZNkJIeHQyYjRqazNxSmxzYjNsTFFUcS1hVVNRbGduYlpMN29NRExyWXJCcFBLMENXWU9uSzRSRzM0NTQxejBSVHRWY0d4ejVxa1EwMTMtS2V1V1FNcXF1UzYzMnp0amJvTm5reGdNekRWNXdQR3AxUHhBaVdpVGJ3OXRoYmZoSVJjdU1XV292MmV0bzY5ZnlYOHU3eFN2ZkNuMFE2d2xrcDM2RzhZd1k?oc=5",
+      "publishedAtUtc": "2026-12-16T12:48:00Z",
+      "isBreaking": false
+    },
+    {
       "id": "bar-2e9c1fe764",
       "tag": "TRANSFER",
       "headline": "Romano settles the debate: Barcelona and Real Madrid's stance on signing Haaland",
@@ -4781,6 +4803,17 @@
       "tier": 1,
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOM0YzQ3pXRUt0a1VSQk9UdDBGOVRndEUtYkVNTXhlNkVONTFrTjBSUnFWN180UXNHTEUwVmtSNDRidm9XX0R3dFZCYzZyZzBsZXNBeGZkcWFoMVVjX1RVWC1XTExJTldXT2NocHlldnkyQmhJa3pWa0h5QkFxQUl3RFFrRkplUVh0Nm9wWHF5QzViblpWNnBmZk0ybUJ6U002RXM3MUt2MGlSb0FHY09lMDhwQUFnd3VPemJiOXRLTU5NZw?oc=5",
       "publishedAtUtc": "2026-12-08T08:00:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "bar-7c93cbe3bd",
+      "tag": "MATCH",
+      "headline": "Barcelona lose Frenkie de Jong for crucial Atletico Madrid fixture",
+      "source": "Tribuna.com",
+      "journalist": "Mundo Deportivo",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPUjJ4LXVCeW0yclZuOXRnRzNmdF9qWlVoM0tGZGg0U0RJLXJoWkdvWWpNQm9xTERQNHJwZFhKR1czRHJoQU1Bd2dDTjc4dXY5MlNvdUNReGFCZDVUa0RCOS00eXpCeHFxNVRqTzMySmtYRUpmYTN1Qi1uXzRNa0NVRGVDcVZCTkhuYkRQZDFVTVJ4NzlvRmdCXzBoTGVXeHdwWTFJaUF1RlJBQdIBrwFBVV95cUxQWTNkcmNiMk44NG9nSUV6el93c3M1TjVYZlg3ZkM1OG5BU21leWJQenp5dGtEWmFrYnQzY3l4a0V0ZXY2dHdmaWIzcW1MSE1XZVU3N2toTk9sNklYNXpGS3V6QVNJYjQxNDh4LWxiZG5WRjVDSjBCYldlZTMzSkRXZzE1N2d5Yy1jaHNsOHdyTkZOZGVBaDdweVhnbGM3Tlh4NE43eUVzMnoyMzNXWjRN?oc=5",
+      "publishedAtUtc": "2026-11-29T08:00:00Z",
       "isBreaking": false
     },
     {
@@ -4936,42 +4969,9 @@
       "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNRG1OcnF0TS1HZnV2RVAtRU9XcFc5d0FBNkRZSnVJX2FYVmZnM1NaOHpScTRyNnRmZ0lHNll0QnZUU0F2WndqZE9McXp2Rkk0N2JONkc2Z0gxTHFtMzFZVVhmYkl4azVEZ0xjTlYtVDJGQzFzcHQta0NOZndfRXNPYnBYeVlnX195aUl5WjVMUkxJUkwxQlE5LU5lRk4zdU5GYWtlU1BXQlMtOHdIZ2hMVGc3VDZzR3dueUljcGV2NTJnNDlhQ3RSQ1dWTnVKTDhjcGNSZm9DOTgzR3NfaV8yUWdVVGpZeWc?oc=5",
       "publishedAtUtc": "2026-08-14T07:00:00Z",
       "isBreaking": false
-    },
-    {
-      "id": "bar-c0dcad5034",
-      "tag": "CLUB",
-      "headline": "Barcelona's Frenkie de Jong: 'Fake news does damage to my image'",
-      "source": "ESPN",
-      "journalist": "Gerard Romero",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSEZNMzFYQ3Y1V0I1VW0wRTVjc1Z1ajhkQnBDRGYxQlFPUW1IOUh3VVNJYmVRN2x2YmthUFZkNkk2Z2IyRlh2VHlpWXdQaXhkc1pqMEZ2aDlJSnk0akN1eWlPcmdRQ1ZkSVhJdnRqVVVuLW8xLTlqbElHN3ZjLUJ4djNqMlEzbEdJWkdmVzEwRUdoNFBHT050cmVWQjlYQUs5?oc=5",
-      "publishedAtUtc": "2026-08-14T07:00:00Z",
-      "isBreaking": false
-    },
-    {
-      "id": "bar-4f9c0ddd18",
-      "tag": "TRANSFER",
-      "headline": "Julian Alvarez to Barcelona: Transfer reporting reaches wild new heights",
-      "source": "Planet Football",
-      "journalist": "Gerard Romero",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQUUREWmw0YmMyd1RjRnVacWtCSG1MYlExWTNsZGQ5NlM0NnhrYTBjNXVObkVWOEhDbUpzZTdVTzlJdVRyV3lkZnFqdFNlTk9LX2R1ZFVWX0NmdDRrYjk5V1R2WmY0aVluckIyOU9EQ0lqcTd5dVE5VnBtOFJHd1lsM3FXOHhvSDd3SjV0TEdvU2l3eWEySjFsNzJZcHJSVHNYX0VfcTFUZFp2QnlVVm84cg?oc=5",
-      "publishedAtUtc": "2026-08-10T07:00:00Z",
-      "isBreaking": false
-    },
-    {
-      "id": "bar-7630b5457d",
-      "tag": "TRANSFER",
-      "headline": "Barcelona rejected PSG's initial €40M Ferran Torres bid",
-      "source": "AllFootball",
-      "journalist": "Mundo Deportivo",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPX2ZYMDJ5NnpmTkRSaVNlSEQwM1puZS01aUN5RzVWcWNBS2FQVlF4OWwydG9GZjJqYmg0MDlvQXNIdG5BNzRmX2cyZlI5ZEJFanNCblN3THNYUXJlOUhXWkl3QW84Nk9pdFAyLThHcWcxSnJiUHg4aFpnSVR5c1hVemFNZ05KaF9RYVVlbUlJMk04THo2VFl2YkFQVWhiUTdqRHdCSGVlQ1AtNmswWnNwSjNB0gG3AUFVX3lxTE1fbFB3bmlydnNiREJyUmtpWVVSczRISFYtdmlETWtENUVzNy03RG1FVWp6d3dkTFZKWUVKSW91M1d6cDFxcDV6VHdVdThXaFhuTHBGS2FsMXVGUlhOaDlQUlNYOE5SOWxMb0tYdWFxUHN5dS12eEF2cU42UWFjT0g0Ny1Cck42Z2ZtNzFQdUJxcVNnU1Bvdk5RWjJlT2x6WEVZT0V5RW5VQzV5V3FrUzhoMjAzTURlSQ?oc=5",
-      "publishedAtUtc": "2026-08-10T07:00:00Z",
-      "isBreaking": false
     }
   ],
-  "newsUpdatedAtUtc": "2026-12-30T06:39:47Z",
+  "newsUpdatedAtUtc": "2026-12-30T17:04:54Z",
   "uclExitedAtUtc": null,
   "copaExitedAtUtc": null,
   "supercopaExitedAtUtc": null,
