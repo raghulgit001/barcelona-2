@@ -34,6 +34,7 @@ import java.util.Locale
 object BarcelonaWidgetUpdater {
     private const val TAG = "Barcelona2Widgets"
     const val ACTION_WIDGET_REFRESH = "com.barcelonafc.v2.ACTION_WIDGET_REFRESH"
+    const val ACTION_WIDGET_MANUAL_REFRESH = "com.barcelonafc.v2.ACTION_WIDGET_MANUAL_REFRESH"
     const val EXTRA_MATCH_ID = "extra_match_id"
     const val EXTRA_TAB = "extra_tab"
     const val EXTRA_NEWS_ID = "extra_news_id"
@@ -377,6 +378,15 @@ object BarcelonaWidgetUpdater {
         views.setTextColor(R.id.tv_card_pts, accentGold)
         views.setTextViewText(R.id.tv_card_form, buildColoredFormText(feed.streakText, feed.laLigaForm, light))
         views.setImageViewResource(R.id.iv_card_corner_crest, R.drawable.crest_barcelona)
+        views.setOnClickPendingIntent(
+            R.id.iv_card_corner_crest,
+            PendingIntent.getBroadcast(
+                context,
+                9100 + appWidgetId,
+                Intent(context, MatchCardWidgetProvider::class.java).apply { action = ACTION_WIDGET_MANUAL_REFRESH },
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+        )
 
         // Active competition pills (auto-hidden 24h after exit!)
         val showUcl = feed.isCompVisibleInWidget(feed.uclExitedAtUtc, now)
@@ -640,6 +650,15 @@ object BarcelonaWidgetUpdater {
 
         // ZONE 1: Header
         views.setImageViewResource(R.id.iv_mini_crest, R.drawable.crest_barcelona)
+        views.setOnClickPendingIntent(
+            R.id.iv_mini_crest,
+            PendingIntent.getBroadcast(
+                context,
+                9200 + appWidgetId,
+                Intent(context, FormRankWidgetProvider::class.java).apply { action = ACTION_WIDGET_MANUAL_REFRESH },
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+        )
         views.setTextViewText(R.id.tv_mini_rank, "#${feed.laLigaPos} LA LIGA")
         views.setTextColor(R.id.tv_mini_rank, primaryText)
         views.setTextViewText(R.id.tv_mini_pts, "${feed.laLigaPts} pts (${feed.laLigaGap})")

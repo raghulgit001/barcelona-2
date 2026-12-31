@@ -50,11 +50,14 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Barcelona 2 v2.6.1 (Latest Build)
+          name: Barcelona 2 v2.7.0 (Latest Build)
           make_latest: "true"
           body: |
-            ## Barcelona 2 v2.6.1 — Instant Live Standings, Points & Last-5 Form
-            - **Live ESPN Standings Sync**: Automatically updates **La Liga & UCL rank, points, gap, W-D-L record, and full Tables** right at full time, on app open, and via widget/background refresh (cached locally for offline widgets)
-            - **Live Last-5 Form Strip**: Recomputes the top-bar last 5 league results immediately when a match hits `FT`
-            - **Includes v2.6.0 Real Live Tracking**: Exact referee clock & stoppage time (`45'+3'`, `90'+7'`), `HT`/`2H`/`FT` status, 30s matchday polling, and auto-select active/next match
+            ## Barcelona 2 v2.7.0 — End-to-End Automation, 24h Rollover Fix & Match Alerts
+            - **Fixed 24h Rollover Forever**: Clamps `finishedAt` to the real match end (`FT`: +120m, `AET`: +165m, `PEN_FT`: +180m) so a late sync or app update never restarts the 24-hour result hold
+            - **Full-Season Auto Fixture Sync**: Live ESPN schedule overlay keeps rescheduled kickoffs, scores, `POSTP`/`CANC`/`ABD` statuses, and shootouts automatically up to date (zero app updates needed)
+            - **Multi-Match History Cache**: Rolling over to the next match never wipes previous results in the Fixtures tab
+            - **Shootouts, Extra Time & Postponements**: Proper `penH–penA pen` display, knockout `WIN` resolution (never `DRAW`), and `AET`/`PEN_FT`/`POSTP`/`CANC` handling in Fixtures
+            - **All 3 Widgets Auto-Refresh + 1-Tap Crest Refresh**: `4×2`, `4×1`, and `2×2` all refresh live data, standings, and schedule — tap the top-right crest to sync anytime
+            - **App Polish**: `onResume` auto-refresh, top-bar **↻ Refresh** button, **Offline** & **Demo mode active** banners (with 1-tap Reset to Live), and opt-in **Match-Event Alerts** (Kickoff, Goals, Red Cards, HT/FT) in Widget Lab
           files: barcelona-2.apk

@@ -81,7 +81,7 @@ fun TablesSquadScreen(feed: BarcelonaFeed) {
                 RoadmapCard(
                     title = "LA LIGA",
                     main = "#${feed.laLigaPos} · ${feed.laLigaPts} pts",
-                    sub = "${feed.laLigaGap} lead",
+                    sub = if (feed.laLigaPos == 1 && !feed.laLigaGap.contains("lead", true)) "${feed.laLigaGap} lead" else feed.laLigaGap,
                     accent = BarcaColors.BlueBright,
                     modifier = Modifier.weight(1f)
                 )

@@ -247,9 +247,38 @@ class MatchStateMachineTest {
         )
         val updated = com.barcelonafc.v2.data.LiveMatchClient.applyStandings(baseFeed, overlay)
         assertEquals(54, updated.laLigaPts)
-        assertEquals("+9", updated.laLigaGap)
+        assertEquals("+9 lead", updated.laLigaGap)
         assertEquals("18W 0D 1L", updated.streakText)
         assertEquals(listOf("W", "L"), updated.laLigaForm)
         assertEquals(listOf("W", "L"), updated.laLigaTable.first().form)
+    }
+
+    @Test
+    fun finishedAtClampingAndShootoutAndScheduleWork() {
+        val ko = espKo
+        // Fetched 6 hours late (e.g. after updating the app) -> clamped to ko + 120m (NOT ko + 6h!)
+        val lateFt = com.barcelonafc.v2.data.LiveMatchClient.estimateFinishedAt("FT", ko, ko + 6L * 3_600_000L, null)
+        assertEquals(ko + 120L * 60_000L, lateFt)
+
+        // Bogus cached finishedAt from previous version (ko + 5h) -> also clamped cleanly!
+        val clamped = com.barcelonafc.v2.data.LiveMatchClient.estimateFinishedAt("FT", ko, ko + 25L * 3_600_000L, ko + 5L * 3_600_000L)
+        assertEquals(ko + 120L * 60_000L, clamped)
+
+        // Caught live near real whistle (ko + 112m) -> preserved verbatim!
+        val realFt = com.barcelonafc.v2.data.LiveMatchClient.estimateFinishedAt("FT", ko, ko + 112L * 60_000L, null)
+        assertEquals(ko + 112L * 60_000L, realFt)
+
+        // AET / PEN_FT durations respected
+        assertEquals(ko + 165L * 60_000L, com.barcelonafc.v2.data.LiveMatchClient.estimateFinishedAt("AET", ko, ko + 8L * 3_600_000L, null))
+        assertEquals(ko + 180L * 60_000L, com.barcelonafc.v2.data.LiveMatchClient.estimateFinishedAt("PEN_FT", ko, ko + 8L * 3_600_000L, null))
+
+        // Penalty shootout winner is WIN (not DRAW!) and formats scoreText cleanly
+        val penWin = sampleFixtures()[0].copy(status = "PEN_FT", hs = 1, `as` = 1, penH = 4, penA = 5)
+        assertEquals("WIN", penWin.barcaOutcome)
+        assertEquals("1 – 1 (4–5 pen)", penWin.scoreText)
+
+        // POSTP/CANC skipped by state machine
+        val postp = com.barcelonafc.v2.data.LiveMatchClient.mapEspnStatus("STATUS_POSTPONED", 0, false)
+        assertEquals("POSTP", postp)
     }
 }
