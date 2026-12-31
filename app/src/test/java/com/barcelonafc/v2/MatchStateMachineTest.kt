@@ -220,4 +220,36 @@ class MatchStateMachineTest {
         )
         assertEquals("osa-bar", picked)
     }
+
+    @Test
+    fun liveStandingsAndFormUpdateCleanly() {
+        val baseFeed = com.barcelonafc.v2.data.BarcelonaFeed(
+            version = "2026-12-28", season = "2026–27", coach = "Hansi Flick", streakText = "17W 0D 1L",
+            laLigaPos = 1, laLigaPts = 51, laLigaGap = "+8", laLigaForm = listOf("W", "W", "W", "W", "W"),
+            uclPos = 2, uclPts = 15,
+            broadcastIndia = emptyMap(), availability = emptyList(), matches = emptyMap(),
+            fixtures = listOf(
+                sampleFixtures()[0].copy(status = "FT", hs = 1, `as` = 3, res = "W"),
+                sampleFixtures()[1].copy(status = "FT", hs = 2, `as` = 0, res = "L")
+            ),
+            laLigaTable = emptyList(), uclTable = emptyList(),
+            squad = emptyList(), leaders = emptyList(), yearStats = emptyList()
+        )
+        val table = listOf(
+            com.barcelonafc.v2.data.StandingRow(1, "FC Barcelona", 19, 18, 0, 1, 74, 19, "+55", 54, emptyList(), "ucl", null),
+            com.barcelonafc.v2.data.StandingRow(2, "Real Madrid", 19, 14, 3, 2, 42, 18, "+24", 45, emptyList(), "ucl", null)
+        )
+        val overlay = com.barcelonafc.v2.data.LiveStandingsOverlay(
+            leagueTable = table, leaguePos = 1, leaguePts = 54,
+            leagueGap = com.barcelonafc.v2.data.LiveMatchClient.computeGapText(1, 54, table),
+            streakText = "18W 0D 1L", uclTable = emptyList(), uclPos = null, uclPts = null,
+            fetchedAtMillis = espKo + 7200_000L
+        )
+        val updated = com.barcelonafc.v2.data.LiveMatchClient.applyStandings(baseFeed, overlay)
+        assertEquals(54, updated.laLigaPts)
+        assertEquals("+9", updated.laLigaGap)
+        assertEquals("18W 0D 1L", updated.streakText)
+        assertEquals(listOf("W", "L"), updated.laLigaForm)
+        assertEquals(listOf("W", "L"), updated.laLigaTable.first().form)
+    }
 }
