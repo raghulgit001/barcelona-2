@@ -50,14 +50,13 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Barcelona 2 v2.7.0 (Latest Build)
+          name: Barcelona 2 v2.7.1 (Latest Build)
           make_latest: "true"
           body: |
-            ## Barcelona 2 v2.7.0 — End-to-End Automation, 24h Rollover Fix & Match Alerts
-            - **Fixed 24h Rollover Forever**: Clamps `finishedAt` to the real match end (`FT`: +120m, `AET`: +165m, `PEN_FT`: +180m) so a late sync or app update never restarts the 24-hour result hold
-            - **Full-Season Auto Fixture Sync**: Live ESPN schedule overlay keeps rescheduled kickoffs, scores, `POSTP`/`CANC`/`ABD` statuses, and shootouts automatically up to date (zero app updates needed)
-            - **Multi-Match History Cache**: Rolling over to the next match never wipes previous results in the Fixtures tab
-            - **Shootouts, Extra Time & Postponements**: Proper `penH–penA pen` display, knockout `WIN` resolution (never `DRAW`), and `AET`/`PEN_FT`/`POSTP`/`CANC` handling in Fixtures
-            - **All 3 Widgets Auto-Refresh + 1-Tap Crest Refresh**: `4×2`, `4×1`, and `2×2` all refresh live data, standings, and schedule — tap the top-right crest to sync anytime
-            - **App Polish**: `onResume` auto-refresh, top-bar **↻ Refresh** button, **Offline** & **Demo mode active** banners (with 1-tap Reset to Live), and opt-in **Match-Event Alerts** (Kickoff, Goals, Red Cards, HT/FT) in Widget Lab
+            ## Barcelona 2 v2.7.1 — Automatic Next-Match Sync, Widget Deep Links & Team Matching Fixes
+            - **Automatic Next-Match Sync**: `refreshFromEspn` now syncs the schedule first and falls back to the next upcoming ESPN fixture when today's `/scoreboard` has no club match (prevents sticking on old FT games after 24h)
+            - **Every Fixture & Widget Opens the Right Match**: Added `ensureMatchDetails` so fixtures without bundled previews (e.g. `osa-bar`) always open cleanly, and fixed all 3 widgets (`4×2`, `4×1`, `2×2`) so tapping never falls back to `esp-bar`
+            - **Exact Team ID & Opponent Matching**: Prevents `Real Madrid`/`Real Sociedad` or `Bayer`/`Bayern` collisions in schedule sync, matches `keyEvents` by ESPN `team.id`, and formats substitutions cleanly as `IN` / `OUT`
+            - **UI Polish**: Dynamic quick-switcher `NEXT ·` badge, `POSTP`/`CANC` hero display, shootout `WIN`/`LOSS` pill colors, and all Fixtures rows tappable to open Match Center
+            - **Includes all v2.7.0 fixes**: 24h rollover clamping, full-season schedule sync, multi-match history, 1-tap crest refresh, and opt-in match alerts
           files: barcelona-2.apk

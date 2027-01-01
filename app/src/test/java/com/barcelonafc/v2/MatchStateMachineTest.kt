@@ -281,4 +281,66 @@ class MatchStateMachineTest {
         val postp = com.barcelonafc.v2.data.LiveMatchClient.mapEspnStatus("STATUS_POSTPONED", 0, false)
         assertEquals("POSTP", postp)
     }
+
+    @Test
+    fun rolloverNeverFallsBackToPreviousMatchAndOpponentsDoNotCollide() {
+        val rawFixtures = listOf(
+            sampleFixtures()[0].copy(
+                status = "FT", hs = 1, `as` = 3, res = "W",
+                finishedAtMillis = espKo + 120L * 60_000L, detailId = "esp-bar"
+            ),
+            sampleFixtures()[1].copy(
+                status = "NS", kickoffMillis = osaKo,
+                timeIST = "1:30 AM IST", detailId = null
+            )
+        )
+        val baseFeed = com.barcelonafc.v2.data.BarcelonaFeed(
+            version = "2026-12-28", season = "2026–27", coach = "Hansi Flick", streakText = "18W 0D 1L",
+            laLigaPos = 1, laLigaPts = 54, laLigaGap = "+9 lead", laLigaForm = listOf("W", "W", "W", "W", "W"),
+            uclPos = 2, uclPts = 15, broadcastIndia = emptyMap(), availability = emptyList(),
+            matches = emptyMap(), fixtures = rawFixtures, leagueTable = emptyList(), uclTable = emptyList(),
+            squad = emptyList(), leaders = emptyList(), yearStats = emptyList()
+        )
+        val ensured = com.barcelonafc.v2.data.LiveMatchClient.ensureMatchDetails(baseFeed)
+        val picked = MatchStateMachine.resolveActiveMatchId(
+            ensured.fixtures, espKo + 27L * 3_600_000L, ensured.matches.keys, "esp-bar"
+        )
+        assertEquals("osa-bar", picked)
+        assertEquals("osa-bar", ensured.fixtures.first { it.id == "osa-bar" }.detailId)
+        assertEquals("1:30 AM IST", ensured.matches["osa-bar"]!!.timeIST)
+
+        // Real Madrid and Real Sociedad must NOT collide in applySchedule
+        val rmaFix = sampleFixtures()[1].copy(id = "bar-rma", home = "FC Barcelona", away = "Real Madrid")
+        val rsoSched = sampleFixtures()[1].copy(id = "espn-555", home = "FC Barcelona", away = "Real Sociedad")
+        val afterSched = com.barcelonafc.v2.data.LiveMatchClient.applySchedule(
+            baseFeed.copy(fixtures = listOf(rmaFix)), listOf(rsoSched)
+        )
+        assertEquals(2, afterSched.fixtures.size)
+
+        // Exact ESPN team ID matching prevents Real Sociedad goals from colliding with Real Madrid
+        val summaryJson = """
+            {
+              "header": {
+                "competitions": [{
+                  "date": "2027-01-10T20:00Z",
+                  "status": {"period": 2, "displayClock": "60'", "type": {"name": "STATUS_SECOND_HALF", "completed": false, "shortDetail": "60'"}},
+                  "competitors": [
+                    {"homeAway": "home", "score": "1", "team": {"id": "86", "displayName": "Real Madrid"}},
+                    {"homeAway": "away", "score": "1", "team": {"id": "89", "displayName": "Real Sociedad"}}
+                  ]
+                }]
+              },
+              "keyEvents": [{
+                "type": {"type": "goal"},
+                "clock": {"displayValue": "40'"},
+                "team": {"id": "89", "displayName": "Real Sociedad"},
+                "participants": [{"athlete": {"displayName": "Takefusa Kubo"}}]
+              }]
+            }
+        """.trimIndent()
+        val parsed = com.barcelonafc.v2.data.LiveMatchClient.parseSummaryJson(
+            "777", "esp.1", "La Liga", summaryJson, osaKo + 3600_000L
+        )!!
+        assertEquals("away", parsed.events[0].team)
+    }
 }

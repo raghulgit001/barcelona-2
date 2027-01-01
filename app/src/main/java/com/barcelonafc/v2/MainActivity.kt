@@ -174,7 +174,7 @@ private fun Barcelona2App(
                 initialFeed.fixtures,
                 System.currentTimeMillis(),
                 initialFeed.matches.keys,
-                initialFeed.matches.keys.firstOrNull() ?: "esp-bar"
+                initialFeed.fixtures.firstOrNull()?.id ?: initialFeed.matches.keys.firstOrNull() ?: ""
             )
         )
     }

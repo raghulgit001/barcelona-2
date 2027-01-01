@@ -11,8 +11,8 @@ android {
         applicationId = "com.barcelonafc.v2"
         minSdk = 24
         targetSdk = 36
-        versionCode = 9
-        versionName = "2.7.0"
+        versionCode = 10
+        versionName = "2.7.1"
 
         vectorDrawables {
             useSupportLibrary = true
