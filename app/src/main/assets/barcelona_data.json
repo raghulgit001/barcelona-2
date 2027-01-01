@@ -4715,7 +4715,7 @@
       "tier": 1,
       "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5tbkpfWTZWZm9tdFo2RlBzSVN4OGtKSGVkNV80WTVEY2E4MURQR1l3ZmJUZ0wtWE1seE1wS2hwdXJfNnE4NmwtMC1VeGdBYkU?oc=5",
       "publishedAtUtc": "2026-12-30T16:04:00Z",
-      "isBreaking": true
+      "isBreaking": false
     },
     {
       "id": "bar-9ff376b6a3",
@@ -4726,17 +4726,17 @@
       "tier": 1,
       "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE42b1UxUk9NYld6WjBRTzJ2YkRsb3ZhYWZlVTFwV1BEZEs5WHFEZnMwZFBxaGJUS2thMjBwYUZUOV9JMnJTVnF0ajRBTzA?oc=5",
       "publishedAtUtc": "2026-12-30T10:47:00Z",
-      "isBreaking": true
+      "isBreaking": false
     },
     {
       "id": "bar-211539ca0d",
       "tag": "TRANSFER",
       "headline": "Fabrizio Romano reveals Barcelona verdict on selling Balde to Liverpool or Man Utd in January",
-      "source": "NewsBreak: Local News & Alerts",
+      "source": "Football365",
       "journalist": "Fabrizio Romano",
       "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOQU5QaGtRVHNjZHdTdGlvclVCMVRnWFJLYVZsQUdZcWxBZ0dIc1RQTVlqV3pMX0N0b1J3NVNhRWdUa2xLZHhHVmRsWDc2OF9LZEk0NXNVRnAtdFJmc3I4Ykg0bFpPNGZqbEdRV1pnX2V3Yk1qLWhWc2ZnNFFnQVpDNHdUb3hNS0g3TjdkR1JSUjczcm5aOC1sSk1vdFhfZ1IyZUZaV3FfOUo0R28xSjJOcUVxOF9mV3hfc0pCTlpzd3FQYTc5U05IZWJlaVA4blBNbEN0a2tqNGNJZnIzb1hjMEgwTmhlN2ZP?oc=5",
-      "publishedAtUtc": "2026-12-29T04:10:25Z",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNLVhqekcxX3Z3WE5iTE1laDVIdFdSZ1Y5ZGdodHdXaWFTRzAwQndYQXNVT2ZITXZielZ0X0xxb1pOekotdElkb1ZqQkFzLTJuRFlQVFN3a3ZFTVdWNHJpUlhpcGVnMTFaZlNMUGhCV0x1bVVoMms3Vk55bnFXaGpSdUFDU0YxMDgxNUpsTEc1NDZydXNjdFIyRW02dVFpQQ?oc=5",
+      "publishedAtUtc": "2026-12-28T16:43:10Z",
       "isBreaking": false
     },
     {
@@ -4759,17 +4759,6 @@
       "tier": 1,
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPNnlqakQ1UmhKdkxiamtzeGZyaE5ickRKNm5XcENlR2REcGZ0WHAyQWo2dTlwUHBCLXN3ei1DTXVPXzJYYy0wYm04aHJ5SGxsRVNvNHpXYXpZdk12ME5PZDV6VFhjMVFhaGRNRmd3SE1sVXpSVkRMSWk1dzVKOW9jS1R0eEVkODQzOWd1SGR3Nnd0MDhqRkZqUQ?oc=5",
       "publishedAtUtc": "2026-12-28T15:38:00Z",
-      "isBreaking": false
-    },
-    {
-      "id": "bar-705dc6441f",
-      "tag": "TRANSFER",
-      "headline": "Transfer rumors, news: Liverpool, Man Utd, Barça monitoring Arsenal's Ben White",
-      "source": "ESPN",
-      "journalist": "Fabrizio Romano",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQd2xZbG01R1VMYWVjMnU0Z2Y4WDExdzhURWJOakV5MlVmY29VMHpTYUlUaEtYUGpjVVBabGtlR3FfRWQtMzJYQ2UwV3QyN054YTE4QXpSTTZqaS1ZT21iYzFsU242aHlBTEJXTk1HdVE0X3pXNTVrSlI1cFkzSmNqNXVOMkxFX2xISWxlel9BYV9tUEZkaEZVM081U19XckcxS0dubXhDaw?oc=5",
-      "publishedAtUtc": "2026-12-26T20:28:00Z",
       "isBreaking": false
     },
     {
@@ -4806,6 +4795,17 @@
       "isBreaking": false
     },
     {
+      "id": "bar-06d58c6981",
+      "tag": "TRANSFER",
+      "headline": "Barcelona expected to wrap up deal to sign Premier League star after exit of key attacker - Romero",
+      "source": "Barca Universal",
+      "journalist": "Gerard Romero",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOM0YzQ3pXRUt0a1VSQk9UdDBGOVRndEUtYkVNTXhlNkVONTFrTjBSUnFWN180UXNHTEUwVmtSNDRidm9XX0R3dFZCYzZyZzBsZXNBeGZkcWFoMVVjX1RVWC1XTExJTldXT2NocHlldnkyQmhJa3pWa0h5QkFxQUl3RFFrRkplUVh0Nm9wWHF5QzViblpWNnBmZk0ybUJ6U002RXM3MUt2MGlSb0FHY09lMDhwQUFnd3VPemJiOXRLTU5NZw?oc=5",
+      "publishedAtUtc": "2026-12-08T08:00:00Z",
+      "isBreaking": false
+    },
+    {
       "id": "bar-7c93cbe3bd",
       "tag": "MATCH",
       "headline": "Barcelona lose Frenkie de Jong for crucial Atletico Madrid fixture",
@@ -4836,6 +4836,17 @@
       "tier": 1,
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNQjRKVmhpQzJqZjd4bzktY3dYbENDZjVVS1FBaWFicE9DNEFXTGdHbVE1U3hCUWhNVWlqbmxmN2I3LTVJUHJrUkxsTWszQ2dwYWdrQmxXZ09RN1M3X0RndXhOQWFZUzNvV3BYVjFjVW9pLXRlakZJTDlBWEF4cm5MMU1la0ZzREZhM3A2Q2QzMU9VcHpJNFRESkNxYTliZUxzNTVLMA?oc=5",
       "publishedAtUtc": "2026-11-18T08:00:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "bar-2d0d8ad4e5",
+      "tag": "TRANSFER",
+      "headline": "Barcelona target 24-year-old Arsenal ace but Fabrizio Romano delivers transfer verdict",
+      "source": "LiveScore",
+      "journalist": "Fabrizio Romano",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQVm9PMG1FSlNPZEc1Y2czY3VhOGVmZmdhelVYbXFxa09DR3dobEp6NDZ0UFNodUpzOHA0Sjg2TTRRdi1GTnRPV2ZHVjlnV0h6cWhocXA3YUdmTUVQRFNncGVzdzVyLW5seTZ0cTcwOXNsUUtBYm9qOWtlNlB2ZEdSNWRNZUlObGlTdFlWRzB6NGtCaUZZbG9MY3V4a1NoRGZFdUM3bjNrVkFYb1ZJLUozcEEwVUlPQ3VUSG9mRnBFSEZnVzBxYkZxN2FHeHlCbG5hOXNmek4xeTRvYnd6RjE3WG1SVUdWQWlzTDFSdmtISnA?oc=5",
+      "publishedAtUtc": "2026-11-09T08:00:00Z",
       "isBreaking": false
     },
     {
@@ -4958,20 +4969,9 @@
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPSmVTdW1GcU52X3pEeDE5V3QySTdvamk4Ql9iTy1KeHVvWDRyM09ZM0ZpZTY0SU43eUNEb3pCQjFkaHRCbmIxWnNJZFctT2F4ZGpndnJJdnJuS2NxeXZ6MEk5ejA3SVFHbDJWQzBLQjRTTE40QS04MjZacVF4UVU1X05VTEtucmFFejIzb0V0TXY?oc=5",
       "publishedAtUtc": "2026-08-15T07:00:00Z",
       "isBreaking": false
-    },
-    {
-      "id": "bar-d65388ed0e",
-      "tag": "CLUB",
-      "headline": "‘Simply not true’ - Barcelona star Frenkie de Jong lets rip at Gerard Romero in explosive interview",
-      "source": "Barca Blaugranes",
-      "journalist": "Gerard Romero",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNRG1OcnF0TS1HZnV2RVAtRU9XcFc5d0FBNkRZSnVJX2FYVmZnM1NaOHpScTRyNnRmZ0lHNll0QnZUU0F2WndqZE9McXp2Rkk0N2JONkc2Z0gxTHFtMzFZVVhmYkl4azVEZ0xjTlYtVDJGQzFzcHQta0NOZndfRXNPYnBYeVlnX195aUl5WjVMUkxJUkwxQlE5LU5lRk4zdU5GYWtlU1BXQlMtOHdIZ2hMVGc3VDZzR3dueUljcGV2NTJnNDlhQ3RSQ1dWTnVKTDhjcGNSZm9DOTgzR3NfaV8yUWdVVGpZeWc?oc=5",
-      "publishedAtUtc": "2026-08-14T07:00:00Z",
-      "isBreaking": false
     }
   ],
-  "newsUpdatedAtUtc": "2027-01-01T07:03:40Z",
+  "newsUpdatedAtUtc": "2027-01-01T17:31:38Z",
   "uclExitedAtUtc": null,
   "copaExitedAtUtc": null,
   "supercopaExitedAtUtc": null,
