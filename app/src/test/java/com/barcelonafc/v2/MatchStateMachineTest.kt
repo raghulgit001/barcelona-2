@@ -298,7 +298,7 @@ class MatchStateMachineTest {
             version = "2026-12-28", season = "2026–27", coach = "Hansi Flick", streakText = "18W 0D 1L",
             laLigaPos = 1, laLigaPts = 54, laLigaGap = "+9 lead", laLigaForm = listOf("W", "W", "W", "W", "W"),
             uclPos = 2, uclPts = 15, broadcastIndia = emptyMap(), availability = emptyList(),
-            matches = emptyMap(), fixtures = rawFixtures, leagueTable = emptyList(), uclTable = emptyList(),
+            matches = emptyMap(), fixtures = rawFixtures, laLigaTable = emptyList(), uclTable = emptyList(),
             squad = emptyList(), leaders = emptyList(), yearStats = emptyList()
         )
         val ensured = com.barcelonafc.v2.data.LiveMatchClient.ensureMatchDetails(baseFeed)
