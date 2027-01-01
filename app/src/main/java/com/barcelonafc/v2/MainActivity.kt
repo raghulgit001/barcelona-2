@@ -95,7 +95,7 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier.fillMaxSize().background(BarcaColors.Bg),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("Unable to load Barcelona 2 data.", color = BarcaColors.TextPrimary)
+                        Text("Unable to load Barça data.", color = BarcaColors.TextPrimary)
                     }
                 } else {
                     Barcelona2App(
@@ -298,7 +298,7 @@ private fun Barcelona2App(
                             Spacer(Modifier.width(10.dp))
                             Column {
                                 Text(
-                                    text = "Barcelona 2",
+                                    text = "Barça",
                                     color = BarcaColors.TextPrimary,
                                     fontWeight = FontWeight.Black,
                                     fontSize = 17.sp

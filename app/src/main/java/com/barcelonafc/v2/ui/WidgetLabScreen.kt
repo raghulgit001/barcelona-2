@@ -442,24 +442,24 @@ fun WidgetLabScreen(
             CardBox {
                 Text("Add Widgets to Home Screen", color = BarcaColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                 Text(
-                    text = "Tap to request pinning directly, or long-press your home screen → Widgets → Barcelona 2.",
+                    text = "Tap to request pinning directly, or long-press your home screen → Widgets → Barça.",
                     color = BarcaColors.TextMuted,
                     fontSize = 11.sp
                 )
                 Spacer(Modifier.height(10.dp))
                 PinButton("Pin 2×2 Season Hub", "Top-right crest, UCL/Copa/Supercopa, news & transfer scroll") {
                     val ok = BarcelonaWidgetUpdater.requestPin(context, FormRankWidgetProvider::class.java)
-                    if (!ok) Toast.makeText(context, "Long-press home screen → Widgets → Barcelona 2", Toast.LENGTH_LONG).show()
+                    if (!ok) Toast.makeText(context, "Long-press home screen → Widgets → Barça", Toast.LENGTH_LONG).show()
                 }
                 Spacer(Modifier.height(8.dp))
                 PinButton("Pin 4×2 Match Card", "Dual crests, Camp Nou glass, cup strip & clickable ticker") {
                     val ok = BarcelonaWidgetUpdater.requestPin(context, MatchCardWidgetProvider::class.java)
-                    if (!ok) Toast.makeText(context, "Long-press home screen → Widgets → Barcelona 2", Toast.LENGTH_LONG).show()
+                    if (!ok) Toast.makeText(context, "Long-press home screen → Widgets → Barça", Toast.LENGTH_LONG).show()
                 }
                 Spacer(Modifier.height(8.dp))
                 PinButton("Pin 4×1 Compact Bar", "Sleek single-row ticker with Camp Nou backdrop") {
                     val ok = BarcelonaWidgetUpdater.requestPin(context, CompactBarWidgetProvider::class.java)
-                    if (!ok) Toast.makeText(context, "Long-press home screen → Widgets → Barcelona 2", Toast.LENGTH_LONG).show()
+                    if (!ok) Toast.makeText(context, "Long-press home screen → Widgets → Barça", Toast.LENGTH_LONG).show()
                 }
                 Spacer(Modifier.height(10.dp))
                 OutlinedButton(

@@ -50,11 +50,12 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Barcelona 2 v2.7.1 (Latest Build)
+          name: Barça v2.7.2 (Latest Build)
           make_latest: "true"
           body: |
-            ## Barcelona 2 v2.7.1 — Automatic Next-Match Sync, Widget Deep Links & Team Matching Fixes
-            - **Automatic Next-Match Sync**: `refreshFromEspn` now syncs the schedule first and falls back to the next upcoming ESPN fixture when today's `/scoreboard` has no club match (prevents sticking on old FT games after 24h)
+            ## Barça v2.7.2 — Renamed to Barça + All v2.7.1 Sync & Deep-Link Fixes
+            - **New App & Widget Name**: Renamed from *Barcelona 2* to **Barça** (launcher icon, top bar, widget picker labels, and Tier 1 notifications). Same package ID so it updates cleanly over your existing install.
+            - **Automatic Next-Match Sync**: `refreshFromEspn` syncs the schedule first and falls back to the next upcoming ESPN fixture when today's `/scoreboard` has no club match (prevents sticking on old FT games after 24h)
             - **Every Fixture & Widget Opens the Right Match**: Added `ensureMatchDetails` so fixtures without bundled previews (e.g. `osa-bar`) always open cleanly, and fixed all 3 widgets (`4×2`, `4×1`, `2×2`) so tapping never falls back to `esp-bar`
             - **Exact Team ID & Opponent Matching**: Prevents `Real Madrid`/`Real Sociedad` or `Bayer`/`Bayern` collisions in schedule sync, matches `keyEvents` by ESPN `team.id`, and formats substitutions cleanly as `IN` / `OUT`
             - **UI Polish**: Dynamic quick-switcher `NEXT ·` badge, `POSTP`/`CANC` hero display, shootout `WIN`/`LOSS` pill colors, and all Fixtures rows tappable to open Match Center
